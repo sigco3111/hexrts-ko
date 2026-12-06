@@ -115,7 +115,7 @@ function cameraChoice(
   return `<div class="settings-camera-row">
     <div class="settings-copy"><b>${label}</b><span>${detail}</span></div>
     <div class="settings-camera-segment" role="group" aria-label="${label}">
-      ${choice('slow', 'SLOW')}${choice('normal', 'NORMAL')}${choice('fast', 'FAST')}
+      ${choice('slow', '느림')}${choice('normal', '보통')}${choice('fast', '빠름')}
     </div>
   </div>`;
 }
@@ -123,31 +123,31 @@ function cameraChoice(
 export function settingsMarkup(): string {
   return `<div class="settings-body">
     <section class="settings-section">
-      <div class="settings-section-head"><span>INTERFACE SCALE</span><em>APPLIES ACROSS ALL COMMAND PANELS</em></div>
-      <div class="settings-scale" role="group" aria-label="Interface scale">
-        ${scaleButton('compact', 'COMPACT', 'Dense · 1.08×')}
-        ${scaleButton('auto', 'RESPONSIVE', 'Window-aware')}
-        ${scaleButton('large', 'LARGE', 'Readable · 1.3×')}
+      <div class="settings-section-head"><span>인터페이스 크기</span><em>모든 지휘 패널에 적용</em></div>
+      <div class="settings-scale" role="group" aria-label="인터페이스 크기">
+        ${scaleButton('compact', '촘촘하게', '조밀 · 1.08×')}
+        ${scaleButton('auto', '반응형', '창 크기에 맞춤')}
+        ${scaleButton('large', '크게', '읽기 쉬움 · 1.3×')}
       </div>
-      <p class="settings-help">Responsive follows the viewport and large-display rules. Compact and Large pin the text scale across resolutions.</p>
+      <p class="settings-help">반응형은 화면 크기와 대형 디스플레이 규칙을 따릅니다. 촘촘하게와 크게는 해상도와 관계없이 글자 크기를 고정합니다.</p>
     </section>
     <section class="settings-section">
-      <div class="settings-section-head"><span>CAMERA & DISPLAY</span><em>RESPONSE AND TACTICAL READOUT</em></div>
-      ${cameraChoice('cameraSpeed', 'KEYBOARD PAN', 'WASD and arrow-key camera speed.')}
-      ${cameraChoice('zoomSpeed', 'WHEEL ZOOM', 'Pointer-wheel zoom response.')}
-      ${toggleButton('alwaysHealthBars', 'ALWAYS SHOW HEALTH BARS', 'Draw bars for undamaged units; may cost performance in large battles.')}
+      <div class="settings-section-head"><span>카메라 및 화면</span><em>반응 속도와 전술 표시</em></div>
+      ${cameraChoice('cameraSpeed', '키보드 이동', 'WASD와 방향키 카메라 속도.')}
+      ${cameraChoice('zoomSpeed', '휠 확대/축소', '마우스 휠 확대/축소 반응 속도.')}
+      ${toggleButton('alwaysHealthBars', '체력 바 항상 표시', '피해 없는 유닛에도 바를 그립니다. 대규모 전투에서는 성능이 떨어질 수 있습니다.')}
     </section>
     <section class="settings-section">
-      <div class="settings-section-head"><span>ACCESSIBILITY</span><em>LIVE INTERFACE BEHAVIOUR</em></div>
-      ${toggleButton('reducedMotion', 'REDUCED MOTION', 'Suppress scans, pulses and panel transitions.')}
-      ${toggleButton('highContrast', 'HIGH CONTRAST', 'Raise secondary text and panel contrast.')}
+      <div class="settings-section-head"><span>접근성</span><em>실시간 인터페이스 동작</em></div>
+      ${toggleButton('reducedMotion', '움직임 줄이기', '스캔, 맥동, 패널 전환 효과를 끕니다.')}
+      ${toggleButton('highContrast', '고대비', '보조 글자와 패널 대비를 높입니다.')}
     </section>
     <section class="settings-section settings-about">
-      <div class="settings-section-head"><span>LOCAL PREFERENCES</span><em>STORED IN THIS BROWSER</em></div>
+      <div class="settings-section-head"><span>로컬 설정</span><em>이 브라우저에 저장</em></div>
       <div class="settings-facts">
-        <div><span>UI TYPE</span><b>DOM + CANVAS2D</b></div>
-        <div><span>INPUT</span><b>MOUSE · KEYBOARD</b></div>
-        <div><span>TELEMETRY</span><b>OFF</b></div>
+        <div><span>UI 방식</span><b>DOM + CANVAS2D</b></div>
+        <div><span>입력</span><b>마우스 · 키보드</b></div>
+        <div><span>텔레메트리</span><b>꺼짐</b></div>
         <div><span>RENDER</span><b>WEBGPU / WEBGL2</b></div>
       </div>
       <button class="link-btn settings-reset" data-pref-reset>RESTORE DEFAULTS</button>

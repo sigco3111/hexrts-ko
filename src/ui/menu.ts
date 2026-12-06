@@ -126,7 +126,7 @@ export class Menu {
   private app: App;
   private root: HTMLElement;
   private panel: HTMLElement;
-  private callsign = 'OPERATOR';
+  private callsign = '지휘관';
   private difficulty: Difficulty = 'normal';
   private teamMode: MatchMode = '1v1';
   private seedText = '';
@@ -1171,15 +1171,15 @@ export class Menu {
     const full = room.humans >= mode.maxHumans;
     const closed = room.status !== 'lobby';
     const disabled = full || closed;
-    const label = closed ? 'IN SESSION' : full ? 'FULL' : 'JOIN';
+    const label = closed ? '진행 중' : full ? '가득 참' : '참가';
     return `<div class="room-card ${closed ? 'closed' : ''} ${full ? 'full' : ''}">
-      <span class="room-status"><i></i>${room.status === 'lobby' ? 'OPEN' : 'LIVE'}</span>
+      <span class="room-status"><i></i>${room.status === 'lobby' ? '열림' : '진행'}</span>
       <div class="room-copy">
         <b>${escapeText(room.name)}</b>
         <div class="room-meta">
           <span>${MATCH_MODES[room.mode].label}</span>
           <span>${MODE_LABELS[room.difficulty]}</span>
-          <span>${room.humans}/${mode.maxHumans} HUMAN</span>
+          <span>${room.humans}/${mode.maxHumans} 사람</span>
           <span>${mode.totalPlayers} 슬롯</span>
         </div>
       </div>
@@ -1205,8 +1205,8 @@ export class Menu {
         const humanIsHost = human.clientId === room.hostClientId;
         return `<div class="lobby-player ${human.ready ? 'is-ready' : ''}" data-lobby-human="${index}">
             <span class="team-dot" style="--team:${humanIsHost ? '#6fb6cf' : '#7a9aa6'}"></span>
-            <div class="lobby-player-name"><b>${escapeText(human.name)}</b><span>${humanIsHost ? 'HOST' : 'OPERATOR'}${human.clientId === snapshot.clientId ? ' · YOU' : ''}</span></div>
-            <span class="ready-state ${human.ready ? 'ready' : 'wait'}">${human.ready ? 'READY' : 'STANDBY'}</span>
+            <div class="lobby-player-name"><b>${escapeText(human.name)}</b><span>${humanIsHost ? '방장' : '지휘관'}${human.clientId === snapshot.clientId ? ' · 나' : ''}</span></div>
+            <span class="ready-state ${human.ready ? 'ready' : 'wait'}">${human.ready ? '준비' : '대기'}</span>
           </div>`;
       })
       .join('');
@@ -1231,12 +1231,12 @@ export class Menu {
           <div class="lobby-players">${rows}</div>
           <div class="bot-card">
             <div>${iconSVG('drone', 24)}</div>
-            <div><b>${bots} BOT COMMANDER${bots === 1 ? '' : 'S'}</b><span>경기 시작 시 결정론적 AI가 모든 빈 슬롯을 채웁니다.</span></div>
+            <div><b>봇 지휘관 ${bots}명</b><span>경기 시작 시 결정론적 AI가 모든 빈 슬롯을 채웁니다.</span></div>
           </div>
           <div class="lobby-readiness">
             <div class="readiness-head"><span>준비 상태</span><b data-lobby-ready-count>${readyHumans} / ${room.humans.length}</b></div>
             <div class="readiness-bar"><i data-lobby-ready-bar style="transform:scaleX(${readyHumans / Math.max(1, room.humans.length)})"></i></div>
-            <small data-lobby-ready-note role="status" aria-live="polite">${allReady ? 'ALL HUMAN COMMANDERS READY' : 'WAITING FOR HUMAN READY STATES'}</small>
+            <small data-lobby-ready-note role="status" aria-live="polite">${allReady ? '모든 사람 지휘관 준비 완료' : '사람 지휘관의 준비를 기다리는 중'}</small>
           </div>
           <div class="lobby-chat">
             <div class="lobby-chat-head"><span>릴레이 채팅</span><em>실시간</em></div>
@@ -1249,15 +1249,15 @@ export class Menu {
           </div>
           ${error}
           <div class="lobby-controls">
-            <button class="wide-btn ${me?.ready ? 'accent' : ''}" data-menu="mp-ready" data-lobby-ready-btn aria-pressed="${me?.ready ? 'true' : 'false'}">${me?.ready ? 'READY ✓' : 'SET READY'} <span>${me?.ready ? 'READY TO DEPLOY' : 'MARK COMMAND'}</span></button>
-            <button class="deploy-btn" data-menu="mp-start" data-lobby-start-btn ${!isHost || !allReady ? 'disabled' : ''}>${isHost ? (allReady ? 'START THEATER' : 'WAITING FOR READY') : 'WAITING FOR HOST'} <span>${isHost ? 'LAUNCH →' : 'HOST CONTROL'}</span></button>
+            <button class="wide-btn ${me?.ready ? 'accent' : ''}" data-menu="mp-ready" data-lobby-ready-btn aria-pressed="${me?.ready ? 'true' : 'false'}">${me?.ready ? '준비 ✓' : '준비 완료'} <span>${me?.ready ? '배치 준비됨' : '지휘 표시'}</span></button>
+            <button class="deploy-btn" data-menu="mp-start" data-lobby-start-btn ${!isHost || !allReady ? 'disabled' : ''}>${isHost ? (allReady ? '전장 시작' : '준비 대기') : '방장 대기'} <span>${isHost ? '시작 →' : '방장 제어'}</span></button>
           </div>
           <button class="wide-btn danger" data-menu="mp-leave">전장 떠나기</button>
           <button class="back-link" data-menu="mp-back">← 프로토콜 선택으로 돌아가기</button>
         </section>
         <aside class="lobby-brief">
           <div class="map-preview-card">
-            <div class="preview-head"><span>전장 스캔</span><span>SEED ${room.seed}</span></div>
+            <div class="preview-head"><span>전장 스캔</span><span>시드 ${room.seed}</span></div>
             <div class="map-preview" id="lobby-map-preview" data-state="loading">
               <canvas id="lobby-map-canvas" role="img" aria-label="로비 전장 미리보기"></canvas>
               <div class="map-preview-grid"></div>
@@ -1311,7 +1311,7 @@ export class Menu {
         const state = row.querySelector<HTMLElement>('.ready-state');
         if (state) {
           state.className = `ready-state ${human.ready ? 'ready' : 'wait'}`;
-          state.textContent = human.ready ? 'READY' : 'STANDBY';
+          state.textContent = human.ready ? '준비' : '대기';
         }
       }
     }
@@ -1323,8 +1323,8 @@ export class Menu {
     }
     if (refs.readinessNote) {
       refs.readinessNote.textContent = allReady
-        ? 'ALL HUMAN COMMANDERS READY'
-        : 'WAITING FOR HUMAN READY STATES';
+        ? '모든 사람 지휘관 준비 완료'
+        : '사람 지휘관의 준비를 기다리는 중';
     }
     if (refs.readyBtn) {
       const ready = !!me?.ready;
@@ -1337,8 +1337,8 @@ export class Menu {
       const disabled = !isHost || !allReady;
       refs.startBtn.disabled = disabled;
       refs.startBtn.innerHTML = `${
-        isHost ? (allReady ? 'START THEATER' : 'WAITING FOR READY') : 'WAITING FOR HOST'
-      } <span>${isHost ? 'LAUNCH →' : 'HOST CONTROL'}</span>`;
+        isHost ? (allReady ? '전장 시작' : '준비 대기') : '방장 대기'
+      } <span>${isHost ? '시작 →' : '방장 제어'}</span>`;
       if (disabled && wasFocused) refs.readyBtn?.focus({ preventScroll: true });
     }
   }
@@ -1434,7 +1434,7 @@ export class Menu {
         frame.dataset['state'] = 'ready';
         canvas.setAttribute(
           'aria-label',
-          `Lobby battlefield preview, seed ${result.seed}, ${result.width} by ${result.height}, ${result.landPercent} percent land, ${result.deposits} mass deposits`,
+          `로비 전장 미리보기, 시드 ${result.seed}, ${result.width} × ${result.height}, 육지 ${result.landPercent}퍼센트, 질량 광맥 ${result.deposits}개`,
         );
         if (meta) meta.textContent = `${result.width}×${result.height} · ${result.landPercent}% 육지 · 광맥 ${result.deposits}`;
       })
@@ -1443,8 +1443,8 @@ export class Menu {
         this.lobbyPreviewSignature = '';
         frame.dataset['state'] = 'error';
         const loading = frame.querySelector<HTMLElement>('[data-preview-status]');
-        if (loading) loading.textContent = 'SCAN UNAVAILABLE';
-        if (meta) meta.textContent = 'THEATER DATA UNAVAILABLE';
+        if (loading) loading.textContent = '스캔 불가';
+        if (meta) meta.textContent = '전장 데이터 없음';
         console.error('lobby preview failed', error);
       });
   }
@@ -1473,7 +1473,7 @@ export class Menu {
     } catch {
       // optional
     }
-    this.renderRelayHold('CONNECTING TO RELAY', 'Opening command channel…');
+    this.renderRelayHold('릴레이에 연결 중', '지휘 채널 여는 중…');
     const settle = (): void => {
       if (this.view !== 'multiplayer') return;
       this.netRevision = -1;
@@ -1501,7 +1501,7 @@ export class Menu {
       return;
     }
     this.app.createOnlineRoom(
-      this.roomName || `${this.callsign}'S THEATER`,
+      this.roomName || `${this.callsign}의 전장`,
       this.mpMode,
       this.mpDifficulty,
       parseSeedInput(this.mpSeedText),
@@ -1556,9 +1556,9 @@ export class Menu {
     const previous = button.textContent;
     try {
       await navigator.clipboard.writeText(text);
-      button.textContent = 'COPIED';
+      button.textContent = '복사됨';
     } catch {
-      button.textContent = 'NO ACCESS';
+      button.textContent = '권한 없음';
     }
     window.setTimeout(() => {
       if (button.isConnected) button.textContent = previous;

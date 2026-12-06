@@ -81,7 +81,7 @@ export class NetClient {
   onClose: ((reason: string) => void) | null = null;
 
   constructor(name: string) {
-    this.name = name.trim().slice(0, 18) || 'OPERATOR';
+    this.name = name.trim().slice(0, 18) || '지휘관';
   }
 
   get isPlaying(): boolean {

@@ -566,7 +566,7 @@ export class App implements HUDHost {
   }
 
   private buildConfig(options: SkirmishOptions, seed: number): MatchConfig {
-    const callsign = (options.callsign || 'OPERATOR').trim().slice(0, 18) || 'OPERATOR';
+    const callsign = (options.callsign || '지휘관').trim().slice(0, 18) || '지휘관';
     const spec = MATCH_MODES[options.teamMode];
     const players: PlayerSetup[] = [
       { name: callsign, team: 0, isBot: false },
