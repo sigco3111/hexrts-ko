@@ -172,9 +172,9 @@ export const TEAM_COLORS = [0x4ea1ff, 0xff5a4e, 0x56d99a, 0xffb84d];
 export const UNIT_DEFS: Record<string, UnitDef> = {
   commander: {
     id: 'commander',
-    name: 'COMMAND MECH',
-    role: 'Command Mech / Engineer',
-    desc: 'A heavy command walker. Builds structures, fights, and feeds a small baseline economy. Its destruction is a setback, not a defeat.',
+    name: '지휘 메카',
+    role: '지휘 메카 / 공병',
+    desc: '중량급 지휘 워커. 건설, 전투, 기본 소규모 경제 공급을 맡는다. 파괴되어도 패배가 아니라 차질일 뿐이다.',
     domain: 'ground',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -184,7 +184,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Arc Lance',
+        name: '아크 랜스',
         damage: 55,
         range: 0,
         cooldown: 1.8,
@@ -208,9 +208,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   engineer: {
     id: 'engineer',
-    name: 'ENGINEER',
-    role: 'Constructor',
-    desc: 'Builds and repairs structures. Assist another builder to speed construction.',
+    name: '공병',
+    role: '건설 유닛',
+    desc: '구조물을 건설하고 수리한다. 다른 건설 유닛을 지원하면 건설이 빨라진다.',
     domain: 'ground',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -228,9 +228,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
 
   engineer2: {
     id: 'engineer2',
-    name: 'FIELD ENGINEER',
-    role: 'Tier 2 Constructor',
-    desc: 'Advanced constructor. Builds shielded defences, sensors, logistics, power conversion and experimental gantries.',
+    name: '야전 공병',
+    role: '2티어 건설 유닛',
+    desc: '고급 건설 유닛. 실드 방어 시설, 센서, 물류, 전력 변환 시설, 실험 갠트리를 건설한다.',
     domain: 'ground',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -248,9 +248,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   infantry: {
     id: 'infantry',
-    name: 'RIFLE SQUAD',
-    role: 'Line Infantry',
-    desc: 'Cheap and numerous. Effective in massed fire, but vulnerable to splash.',
+    name: '소총 분대',
+    role: '일반 보병',
+    desc: '싸고 수가 많다. 집중 사격에 강하지만 범위 피해에 취약하다.',
     domain: 'ground',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -260,7 +260,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Rifle',
+        name: '소총',
         damage: 5.0,
         range: 0,
         cooldown: 1.1,
@@ -278,9 +278,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   scout: {
     id: 'scout',
-    name: 'SCOUT CAR',
-    role: 'Recon Vehicle',
-    desc: 'Fast, fragile recon with a long sight range. Excellent for finding gaps.',
+    name: '정찰 차량',
+    role: '정찰 차량',
+    desc: '빠르고 약하지만 시야가 길다. 빈틈을 찾는 데 탁월하다.',
     domain: 'ground',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -290,7 +290,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Autocannon',
+        name: '기관포',
         damage: 6.5,
         range: 0,
         cooldown: 0.9,
@@ -310,8 +310,8 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   apc: {
     id: 'apc',
     name: 'APC',
-    role: 'Armoured Line Vehicle',
-    desc: 'Tough light-armour hull with a suppression gun. Holds the line; air-transportable.',
+    role: '장갑 전열 차량',
+    desc: '제압 사격포를 갖춘 튼튼한 경장갑 차체. 전열을 지키며 공중 수송이 가능하다.',
     domain: 'ground',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -321,7 +321,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Heavy MG',
+        name: '중기관총',
         damage: 6,
         range: 0,
         cooldown: 0.75,
@@ -341,9 +341,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   tank: {
     id: 'tank',
-    name: 'MBT VANGUARD',
-    role: 'Main Battle Tank',
-    desc: 'Armoured spearhead. Its 120mm cannon shreds vehicles and structures.',
+    name: 'MBT 뱅가드',
+    role: '주력 전차',
+    desc: '장갑 선봉. 120mm 주포가 차량과 구조물을 찢어 놓는다.',
     domain: 'ground',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -353,7 +353,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: '120mm Cannon',
+        name: '120mm 주포',
         damage: 62,
         range: 0,
         cooldown: 2.1,
@@ -367,7 +367,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
         muzzleY: 2.0,
       },
       {
-        name: 'Coax MG',
+        name: '동축 기관총',
         damage: 3.5,
         range: 0,
         cooldown: 0.8,
@@ -387,9 +387,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   artillery: {
     id: 'artillery',
-    name: 'LONGBOW SPG',
-    role: 'Mobile Artillery',
-    desc: 'Long-range indirect fire with slow, lofted shells. Fragile and short-sighted; needs a spotter and a screen.',
+    name: '롱보우 자주포',
+    role: '기동 포병',
+    desc: '느리고 높게 포물선을 그리는 장거리 간접 사격. 약하고 시야가 짧아 관측병과 호위가 필요하다.',
     domain: 'ground',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -399,7 +399,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: '155mm Howitzer',
+        name: '155mm 곡사포',
         damage: 90,
         range: 0,
         minRange: 0,
@@ -422,9 +422,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   aa: {
     id: 'aa',
-    name: 'AEGIS AA',
-    role: 'Anti-Air Vehicle',
-    desc: 'Radar-guided SAMs. Cannot engage ground targets.',
+    name: '이지스 대공차',
+    role: '대공 차량',
+    desc: '레이더 유도 지대공 미사일. 지상 목표는 공격할 수 없다.',
     domain: 'ground',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -434,7 +434,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'SAM Rack',
+        name: '지대공 미사일 랙',
         damage: 60,
         range: 0,
         cooldown: 2.6,
@@ -454,9 +454,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   heavy: {
     id: 'heavy',
-    name: 'SIEGE WALKER',
-    role: 'Assault Walker',
-    desc: 'Tier-3 bipedal assault platform. Twin cannons and a reinforced hull.',
+    name: '공성 워커',
+    role: '돌격 워커',
+    desc: '3티어 2족 보행 돌격 플랫폼. 쌍포와 강화 차체를 갖췄다.',
     domain: 'ground',
     tier: 3,
     cost: { mass: 0, energy: 0 },
@@ -466,7 +466,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Twin Gauss',
+        name: '쌍열 가우스',
         damage: 80,
         range: 0,
         cooldown: 2.4,
@@ -480,7 +480,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
         muzzleY: 3.2,
       },
       {
-        name: 'AA Pod',
+        name: '대공 포드',
         damage: 25,
         range: 0,
         cooldown: 1.4,
@@ -500,9 +500,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
 
   titan: {
     id: 'titan',
-    name: 'TITAN SIEGE MECH',
-    role: 'Experimental Assault Mech',
-    desc: 'Gantry-built siege walker. A colossal direct-fire platform with a point-defence battery.',
+    name: '타이탄 공성 메카',
+    role: '실험형 돌격 메카',
+    desc: '갠트리에서 건조하는 공성 워커. 근접 방어 포대를 갖춘 거대한 직사 화력 플랫폼.',
     domain: 'ground',
     tier: 3,
     cost: { mass: 0, energy: 0 },
@@ -512,7 +512,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Siege Cannon',
+        name: '공성포',
         damage: 320,
         range: 0,
         cooldown: 5.0,
@@ -527,7 +527,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
         arcScale: 1.4,
       },
       {
-        name: 'Point Defence Array',
+        name: '점 방어 어레이',
         damage: 15,
         range: 0,
         cooldown: 0.5,
@@ -546,9 +546,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   behemoth: {
     id: 'behemoth',
-    name: 'BEHEMOTH FORTRESS',
-    role: 'Experimental Mobile Fortress',
-    desc: 'A mobile fortress with a macro cannon and strategic VLS battery. Extremely expensive and slow.',
+    name: '베히모스 요새',
+    role: '실험형 이동 요새',
+    desc: '거대 주포와 전략 VLS 포대를 갖춘 이동 요새. 극도로 비싸고 느리다.',
     domain: 'ground',
     tier: 3,
     cost: { mass: 0, energy: 0 },
@@ -558,7 +558,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Macro Cannon',
+        name: '매크로 캐논',
         damage: 600,
         range: 0,
         cooldown: 8.0,
@@ -573,7 +573,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
         arcScale: 1.6,
       },
       {
-        name: 'VLS Battery',
+        name: 'VLS 포대',
         damage: 75,
         range: 0,
         cooldown: 3.0,
@@ -593,9 +593,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   // ── Air ────────────────────────────────────────────────────────────────
   drone: {
     id: 'drone',
-    name: 'GHOST DRONE',
-    role: 'Recon UAV',
-    desc: 'Cheap, fast and unarmed. Its sensor suite sees far beyond the front line.',
+    name: '고스트 드론',
+    role: '정찰 무인기',
+    desc: '싸고 빠르며 비무장이다. 센서 장비로 최전선 너머까지 멀리 본다.',
     domain: 'air',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -610,9 +610,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   attackdrone: {
     id: 'attackdrone',
-    name: 'STRIKE DRONE',
-    role: 'Attack UAV',
-    desc: 'Low-cost air-to-ground missile platform. Fast and expendable.',
+    name: '스트라이크 드론',
+    role: '공격 무인기',
+    desc: '저비용 공대지 미사일 플랫폼. 빠르고 소모용이다.',
     domain: 'air',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -622,7 +622,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Hellfire Pod',
+        name: '헬파이어 포드',
         damage: 34,
         range: 0,
         cooldown: 2.4,
@@ -641,9 +641,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   fighter: {
     id: 'fighter',
-    name: 'INTERCEPTOR',
-    role: 'Air Superiority',
-    desc: 'Fast jet with long-range air-to-air missiles. Air targets only.',
+    name: '인터셉터',
+    role: '공중 우세기',
+    desc: '장거리 공대공 미사일을 단 고속 제트기. 공중 목표만 공격한다.',
     domain: 'air',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -653,7 +653,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'AAM Battery',
+        name: '공대공 미사일 포대',
         damage: 62,
         range: 0,
         cooldown: 2.1,
@@ -671,9 +671,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   bomber: {
     id: 'bomber',
-    name: 'HAMMER BOMBER',
-    role: 'Strategic Bomber',
-    desc: 'Heavy payload against ground and naval targets. Defenceless against fighters.',
+    name: '해머 폭격기',
+    role: '전략 폭격기',
+    desc: '지상 및 해상 목표에 대한 대량 폭장. 전투기에는 속수무책이다.',
     domain: 'air',
     tier: 3,
     cost: { mass: 0, energy: 0 },
@@ -683,7 +683,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Bomb Bay',
+        name: '폭탄창',
         damage: 240,
         range: 0,
         cooldown: 5,
@@ -704,9 +704,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   // ── Navy ───────────────────────────────────────────────────────────────
   gunboat: {
     id: 'gunboat',
-    name: 'PATROL CUTTER',
-    role: 'Coastal Patrol',
-    desc: 'Fast light warship. A cheap way to control rivers and coasts.',
+    name: '순찰 쾌속정',
+    role: '연안 순찰',
+    desc: '빠른 경량 함선. 강과 해안을 싸게 장악하는 방법.',
     domain: 'water',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -716,7 +716,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: '30mm Rotary',
+        name: '30mm 로터리포',
         damage: 8,
         range: 0,
         cooldown: 0.6,
@@ -729,7 +729,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
         muzzleY: 1.8,
       },
       {
-        name: 'Point CIWS',
+        name: '근접 방어 CIWS',
         damage: 8,
         range: 0,
         cooldown: 0.7,
@@ -746,9 +746,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   destroyer: {
     id: 'destroyer',
-    name: 'DELUGE DESTROYER',
-    role: 'Fleet Destroyer',
-    desc: 'Long-range naval gun platform with an anti-air battery. The backbone of a fleet.',
+    name: '델루지 구축함',
+    role: '함대 구축함',
+    desc: '대공 포대를 갖춘 장거리 함포 플랫폼. 함대의 중추.',
     domain: 'water',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -758,7 +758,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Naval Rifle',
+        name: '함포',
         damage: 90,
         range: 0,
         cooldown: 3.4,
@@ -789,9 +789,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   cruiser: {
     id: 'cruiser',
-    name: 'TEMPEST CRUISER',
-    role: 'Capital Ship',
-    desc: 'Tier-3 capital ship. Devastating shore bombardment and thick armour.',
+    name: '템페스트 순양함',
+    role: '주력함',
+    desc: '3티어 주력함. 파괴적인 해안 포격과 두꺼운 장갑을 자랑한다.',
     domain: 'water',
     tier: 3,
     cost: { mass: 0, energy: 0 },
@@ -801,7 +801,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Twin Railgun',
+        name: '쌍열 레일건',
         damage: 210,
         range: 0,
         cooldown: 5.2,
@@ -832,9 +832,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   buggy: {
     id: 'buggy',
-    name: 'WASP RAIDER',
-    role: 'T1 Fast Attack',
-    desc: 'Cheap, fast autocannon vehicle for harassment and scouting.',
+    name: '와스프 레이더',
+    role: 'T1 고속 공격',
+    desc: '견제와 정찰용의 싸고 빠른 기관포 차량.',
     domain: 'ground',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -844,7 +844,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Storm Autocannon',
+        name: '스톰 기관포',
         damage: 6,
         range: 0,
         cooldown: 0.6,
@@ -863,9 +863,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   mortar: {
     id: 'mortar',
-    name: 'MONGOOSE MORTAR',
-    role: 'T1 Light Artillery',
-    desc: 'Cheap indirect fire with a slow, visible shell. Strong against static positions; moving units slip out of the blast.',
+    name: '몽구스 박격포',
+    role: 'T1 경포병',
+    desc: '느리고 눈에 보이는 포탄을 쏘는 싼 간접 사격. 고정 진지에 강하고, 움직이는 유닛은 폭발을 피한다.',
     domain: 'ground',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -875,7 +875,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Light Mortar',
+        name: '경박격포',
         damage: 55,
         range: 0,
         minRange: 0,
@@ -897,9 +897,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   strafer: {
     id: 'strafer',
-    name: 'RAZOR STRAFER',
-    role: 'T1 Ground Attack',
-    desc: 'Low-cost strafing aircraft for T1 air support.',
+    name: '레이저 스트레이퍼',
+    role: 'T1 대지 공격',
+    desc: 'T1 공중 지원용 저비용 기총소사기.',
     domain: 'air',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -910,7 +910,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     altitude: 14,
     weapons: [
       {
-        name: 'Strafing Gun',
+        name: '기총',
         damage: 10,
         range: 0,
         cooldown: 0.9,
@@ -928,9 +928,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   frigate: {
     id: 'frigate',
-    name: 'CORSAIR FRIGATE',
-    role: 'T1 Escort',
-    desc: 'Light escort ship with a deck gun and close-in anti-air.',
+    name: '코세어 프리깃',
+    role: 'T1 호위',
+    desc: '함포와 근접 대공 무장을 갖춘 경호위함.',
     domain: 'water',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -940,7 +940,7 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
     vision: 0,
     weapons: [
       {
-        name: 'Deck Gun',
+        name: '갑판포',
         damage: 18,
         range: 0,
         cooldown: 1.4,
@@ -971,9 +971,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   transport1: {
     id: 'transport1',
-    name: 'KESTREL',
-    role: 'T1 Air Transport',
-    desc: 'Single-slot tiltrotor airlift. Loads one ground unit and flies it across water or terrain.',
+    name: '케스트럴',
+    role: 'T1 공중 수송',
+    desc: '1칸 틸트로터 수송기. 지상 유닛 하나를 싣고 물이나 지형을 넘어 날아간다.',
     domain: 'air',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -989,9 +989,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   transport2: {
     id: 'transport2',
-    name: 'ATLAS',
-    role: 'T2 Heavy Air Transport',
-    desc: 'Four-slot heavy airlifter. Carries multiple infantry or two vehicles and drops them at a target hex.',
+    name: '아틀라스',
+    role: 'T2 중형 공중 수송',
+    desc: '4칸 중형 수송기. 보병 여러 명 또는 차량 두 대를 싣고 목표 헥스에 내려놓는다.',
     domain: 'air',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1007,9 +1007,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   navalEngineer: {
     id: 'navalEngineer',
-    name: 'PORT TENDER',
-    role: 'T1 Naval Constructor',
-    desc: 'Waterborne T1 constructor. Builds T1 water structures and the Advanced Naval Yard; Fleet Engineers unlock the remaining T2 naval structures.',
+    name: '항만 보급정',
+    role: 'T1 해상 건설 유닛',
+    desc: '수상 T1 건설 유닛. T1 수상 구조물과 고급 조선소를 건설하며, 나머지 T2 해상 구조물은 함대 공병이 열어 준다.',
     domain: 'water',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1026,9 +1026,9 @@ export const UNIT_DEFS: Record<string, UnitDef> = {
   },
   navalEngineer2: {
     id: 'navalEngineer2',
-    name: 'FLEET ENGINEER',
-    role: 'T2 Naval Constructor',
-    desc: 'Advanced waterborne constructor. Builds every standard and naval-specific structure, including T2 naval tech.',
+    name: '함대 공병',
+    role: 'T2 해상 건설 유닛',
+    desc: '고급 수상 건설 유닛. T2 해상 기술을 포함해 모든 일반 구조물과 해상 전용 구조물을 건설한다.',
     domain: 'water',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1082,9 +1082,9 @@ UNIT_DEFS['infantry']!.speed = 3.3;
 export const BUILDING_DEFS: Record<string, BuildingDef> = {
   mex: {
     id: 'mex',
-    name: 'MASS EXTRACTOR',
-    role: 'T1 Mass Income',
-    desc: 'Built on a mass deposit. Can be replaced by an Advanced Extractor.',
+    name: '질량 추출기',
+    role: 'T1 질량 수입',
+    desc: '질량 매장지 위에 건설한다. 고급 추출기로 교체할 수 있다.',
     category: 'economy',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1101,9 +1101,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   power: {
     id: 'power',
-    name: 'FUSION GENERATOR',
-    role: 'T1 Energy Income',
-    desc: 'Reliable baseline power. Advanced Fusion Arrays provide much more.',
+    name: '핵융합 발전기',
+    role: 'T1 에너지 수입',
+    desc: '믿을 만한 기본 전력. 고급 핵융합 어레이는 훨씬 더 많이 만든다.',
     category: 'economy',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1119,9 +1119,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   storage: {
     id: 'storage',
-    name: 'LOGISTICS DEPOT',
-    role: 'T1 Resource Storage',
-    desc: 'One-hex tier-1 storage expansion. Buildable by the command mech and T1 engineers.',
+    name: '물류 창고',
+    role: 'T1 자원 저장',
+    desc: '1헥스 1티어 저장 확장. 지휘 메카와 T1 공병이 건설할 수 있다.',
     category: 'economy',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1138,9 +1138,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   converter: {
     id: 'converter',
-    name: 'MASS FABRICATOR',
-    role: 'T1 Energy → Mass',
-    desc: 'Converts net surplus grid power into mass. Shuts off at 10% or less stored energy and never spends storage on conversion.',
+    name: '질량 제조기',
+    role: 'T1 에너지 → 질량',
+    desc: '전력망의 순잉여 전력을 질량으로 바꾼다. 저장 에너지가 10% 이하이면 멈추며, 저장분은 절대 변환에 쓰지 않는다.',
     category: 'economy',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1156,9 +1156,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   gantry: {
     id: 'gantry',
-    name: 'EXPERIMENTAL GANTRY',
-    role: 'T3 Experimental Production',
-    desc: 'Builds the Titan siege mech and Behemoth mobile fortress on a seven-hex gantry. Requires a T2 constructor.',
+    name: '실험 갠트리',
+    role: 'T3 실험 생산',
+    desc: '7헥스 갠트리에서 타이탄 공성 메카와 베히모스 이동 요새를 건조한다. T2 건설 유닛이 필요하다.',
     category: 'production',
     tier: 3,
     cost: { mass: 0, energy: 0 },
@@ -1177,9 +1177,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   factory: {
     id: 'factory',
-    name: 'LAND FACTORY',
-    role: 'T1 Ground Production',
-    desc: 'Builds T1 ground forces on a centered seven-hex plot. T1 engineers can construct the Advanced Land and Air Factories.',
+    name: '지상 공장',
+    role: 'T1 지상 생산',
+    desc: '중앙 정렬된 7헥스 부지에서 T1 지상 병력을 생산한다. T1 공병은 고급 지상 공장과 고급 항공 공장을 건설할 수 있다.',
     category: 'production',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1198,9 +1198,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   airpad: {
     id: 'airpad',
-    name: 'AIR FACTORY',
-    role: 'T1 Air Production',
-    desc: 'Builds T1 recon, ground-attack and transport aircraft on a seven-hex pad.',
+    name: '항공 공장',
+    role: 'T1 항공 생산',
+    desc: '7헥스 패드에서 T1 정찰기, 대지 공격기, 수송기를 생산한다.',
     category: 'production',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1219,9 +1219,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   navalyard: {
     id: 'navalyard',
-    name: 'NAVAL YARD',
-    role: 'T1 Naval Production',
-    desc: 'Built on water. Produces T1 patrol craft and escorts on a seven-hex plot.',
+    name: '조선소',
+    role: 'T1 해상 생산',
+    desc: '물 위에 건설한다. 7헥스 부지에서 T1 순찰정과 호위함을 생산한다.',
     category: 'production',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1240,9 +1240,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   radar: {
     id: 'radar',
-    name: 'SENSOR ARRAY',
-    role: 'T1 Radar Intel',
-    desc: 'One-hex radar. Detects enemy movement as blips without granting targeting vision. Consumes energy.',
+    name: '센서 어레이',
+    role: 'T1 레이더 정보',
+    desc: '1헥스 레이더. 적의 움직임을 점으로 탐지하지만 조준 시야는 주지 않는다. 에너지를 소비한다.',
     category: 'intel',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1259,9 +1259,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   shield: {
     id: 'shield',
-    name: 'SHIELD PROJECTOR',
-    role: 'T1 Area Defence',
-    desc: 'One-hex projector that shields nearby friendly units. Drains energy.',
+    name: '실드 투사기',
+    role: 'T1 구역 방어',
+    desc: '근처 아군 유닛을 보호하는 1헥스 투사기. 에너지를 소모한다.',
     category: 'defence',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1278,9 +1278,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   turret: {
     id: 'turret',
-    name: 'GAUSS TURRET',
-    role: 'T1 Point Defence',
-    desc: 'One-hex rapid-fire kinetic turret. Effective against light ground units and aircraft.',
+    name: '가우스 포탑',
+    role: 'T1 점 방어',
+    desc: '1헥스 속사 운동 에너지 포탑. 경량 지상 유닛과 항공기에 효과적이다.',
     category: 'defence',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1291,7 +1291,7 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
     terrain: 'land',
     weapons: [
       {
-        name: 'Gauss Repeater',
+        name: '가우스 연발포',
         damage: 10,
         range: 0,
         cooldown: 1.0,
@@ -1309,9 +1309,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   aa: {
     id: 'aa',
-    name: 'SENTINEL SAM',
-    role: 'T1 Anti-Air',
-    desc: 'One-hex surface-to-air missile battery. Air targets only.',
+    name: '센티넬 SAM',
+    role: 'T1 대공',
+    desc: '1헥스 지대공 미사일 포대. 공중 목표만 공격한다.',
     category: 'defence',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1322,7 +1322,7 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
     terrain: 'land',
     weapons: [
       {
-        name: 'Sentinel SAM',
+        name: '센티넬 SAM',
         damage: 81,
         range: 0,
         cooldown: 3.0,
@@ -1340,9 +1340,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   artillery: {
     id: 'artillery',
-    name: 'BASTION ARTILLERY',
-    role: 'T1 Static Artillery',
-    desc: 'Seven-hex long-range fire support with slow shells. Needs protection and spotting; moving formations can clear the blast.',
+    name: '바스티온 포병',
+    role: 'T1 고정 포병',
+    desc: '7헥스 장거리 화력 지원. 포탄이 느리다. 보호와 관측이 필요하며, 이동하는 대형은 폭발을 벗어날 수 있다.',
     category: 'defence',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1353,7 +1353,7 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
     terrain: 'land',
     weapons: [
       {
-        name: 'Rail Battery',
+        name: '레일 포대',
         damage: 120,
         range: 0,
         minRange: 0,
@@ -1374,9 +1374,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   wall: {
     id: 'wall',
-    name: 'BASTION WALL',
-    role: 'T1 Barrier',
-    desc: 'Cheap one-hex armoured barrier. Shapes chokepoints and protects your economy.',
+    name: '바스티온 방벽',
+    role: 'T1 방벽',
+    desc: '싼 1헥스 장갑 방벽. 길목을 만들고 경제를 지킨다.',
     category: 'defence',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1391,9 +1391,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   mex2: {
     id: 'mex2',
-    name: 'ADVANCED EXTRACTOR',
-    role: 'T2 Mass Income',
-    desc: 'May be built directly on a mass deposit or replace a completed T1 extractor. Quadruples extraction from the single deposit hex.',
+    name: '고급 추출기',
+    role: 'T2 질량 수입',
+    desc: '질량 매장지에 직접 짓거나 완성된 T1 추출기를 교체할 수 있다. 매장지 한 헥스에서의 추출량이 4배가 된다.',
     category: 'economy',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1411,9 +1411,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   power2: {
     id: 'power2',
-    name: 'FUSION ARRAY',
-    role: 'T2 Energy Income',
-    desc: 'Large advanced generator. Far more output than a T1 generator.',
+    name: '핵융합 어레이',
+    role: 'T2 에너지 수입',
+    desc: '대형 고급 발전기. T1 발전기보다 출력이 훨씬 높다.',
     category: 'economy',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1428,9 +1428,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   storage2: {
     id: 'storage2',
-    name: 'STORAGE VAULT',
-    role: 'T2 Resource Storage',
-    desc: 'Seven-hex, large-capacity mass and energy storage.',
+    name: '저장 금고',
+    role: 'T2 자원 저장',
+    desc: '7헥스 대용량 질량 및 에너지 저장고.',
     category: 'economy',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1446,9 +1446,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   converter2: {
     id: 'converter2',
-    name: 'ADVANCED FABRICATOR',
-    role: 'T2 Energy → Mass',
-    desc: 'Efficient energy-to-mass conversion. Shuts off at 10% or less stored energy; conversion never spends the reserve.',
+    name: '고급 제조기',
+    role: 'T2 에너지 → 질량',
+    desc: '효율적인 에너지-질량 변환. 저장 에너지가 10% 이하이면 멈추며, 변환에 비축분은 쓰지 않는다.',
     category: 'economy',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1463,9 +1463,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   factory2: {
     id: 'factory2',
-    name: 'ADVANCED LAND FACTORY',
-    role: 'T2 Ground Production',
-    desc: 'Builds T2 ground forces, Field Engineers, and the T3 Siege Walker on a seven-hex plot.',
+    name: '고급 지상 공장',
+    role: 'T2 지상 생산',
+    desc: '7헥스 부지에서 T2 지상 병력, 야전 공병, T3 공성 워커를 생산한다.',
     category: 'production',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1484,9 +1484,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   airpad2: {
     id: 'airpad2',
-    name: 'ADVANCED AIR FACTORY',
-    role: 'T2 Air Production',
-    desc: 'Builds fighters, strategic bombers, heavy transports and strike drones on a seven-hex pad.',
+    name: '고급 항공 공장',
+    role: 'T2 항공 생산',
+    desc: '7헥스 패드에서 전투기, 전략 폭격기, 중형 수송기, 스트라이크 드론을 생산한다.',
     category: 'production',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1505,9 +1505,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   navalyard2: {
     id: 'navalyard2',
-    name: 'ADVANCED NAVAL YARD',
-    role: 'T2 Naval Production',
-    desc: 'Builds Fleet Engineers, destroyers and cruisers on a seven-hex plot.',
+    name: '고급 조선소',
+    role: 'T2 해상 생산',
+    desc: '7헥스 부지에서 함대 공병, 구축함, 순양함을 생산한다.',
     category: 'production',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1527,9 +1527,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   radar2: {
     id: 'radar2',
-    name: 'ADVANCED RADAR',
-    role: 'T2 Radar Intel',
-    desc: 'Seven-hex long-range radar. Blips do not grant targeting vision. Consumes energy.',
+    name: '고급 레이더',
+    role: 'T2 레이더 정보',
+    desc: '7헥스 장거리 레이더. 탐지된 점은 조준 시야를 주지 않는다. 에너지를 소비한다.',
     category: 'intel',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1545,9 +1545,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   shield2: {
     id: 'shield2',
-    name: 'HEAVY SHIELD PROJECTOR',
-    role: 'T2 Area Defence',
-    desc: 'Seven-hex projector with a large regenerating shield bubble. Drains significant energy.',
+    name: '중형 실드 투사기',
+    role: 'T2 구역 방어',
+    desc: '재생하는 대형 실드 구체를 펼치는 7헥스 투사기. 에너지를 크게 소모한다.',
     category: 'defence',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1563,9 +1563,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   turret2: {
     id: 'turret2',
-    name: 'GAUSS CANNON',
-    role: 'T2 Point Defence',
-    desc: 'Seven-hex heavy kinetic cannon with improved range and damage.',
+    name: '가우스 캐논',
+    role: 'T2 점 방어',
+    desc: '사거리와 피해가 향상된 7헥스 중형 운동 에너지 캐논.',
     category: 'defence',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1576,7 +1576,7 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
     terrain: 'land',
     weapons: [
       {
-        name: 'Twin Gauss',
+        name: '쌍열 가우스',
         damage: 18,
         range: 0,
         cooldown: 0.9,
@@ -1593,9 +1593,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   aa2: {
     id: 'aa2',
-    name: 'HEAVY SAM BATTERY',
-    role: 'T2 Anti-Air',
-    desc: 'Seven-hex long-range heavy anti-air missile battery.',
+    name: '중형 SAM 포대',
+    role: 'T2 대공',
+    desc: '7헥스 장거리 중형 대공 미사일 포대.',
     category: 'defence',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1606,7 +1606,7 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
     terrain: 'land',
     weapons: [
       {
-        name: 'Heavy SAM',
+        name: '중형 SAM',
         damage: 140,
         range: 0,
         cooldown: 3.0,
@@ -1623,9 +1623,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   artillery2: {
     id: 'artillery2',
-    name: 'HEAVY ARTILLERY',
-    role: 'T2 Static Artillery',
-    desc: 'Extreme-range siege battery with slow, heavy shells and a wide minimum range. Needs spotting and a screen.',
+    name: '중포병',
+    role: 'T2 고정 포병',
+    desc: '느리고 무거운 포탄과 넓은 최소 사거리를 가진 초장거리 공성 포대. 관측과 호위가 필요하다.',
     category: 'defence',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1636,7 +1636,7 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
     terrain: 'land',
     weapons: [
       {
-        name: 'Heavy Rail Battery',
+        name: '중형 레일 포대',
         damage: 180,
         range: 0,
         minRange: 0,
@@ -1656,9 +1656,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   tidal: {
     id: 'tidal',
-    name: 'TIDAL GENERATOR',
-    role: 'T1 Naval Energy',
-    desc: 'One-hex water-only generator. Produces more energy than a compact fusion cell, but only on water.',
+    name: '조력 발전기',
+    role: 'T1 해상 에너지',
+    desc: '물 위에만 지을 수 있는 1헥스 발전기. 소형 핵융합 전지보다 에너지를 많이 만들지만 물 위에서만 가능하다.',
     category: 'economy',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1675,9 +1675,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   tidal2: {
     id: 'tidal2',
-    name: 'TIDAL ARRAY',
-    role: 'T2 Naval Energy',
-    desc: 'Seven-hex tidal array. Twenty times the output of a T1 tidal generator for roughly seventeen times the price.',
+    name: '조력 어레이',
+    role: 'T2 해상 에너지',
+    desc: '7헥스 조력 어레이. T1 조력 발전기의 20배 출력을 약 17배 가격에 얻는다.',
     category: 'economy',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1693,9 +1693,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   sonar: {
     id: 'sonar',
-    name: 'SONAR BUOY',
-    role: 'T1 Naval Intel',
-    desc: 'One-hex water-only sensor buoy. Publishes long-range surface blips without granting targeting vision.',
+    name: '소나 부표',
+    role: 'T1 해상 정보',
+    desc: '물 위에만 지을 수 있는 1헥스 센서 부표. 조준 시야 없이 장거리 수상 신호를 공개한다.',
     category: 'intel',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1713,9 +1713,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   sonar2: {
     id: 'sonar2',
-    name: 'SONAR ARRAY',
-    role: 'T2 Naval Intel',
-    desc: 'Seven-hex hydrophone array with extended ocean surveillance.',
+    name: '소나 어레이',
+    role: 'T2 해상 정보',
+    desc: '해양 감시 범위를 넓힌 7헥스 수중 청음기 어레이.',
     category: 'intel',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1732,9 +1732,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   coastal: {
     id: 'coastal',
-    name: 'COASTAL GUN',
-    role: 'T1 Naval Defence',
-    desc: 'Seven-hex water-only coastal battery. Heavy shells engage ships and shore targets, but cannot hit aircraft.',
+    name: '해안포',
+    role: 'T1 해상 방어',
+    desc: '물 위에만 지을 수 있는 7헥스 해안 포대. 중형 포탄으로 함선과 해안 목표를 공격하지만 항공기는 맞힐 수 없다.',
     category: 'defence',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1745,7 +1745,7 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
     terrain: 'water',
     weapons: [
       {
-        name: 'Coastal Rifle',
+        name: '해안 소총포',
         damage: 70,
         range: 0,
         cooldown: 2.6,
@@ -1765,9 +1765,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   coastal2: {
     id: 'coastal2',
-    name: 'HEAVY COASTAL CANNON',
-    role: 'T2 Naval Defence',
-    desc: 'Seven-hex twin heavy coastal gun for denying narrow seas and shore approaches.',
+    name: '중형 해안 캐논',
+    role: 'T2 해상 방어',
+    desc: '좁은 바다와 해안 접근로를 봉쇄하는 7헥스 쌍열 중형 해안포.',
     category: 'defence',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1778,7 +1778,7 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
     terrain: 'water',
     weapons: [
       {
-        name: 'Twin Coastal Cannon',
+        name: '쌍열 해안 캐논',
         damage: 150,
         range: 0,
         cooldown: 3.4,
@@ -1797,9 +1797,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   repairBuoy: {
     id: 'repairBuoy',
-    name: 'REPAIR BUOY',
-    role: 'T1 Naval Utility',
-    desc: 'One-hex water-only repair buoy. Continuously restores friendly naval hulls within its short radius.',
+    name: '수리 부표',
+    role: 'T1 해상 지원',
+    desc: '물 위에만 지을 수 있는 1헥스 수리 부표. 짧은 반경 안의 아군 함선 선체를 계속 수리한다.',
     category: 'utility',
     tier: 1,
     cost: { mass: 0, energy: 0 },
@@ -1816,9 +1816,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   repairDock: {
     id: 'repairDock',
-    name: 'FLEET DRYDOCK',
-    role: 'T2 Naval Utility',
-    desc: 'Seven-hex waterborne repair dock. Restores nearby friendly ships at high throughput.',
+    name: '함대 독',
+    role: 'T2 해상 지원',
+    desc: '7헥스 수상 수리 독. 근처 아군 함선을 빠른 속도로 수리한다.',
     category: 'utility',
     tier: 2,
     cost: { mass: 0, energy: 0 },
@@ -1834,9 +1834,9 @@ export const BUILDING_DEFS: Record<string, BuildingDef> = {
   },
   wall2: {
     id: 'wall2',
-    name: 'FORTIFIED WALL',
-    role: 'T2 Barrier',
-    desc: 'Heavy three-hex wall segment with high armour.',
+    name: '강화 방벽',
+    role: 'T2 방벽',
+    desc: '장갑이 높은 3헥스 중형 방벽 구간.',
     category: 'defence',
     tier: 2,
     cost: { mass: 0, energy: 0 },

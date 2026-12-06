@@ -1121,18 +1121,18 @@ export class BattleMap {
   ): string {
     if (requireMass && this.mass[anchor]! <= 0) {
       cells.length = 0;
-      return 'REQUIRES MASS DEPOSIT';
+      return '질량 매장지 필요';
     }
-    if (!this.footprintCellsInto(anchor, kind, cells)) return 'OUT OF BOUNDS';
+    if (!this.footprintCellsInto(anchor, kind, cells)) return '범위 밖';
     const baseLevel = this.level[anchor];
     for (const c of cells) {
-      if (this.isBridge(c)) return 'CANNOT BUILD ON BRIDGE';
+      if (this.isBridge(c)) return '다리 위에는 건설 불가';
       if (terrain === 'land') {
-        if (this.isWater(c)) return 'REQUIRES LAND';
+        if (this.isWater(c)) return '육지 필요';
         if (!ignoreBlocked && this.groundBlocked[c]) return 'OBSTRUCTED';
-        if (this.level[c] !== baseLevel) return 'UNEVEN GROUND';
+        if (this.level[c] !== baseLevel) return '울퉁불퉁한 지형';
       } else {
-        if (!this.isWater(c)) return 'REQUIRES WATER';
+        if (!this.isWater(c)) return '물 위 필요';
         if (!ignoreBlocked && this.waterBlocked[c]) return 'OBSTRUCTED';
       }
     }

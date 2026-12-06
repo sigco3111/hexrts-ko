@@ -40,7 +40,7 @@ export class PlacementValidator {
     this.cells.length = 0;
     this.replace = 0;
     const def = BUILDING_DEFS[defId];
-    const reason = def ? this.reasonFor(def, anchor, player, ignoreUnits) : 'UNKNOWN STRUCTURE';
+    const reason = def ? this.reasonFor(def, anchor, player, ignoreUnits) : '알 수 없는 구조물';
     return {
       ok: reason === '',
       reason,
@@ -61,7 +61,7 @@ export class PlacementValidator {
     const buildingAt = context.buildingAt;
     cells.length = 0;
     this.replace = 0;
-    if (anchor < 0 || anchor >= map.cellCount) return 'OUT OF BOUNDS';
+    if (anchor < 0 || anchor >= map.cellCount) return '범위 밖';
     let replace = 0;
     if (def.replaces) {
       const existing = buildingAt[anchor]!;
@@ -70,7 +70,7 @@ export class PlacementValidator {
       if (existing && building?.active && building.defId === def.replaces && owner === player) {
         replace = existing;
       } else if (!def.allowsDirectPlacement) {
-        return `REQUIRES COMPLETED ${BUILDING_DEFS[def.replaces]?.name ?? def.replaces}`;
+        return `완성된 ${BUILDING_DEFS[def.replaces]?.name ?? def.replaces} 필요`;
       }
     }
     const reason = map.canPlaceInto(
@@ -86,9 +86,9 @@ export class PlacementValidator {
     for (let i = 0; i < cells.length; i++) {
       const cell = cells[i]!;
       if (!ignoreUnits) {
-        if (context.groundAt[cell] !== 0 || context.waterAt[cell] !== 0) return 'UNIT IN THE WAY';
+        if (context.groundAt[cell] !== 0 || context.waterAt[cell] !== 0) return '유닛이 길을 막음';
         if (context.reservedGround[cell] !== 0 || context.reservedWater[cell] !== 0) {
-          return 'UNIT MOVING THROUGH';
+          return '유닛이 지나가는 중';
         }
       }
       const occupant = buildingAt[cell]!;
@@ -102,7 +102,7 @@ export class PlacementValidator {
           break;
         }
       }
-      if (!hasLandAccess) return 'NO SHORE ACCESS';
+      if (!hasLandAccess) return '해안 접근 불가';
     }
     this.replace = replace;
     return '';

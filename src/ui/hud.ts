@@ -125,15 +125,15 @@ function clock(time: number): string {
 
 
 const MODE_HINTS: Record<InteractionMode, string> = {
-  none: 'STANDBY',
-  attackMove: 'ATTACK-MOVE · CLICK TARGET',
-  patrol: 'PATROL · CLICK WAYPOINT',
-  repair: 'REPAIR · CLICK FRIENDLY',
-  assist: 'ASSIST · CLICK FACILITY',
-  load: 'LOAD · CLICK FRIENDLY GROUND UNIT',
-  unload: 'UNLOAD · CLICK LANDING HEX',
-  build: 'PLACEMENT MODE',
-  rally: 'RALLY · CLICK DESTINATION',
+  none: '대기',
+  attackMove: '공격 이동 · 목표 클릭',
+  patrol: '순찰 · 경유지 클릭',
+  repair: '수리 · 아군 클릭',
+  assist: '지원 · 시설 클릭',
+  load: '탑승 · 아군 지상 유닛 클릭',
+  unload: '하차 · 착륙 헥스 클릭',
+  build: '배치 모드',
+  rally: '집결 · 목적지 클릭',
 };
 
 const MODE_DETAILS: Record<
@@ -141,38 +141,38 @@ const MODE_DETAILS: Record<
   { label: string; detail: string; icon: string }
 > = {
   attackMove: {
-    label: 'ATTACK-MOVE',
-    detail: 'Choose a destination. The formation advances and engages contacts of opportunity.',
+    label: '공격 이동',
+    detail: '목적지를 고르세요. 부대가 전진하며 마주친 적과 교전합니다.',
     icon: 'attack',
   },
   patrol: {
-    label: 'PATROL',
-    detail: 'Choose a waypoint. The formation patrols between its current position and the target.',
+    label: '순찰',
+    detail: '경유지를 고르세요. 부대가 현재 위치와 목표 사이를 순찰합니다.',
     icon: 'patrol',
   },
   repair: {
-    label: 'REPAIR',
-    detail: 'Choose a damaged friendly asset. Constructors move in and restore integrity.',
+    label: '수리',
+    detail: '손상된 아군 자산을 고르세요. 건설 유닛이 다가가 내구도를 복구합니다.',
     icon: 'repair',
   },
   assist: {
-    label: 'ASSIST',
-    detail: 'Choose a construction site or production facility to add build power.',
+    label: '지원',
+    detail: '건설 현장이나 생산 시설을 고르면 건설력을 보탭니다.',
     icon: 'assist',
   },
   load: {
-    label: 'LOAD',
-    detail: 'Choose friendly ground units to load into the selected air transport.',
+    label: '탑승',
+    detail: '선택한 공중 수송기에 태울 아군 지상 유닛을 고르세요.',
     icon: 'load',
   },
   unload: {
-    label: 'UNLOAD',
-    detail: 'Choose a landing hex. All carried units deploy to nearby free cells.',
+    label: '하차',
+    detail: '착륙 헥스를 고르세요. 실린 유닛이 모두 근처 빈 칸에 내립니다.',
     icon: 'unload',
   },
   rally: {
-    label: 'SET RALLY',
-    detail: 'Choose a rally destination for the selected production facilities.',
+    label: '집결지 설정',
+    detail: '선택한 생산 시설의 집결 목적지를 고르세요.',
     icon: 'rally',
   },
 };
@@ -182,14 +182,14 @@ const TEMPLATE = `
   <div class="topbar panel">
     <div class="brand">
       <div class="brand-sigil">${iconSVG('commander', 34)}</div>
-      <div class="brand-text"><span class="brand-main">VECTOR<span>HEX</span></span><span class="brand-sub">FIELD COMMAND SHEET · REV 04.2</span></div>
+      <div class="brand-text"><span class="brand-main">VECTOR<span>HEX</span></span><span class="brand-sub">야전 지휘 시트 · REV 04.2</span></div>
     </div>
     <div class="resources">
       <div class="res-block mass" id="res-mass" data-tip-resource="mass">
         <div class="res-icon">${iconSVG('mass', 26)}</div>
         <div class="res-body">
           <div class="res-line"><span class="res-value" id="mass-value">0</span><span class="res-cap" id="mass-cap">/2500</span></div>
-          <div class="res-tags"><span class="res-label">MASS</span><span class="res-rate" id="mass-rate">+0.0</span></div>
+          <div class="res-tags"><span class="res-label">질량</span><span class="res-rate" id="mass-rate">+0.0</span></div>
           <div class="res-bar"><i id="mass-fill"></i></div>
         </div>
       </div>
@@ -197,21 +197,21 @@ const TEMPLATE = `
         <div class="res-icon">${iconSVG('energy', 26)}</div>
         <div class="res-body">
           <div class="res-line"><span class="res-value" id="energy-value">0</span><span class="res-cap" id="energy-cap">/2500</span></div>
-          <div class="res-tags"><span class="res-label">ENERGY</span><span class="res-rate" id="energy-rate">+0.0</span></div>
+          <div class="res-tags"><span class="res-label">에너지</span><span class="res-rate" id="energy-rate">+0.0</span></div>
           <div class="res-bar"><i id="energy-fill"></i></div>
         </div>
       </div>
       <div class="net-readout">
-        <span class="net-label">NET MASS</span><span id="mass-net" class="net-value">+0.0</span>
-        <span class="net-label">NET PWR</span><span id="energy-net" class="net-value">+0.0</span>
+        <span class="net-label">순 질량</span><span id="mass-net" class="net-value">+0.0</span>
+        <span class="net-label">순 전력</span><span id="energy-net" class="net-value">+0.0</span>
       </div>
     </div>
     <div class="top-meta">
       <div class="clock"><span class="clock-label">T+</span><span id="clock">00:00</span></div>
-      <div class="badges"><span class="badge renderer" id="render-badge">RENDER</span><span class="badge net" id="net-badge">LOCAL</span></div>
-      <button class="icon-btn" id="settings-btn" title="Interface settings" aria-label="Interface settings">${iconSVG('settings', 18)}</button>
-      <button class="icon-btn" id="help-btn" title="Field manual (F1)" aria-label="Open field manual">?</button>
-      <button class="icon-btn" id="pause-btn" title="Pause (Esc)" aria-label="Pause simulation">${iconSVG('pause', 18)}</button>
+      <div class="badges"><span class="badge renderer" id="render-badge">렌더</span><span class="badge net" id="net-badge">로컬</span></div>
+      <button class="icon-btn" id="settings-btn" title="인터페이스 설정" aria-label="인터페이스 설정">${iconSVG('settings', 18)}</button>
+      <button class="icon-btn" id="help-btn" title="야전 교범 (F1)" aria-label="야전 교범 열기">?</button>
+      <button class="icon-btn" id="pause-btn" title="일시정지 (Esc)" aria-label="시뮬레이션 일시정지">${iconSVG('pause', 18)}</button>
     </div>
   </div>
 
@@ -219,57 +219,57 @@ const TEMPLATE = `
 
   <div class="left-column">
     <div class="panel context-panel" id="context-panel">
-      <div class="panel-head"><span class="panel-code">SEC. 03</span><span id="ctx-title">COMMAND</span><span id="ctx-sub" class="dim"></span><span class="panel-scale">1:240</span></div>
+      <div class="panel-head"><span class="panel-code">구역 03</span><span id="ctx-title">지휘</span><span id="ctx-sub" class="dim"></span><span class="panel-scale">1:240</span></div>
       <div class="context-content" id="context-content"></div>
-      <div class="panel-foot">SHEET 03 · SCALE 1:240 · REV 04.2</div>
+      <div class="panel-foot">시트 03 · 축척 1:240 · REV 04.2</div>
     </div>
   </div>
 
   <div class="right-column">
     <div class="panel minimap-panel">
-      <div class="panel-head"><span>SECTOR PLATE</span><span class="dim" id="map-meta">192 × 192</span></div>
-      <div class="minimap-wrap"><canvas id="minimap" role="application" tabindex="0" aria-label="Tactical minimap. Arrow keys pan the camera, Home focuses your start, left click moves the camera, right click issues orders."></canvas></div>
+      <div class="panel-head"><span>구역 지도</span><span class="dim" id="map-meta">192 × 192</span></div>
+      <div class="minimap-wrap"><canvas id="minimap" role="application" tabindex="0" aria-label="전술 미니맵. 방향키로 카메라를 이동하고, Home은 시작 지점으로, 왼쪽 클릭은 카메라 이동, 오른쪽 클릭은 명령을 내립니다."></canvas></div>
       <div class="mini-foot">
-        <span class="mini-help">LMB VIEW · RMB ISSUE · ARROWS PAN</span>
-        <div class="mini-actions" role="group" aria-label="Camera shortcuts">
-          <button class="mini-action" data-mini-camera="home" title="Focus home base (Home)">HOME</button>
-          <button class="mini-action" data-mini-camera="fit" title="Wide theater overview">WIDE</button>
+        <span class="mini-help">좌클릭 시점 · 우클릭 명령 · 방향키 이동</span>
+        <div class="mini-actions" role="group" aria-label="카메라 단축키">
+          <button class="mini-action" data-mini-camera="home" title="본진으로 이동 (Home)">본진</button>
+          <button class="mini-action" data-mini-camera="fit" title="전장 전체 보기">전체</button>
         </div>
       </div>
     </div>
     <div class="panel players-panel" id="operators-panel">
-      <button class="panel-head collapse-head" data-action="toggle-operators" aria-controls="players" aria-expanded="true"><span>OPERATORS</span><span class="dim" id="operators-toggle">−</span></button>
+      <button class="panel-head collapse-head" data-action="toggle-operators" aria-controls="players" aria-expanded="true"><span>지휘관</span><span class="dim" id="operators-toggle">−</span></button>
       <div class="players" id="players"></div>
-      <button class="players-action" data-action="scoreboard">FORCE OVERVIEW <span>SCORE</span></button>
+      <button class="players-action" data-action="scoreboard">전력 현황 <span>점수</span></button>
     </div>
     <div class="panel feed-panel">
-      <div class="panel-head"><span>SIGNAL LOG</span><span class="dim" id="feed-status">LIVE</span></div>
-      <div class="feed" id="feed" role="log" aria-live="polite" aria-relevant="additions" aria-label="Theater event feed"></div>
-      <form class="chat-bar hidden" id="chat-form" aria-label="Relay chat">
-        <label class="sr-only" for="chat-input">Relay message</label>
-        <input id="chat-input" maxlength="180" placeholder="RELAY MESSAGE" autocomplete="off" spellcheck="false">
-        <button type="submit" aria-label="Send relay message">↑</button>
+      <div class="panel-head"><span>신호 로그</span><span class="dim" id="feed-status">실시간</span></div>
+      <div class="feed" id="feed" role="log" aria-live="polite" aria-relevant="additions" aria-label="전장 이벤트 피드"></div>
+      <form class="chat-bar hidden" id="chat-form" aria-label="릴레이 채팅">
+        <label class="sr-only" for="chat-input">릴레이 메시지</label>
+        <input id="chat-input" maxlength="180" placeholder="릴레이 메시지" autocomplete="off" spellcheck="false">
+        <button type="submit" aria-label="릴레이 메시지 보내기">↑</button>
       </form>
     </div>
   </div>
 
-  <div class="group-ribbon hidden" id="group-ribbon" role="group" aria-label="Control groups">
+  <div class="group-ribbon hidden" id="group-ribbon" role="group" aria-label="부대 지정">
     ${Array.from(
       { length: 9 },
       (_, index) =>
-        `<button class="group-slot" data-group="${index}" aria-label="Recall control group ${index + 1}"><span class="group-key">${index + 1}</span><span class="group-count"></span></button>`,
+        `<button class="group-slot" data-group="${index}" aria-label="부대 ${index + 1} 호출"><span class="group-key">${index + 1}</span><span class="group-count"></span></button>`,
     ).join('')}
   </div>
 
   <div class="bottom-dock">
     <div class="panel order-panel">
-      <div class="panel-head"><span>COMMAND PLATE</span><span class="dim" id="mode-hint">STANDBY</span></div>
+      <div class="panel-head"><span>명령 패널</span><span class="dim" id="mode-hint">대기</span></div>
       <div class="orders" id="orders"></div>
     </div>
     <div class="panel selection-panel">
-      <div class="panel-head"><span class="panel-title"><span id="sel-title">NO SELECTION</span></span><span class="dim" id="sel-meta"></span></div>
+      <div class="panel-head"><span class="panel-title"><span id="sel-title">선택 없음</span></span><span class="dim" id="sel-meta"></span></div>
       <div class="selection-body">
-        <div class="cards" id="cards"><div class="empty-slot"><span class="empty-mark">◎</span><b>NO FORMATION SELECTED</b><small>LMB select · drag box · CTRL+1-9 groups</small></div></div>
+        <div class="cards" id="cards"><div class="empty-slot"><span class="empty-mark">◎</span><b>선택된 부대 없음</b><small>좌클릭 선택 · 드래그 상자 · CTRL+1-9 부대 지정</small></div></div>
         <div class="selection-summary hidden" id="selection-summary"></div>
       </div>
     </div>
@@ -530,8 +530,8 @@ export class HUD {
     this.groupTimer = 0;
     this.refreshControlGroups();
     this.feedEntries = [
-      { time: 0, text: 'Theater link established', tone: 'good' },
-      { time: 0, text: `Sector ${game.map.width} × ${game.map.height} · ${game.players.length} operators`, tone: 'info' },
+      { time: 0, text: '전장 연결 완료', tone: 'good' },
+      { time: 0, text: `구역 ${game.map.width} × ${game.map.height} · 지휘관 ${game.players.length}명`, tone: 'info' },
     ];
     this.renderFeed();
     this.unsub = game.onEvent((event) => this.handleEvent(event));
@@ -599,12 +599,12 @@ export class HUD {
     this.pendingScuttle = buildings;
     this.pauseForReferenceModal();
     this.showModal(`
-      <div class="modal-kicker bad">CONFIRM COMMAND</div>
-      <h1 class="modal-title">SCUTTLE ${buildings.length > 1 ? `${buildings.length} STRUCTURES` : 'STRUCTURE'}?</h1>
-      <p class="modal-copy">Selected structures will be destroyed immediately and cannot be recovered. Their cells are freed for new construction.</p>
+      <div class="modal-kicker bad">명령 확인</div>
+      <h1 class="modal-title">자폭: ${buildings.length > 1 ? `구조물 ${buildings.length}개` : '구조물'}?</h1>
+      <p class="modal-copy">선택한 구조물이 즉시 파괴되며 되돌릴 수 없습니다. 해당 칸은 새 건설을 위해 비워집니다.</p>
       <div class="modal-actions">
-        <button class="wide-btn accent" data-modal-action="confirm-cancel">KEEP COMMAND <span>ESC</span></button>
-        <button class="wide-btn danger" data-modal-action="confirm-scuttle">SCUTTLE ${buildings.length > 1 ? `ALL ${buildings.length}` : 'STRUCTURE'}</button>
+        <button class="wide-btn accent" data-modal-action="confirm-cancel">취소 <span>ESC</span></button>
+        <button class="wide-btn danger" data-modal-action="confirm-scuttle">자폭: ${buildings.length > 1 ? `전체 ${buildings.length}개` : '구조물'}</button>
       </div>
     `, '', true);
   }
@@ -691,22 +691,22 @@ export class HUD {
     const canPause = this.host.canPauseSimulation();
     const paused = canPause && this.host.isPaused;
     const label = !canPause
-      ? 'Open session menu'
+      ? '세션 메뉴 열기'
       : paused
-        ? 'Resume simulation'
-        : 'Pause simulation';
+        ? '시뮬레이션 재개'
+        : '시뮬레이션 일시정지';
     button.setAttribute('aria-label', label);
     button.setAttribute('aria-pressed', canPause ? String(paused) : 'false');
     button.title = !canPause
-      ? 'Session menu (Esc)'
+      ? '세션 메뉴 (Esc)'
       : paused
-        ? 'Resume (Esc)'
-        : 'Pause (Esc)';
+        ? '재개 (Esc)'
+        : '일시정지 (Esc)';
     button.innerHTML = iconSVG(!canPause ? 'network' : paused ? 'resume' : 'pause', 18);
   }
 
   pushChat(name: string, text: string): void {
-    this.pushFeed(`RELAY · ${name}: ${text}`, 'info');
+    this.pushFeed(`릴레이 · ${name}: ${text}`, 'info');
   }
 
   focusChat(): boolean {
@@ -764,7 +764,7 @@ export class HUD {
     this.refs['res-mass']?.classList.toggle('deficit', netMass < -0.05);
     this.refs['res-energy']?.classList.toggle('deficit', netEnergy < -0.05);
     this.setText('clock', clock(game.timeSeconds));
-    this.setText('feed-status', this.host.isPaused ? 'HOLD' : 'LIVE');
+    this.setText('feed-status', this.host.isPaused ? '정지' : '실시간');
 
     this.minimapTimer += dt;
     if (this.minimapDirty || this.minimapTimer > 0.15) {
@@ -999,7 +999,7 @@ export class HUD {
     const el = this.refs['feed'];
     if (!el) return;
     if (!this.feedEntries.length) {
-      el.innerHTML = '<div class="feed-empty">NO TRAFFIC</div>';
+      el.innerHTML = '<div class="feed-empty">수신 없음</div>';
       return;
     }
     el.innerHTML = this.feedEntries.map((entry) => this.feedRow(entry)).join('');
@@ -1025,13 +1025,13 @@ export class HUD {
     switch (event.type) {
       case 'underAttack':
         if (event.player === local) {
-          this.showToast('POSITION UNDER ATTACK', 'var(--flag)', 'alert');
+          this.showToast('아군 위치 피격 중', 'var(--flag)', 'alert');
           this.minimap.addPing(event.x, event.z, '#e37383');
           this.minimapDirty = true;
           this.host.alert(event.x, event.z);
           const cell = game.map.worldToCell(event.x, event.z);
           this.pushFeed(
-            `Position under attack · grid ${game.map.colOf(cell)}:${game.map.rowOf(cell)}`,
+            `아군 위치 피격 중 · 격자 ${game.map.colOf(cell)}:${game.map.rowOf(cell)}`,
             'danger',
           );
         }
@@ -1039,14 +1039,14 @@ export class HUD {
       case 'buildComplete':
         if (event.player === local) {
           const def = BUILDING_DEFS[event.defId];
-          this.showToast(`${def?.name ?? event.defId} ONLINE`, 'var(--ice)', def?.icon);
-          this.pushFeed(`${def?.name ?? event.defId} online`, 'good');
+          this.showToast(`${def?.name ?? event.defId} 가동`, 'var(--ice)', def?.icon);
+          this.pushFeed(`${def?.name ?? event.defId} 가동`, 'good');
         }
         break;
       case 'playerDefeated': {
         const p = game.players[event.player];
-        this.showToast(`${p?.name ?? 'OPERATOR'} ELIMINATED`, 'var(--flag)', 'alert');
-        this.pushFeed(`${p?.name ?? 'Operator'} eliminated`, 'warn');
+        this.showToast(`${p?.name ?? '지휘관'} 탈락`, 'var(--flag)', 'alert');
+        this.pushFeed(`${p?.name ?? '지휘관'} 탈락`, 'warn');
         break;
       }
       case 'shot':
@@ -1057,8 +1057,8 @@ export class HUD {
         // The sim reuses event objects synchronously; copy before deferring.
         const winnerTeam = event.winnerTeam;
         const resultGame = game;
-        this.showToast('THEATER RESOLVED');
-        this.pushFeed('Theater resolved · command cycle complete', 'good');
+        this.showToast('전장 종료');
+        this.pushFeed('전장 종료 · 지휘 주기 완료', 'good');
         if (this.resultTimer) window.clearTimeout(this.resultTimer);
         this.resultTimer = window.setTimeout(() => {
           this.resultTimer = 0;
@@ -1284,13 +1284,13 @@ export class HUD {
 
   private idleWorkforceMarkup(builders: number, factories: number): string {
     return `<div class="workforce-strip">
-      <button class="idle-action" data-action="idle-builders" title="Select all idle constructors (.)">
+      <button class="idle-action" data-action="idle-builders" title="대기 중인 건설 유닛 전체 선택 (.)">
         <span class="idle-icon">${iconSVG('engineer', 17)}</span>
-        <span class="idle-copy"><b>BUILDERS</b><small><em data-live-overview="idleBuilders">${builders}</em> IDLE</small></span>
+        <span class="idle-copy"><b>건설 유닛</b><small><em data-live-overview="idleBuilders">${builders}</em> 대기</small></span>
       </button>
-      <button class="idle-action" data-action="idle-factories" title="Cycle through idle factories (/)">
+      <button class="idle-action" data-action="idle-factories" title="대기 중인 공장 순환 선택 (/)">
         <span class="idle-icon">${iconSVG('factory', 17)}</span>
-        <span class="idle-copy"><b>FACTORIES</b><small><em data-live-overview="idleFactories">${factories}</em> IDLE</small></span>
+        <span class="idle-copy"><b>공장</b><small><em data-live-overview="idleFactories">${factories}</em> 대기</small></span>
       </button>
     </div>`;
   }
@@ -1298,8 +1298,8 @@ export class HUD {
   private renderOverview(game: Game): void {
     const local = game.getLocalPlayer();
     if (!local) return;
-    this.refs['ctx-title']!.textContent = 'COMMAND';
-    this.refs['ctx-sub']!.textContent = 'LIVE';
+    this.refs['ctx-title']!.textContent = '지휘';
+    this.refs['ctx-sub']!.textContent = '실시간';
     const idle = this.idleCounts(game, local.id);
     const myUnits = game.unitsOf(local.id);
     const myBuildings = game.buildingsOf(local.id);
@@ -1309,65 +1309,65 @@ export class HUD {
     });
     const commander = myUnits.find((e) => game.getUnit(e)?.def.id === 'commander');
     const objective = !factory
-      ? 'BUILD A LAND FACTORY'
+      ? '지상 공장을 건설하세요'
       : !commander
-        ? 'EXPAND YOUR ARMY'
-        : 'EXPAND · TECH · ELIMINATE';
+        ? '군대를 늘리세요'
+        : '확장 · 기술 · 섬멸';
     const detail = !factory
-      ? 'Your command mech can construct the base. Build a land factory to begin production.'
-      : 'Build extractors on crystal fields, generators, and T1 factories. T1 engineers can build advanced factories; Field Engineers unlock the rest of T2, jets and capital ships.';
+      ? '지휘 메카로 기지를 건설할 수 있습니다. 지상 공장을 지어 생산을 시작하세요.'
+      : '수정 지대에 추출기를, 그리고 발전기와 T1 공장을 지으세요. T1 공병은 고급 공장을 짓고, 야전 공병은 나머지 T2와 제트기, 주력함을 열어 줍니다.';
     if (!this.overviewExpanded) {
-      this.refs['ctx-sub']!.textContent = 'MINIMISED';
+      this.refs['ctx-sub']!.textContent = '최소화됨';
       this.refs['context-content']!.innerHTML = `
         <div class="overview-mini">
           <h3>${escapeText(objective)}</h3>
           <p>${escapeText(detail)}</p>
           <div class="mini-stats">
-            <span>ARMY <b data-live-overview="army">${myUnits.length}</b></span>
-            <span>MASS <b data-live-overview="mass">+${local.incomeMass.toFixed(1)}</b></span>
+            <span>군대 <b data-live-overview="army">${myUnits.length}</b></span>
+            <span>질량 <b data-live-overview="mass">+${local.incomeMass.toFixed(1)}</b></span>
             <span>PWR <b data-live-overview="power">+${local.incomeEnergy.toFixed(0)}</b></span>
           </div>
           ${this.idleWorkforceMarkup(idle.builders, idle.factories)}
-          <button class="wide-btn" data-action="expand-overview">EXPAND COMMAND OVERVIEW</button>
+          <button class="wide-btn" data-action="expand-overview">지휘 개요 펼치기</button>
         </div>`;
       return;
     }
     this.refs['context-content']!.innerHTML = `
-      <button class="wide-btn compact-action" data-action="collapse-overview">MINIMISE OVERVIEW</button>
+      <button class="wide-btn compact-action" data-action="collapse-overview">개요 접기</button>
       <div class="overview-hero">
         <h2>${escapeText(objective)}</h2>
         <p>${escapeText(detail)}</p>
       </div>
       <div class="stat-grid">
-        <div class="stat"><span>ARMY</span><b data-live-overview="army">${myUnits.length}</b></div>
-        <div class="stat"><span>STRUCTURES</span><b data-live-overview="structures">${myBuildings.length}</b></div>
-        <div class="stat"><span>MASS IN</span><b data-live-overview="mass">+${local.incomeMass.toFixed(1)}</b></div>
-        <div class="stat"><span>ENERGY IN</span><b data-live-overview="power">+${local.incomeEnergy.toFixed(0)}</b></div>
+        <div class="stat"><span>군대</span><b data-live-overview="army">${myUnits.length}</b></div>
+        <div class="stat"><span>구조물</span><b data-live-overview="structures">${myBuildings.length}</b></div>
+        <div class="stat"><span>질량 수입</span><b data-live-overview="mass">+${local.incomeMass.toFixed(1)}</b></div>
+        <div class="stat"><span>에너지 수입</span><b data-live-overview="power">+${local.incomeEnergy.toFixed(0)}</b></div>
       </div>
       <div class="intel-block">
-        <div class="eyebrow">WORKFORCE</div>
+        <div class="eyebrow">작업 인력</div>
         ${this.idleWorkforceMarkup(idle.builders, idle.factories)}
       </div>
       <div class="intel-block">
-        <div class="eyebrow">THEATER NOTES</div>
-        <div class="intel-row"><span>HEX PITCH</span><b>2.8 M</b></div>
-        <div class="intel-row"><span>DOMAINS</span><b>LAND · AIR · SEA</b></div>
-        <div class="intel-row"><span>ECONOMY</span><b>CONTINUOUS FLOW</b></div>
-        <div class="intel-row"><span>BUILD POWER</span><b>ENGINEER ASSIST</b></div>
+        <div class="eyebrow">전장 메모</div>
+        <div class="intel-row"><span>헥스 간격</span><b>2.8 M</b></div>
+        <div class="intel-row"><span>영역</span><b>지상 · 공중 · 해상</b></div>
+        <div class="intel-row"><span>경제</span><b>연속 흐름</b></div>
+        <div class="intel-row"><span>건설력</span><b>ENGINEER ASSIST</b></div>
       </div>
       <div class="quick-keys">
-        <div><kbd>WASD</kbd><span>PAN</span><div><kbd>Q</kbd><kbd>E</kbd><span>ROTATE</span></div></div>
-        <div><kbd>T</kbd><span>ATTACK-MOVE</span><div><kbd>B</kbd><span>BUILD MENU</span></div></div>
-        <div><kbd>ESC</kbd><span>PAUSE / CANCEL</span><div><kbd>F1</kbd><span>MANUAL</span></div></div>
+        <div><kbd>WASD</kbd><span>이동</span><div><kbd>Q</kbd><kbd>E</kbd><span>회전</span></div></div>
+        <div><kbd>T</kbd><span>공격 이동</span><div><kbd>B</kbd><span>건설 메뉴</span></div></div>
+        <div><kbd>ESC</kbd><span>일시정지 / 취소</span><div><kbd>F1</kbd><span>교범</span></div></div>
       </div>
       <div class="intel-block">
-        <div class="eyebrow">SHEET LEGEND</div>
-        <div class="legend-row"><i class="legend-swatch mass"></i><span>MASS FLOW</span></div>
-        <div class="legend-row"><i class="legend-swatch energy"></i><span>GRID POWER</span></div>
-        <div class="legend-row"><i class="legend-swatch team"></i><span>TEAM ASSET</span></div>
-        <div class="legend-row"><i class="legend-swatch threat"></i><span>THREAT / DEFICIT</span></div>
+        <div class="eyebrow">시트 범례</div>
+        <div class="legend-row"><i class="legend-swatch mass"></i><span>질량 흐름</span></div>
+        <div class="legend-row"><i class="legend-swatch energy"></i><span>전력망</span></div>
+        <div class="legend-row"><i class="legend-swatch team"></i><span>아군 자산</span></div>
+        <div class="legend-row"><i class="legend-swatch threat"></i><span>위협 / 부족</span></div>
       </div>
-      <button class="wide-btn" data-action="manual">OPEN FIELD MANUAL <span>F1</span></button>
+      <button class="wide-btn" data-action="manual">야전 교범 열기 <span>F1</span></button>
     `;
   }
 
@@ -1378,8 +1378,8 @@ export class HUD {
     const drawEnergy = work.reduce((n, s) => n + s.energyPerSecond, 0);
     const paused =
       builders.length > 0 && builders.every((e) => game.getUnit(e)?.workPaused);
-    this.refs['ctx-title']!.textContent = 'CONSTRUCTION';
-    this.refs['ctx-sub']!.textContent = `${builders.length} BUILDER${builders.length === 1 ? '' : 'S'}`;
+    this.refs['ctx-title']!.textContent = '건설';
+    this.refs['ctx-sub']!.textContent = `건설 유닛 ${builders.length}`;
     const defs = this.buildableDefs(builders);
     const categories: BuildCategoryTab[] = [
       'all',
@@ -1405,9 +1405,9 @@ export class HUD {
       const lockedLabel =
         requiredTier > 1
           ? def.requiredBuilderDomain === 'water'
-            ? 'T2 NAVAL CONSTRUCTOR REQUIRED'
-            : 'T2 CONSTRUCTOR REQUIRED'
-          : 'NAVAL CONSTRUCTOR REQUIRED';
+            ? 'T2 해상 건설 유닛 필요'
+            : 'T2 건설 유닛 필요'
+          : '해상 건설 유닛 필요';
       return `<button class="build-card ${active ? 'active' : ''} ${tierLocked ? 'locked' : ''}" data-build="${def.id}" data-tip-def="${def.id}" ${tierLocked ? 'disabled' : ''}>
         ${def.hotkey ? `<span class="kbd">ALT·${def.hotkey}</span>` : ''}
         <span class="card-icon">${iconSVG(def.icon, 34)}</span>
@@ -1418,9 +1418,9 @@ export class HUD {
       </button>`;
     };
     const tierMeta: Record<number, { title: string; hint: string }> = {
-      1: { title: 'TIER 1', hint: 'STANDARD · T2 OPEN' },
-      2: { title: 'TIER 2', hint: maxBuilderTier >= 2 ? 'ADVANCED' : 'T2 TECH NEEDS AN ADVANCED CONSTRUCTOR' },
-      3: { title: 'TIER 3', hint: 'EXPERIMENTAL' },
+      1: { title: '티어 1', hint: '표준 · T2 개방' },
+      2: { title: '티어 2', hint: maxBuilderTier >= 2 ? '고급' : 'T2 기술에는 고급 건설 유닛이 필요' },
+      3: { title: '티어 3', hint: '실험' },
     };
     const tierSections = groupBuildingsByTier(visibleDefs)
       .map(({ tier, defs: tierDefs }) => {
@@ -1435,26 +1435,26 @@ export class HUD {
     this.refs['context-content']!.innerHTML = `
       <div class="builder-banner">
         <span class="pulse-dot"></span>
-        <div><b>${builders.length} CONSTRUCTOR${builders.length === 1 ? '' : 'S'} READY</b><small>Select a structure, then place it on a valid hex.</small></div>
+        <div><b>건설 유닛 ${builders.length}기 준비 완료</b><small>구조물을 고른 뒤 유효한 헥스에 배치하세요.</small></div>
       </div>
       <div class="stat-strip">
-        <span>BUILD PWR <b data-live-work="buildPower">${buildPower.toFixed(1)}</b></span>
-        <span>DRAW <b data-live-work="draw">${drawReadout(drawMass, drawEnergy)}</b></span>
-        <span>CONSTRUCTORS <b>${builders.length}${paused ? ' · PAUSED' : ''}</b></span>
+        <span>건설력 <b data-live-work="buildPower">${buildPower.toFixed(1)}</b></span>
+        <span>소모 <b data-live-work="draw">${drawReadout(drawMass, drawEnergy)}</b></span>
+        <span>건설 유닛 <b>${builders.length}${paused ? ' · 일시정지' : ''}</b></span>
       </div>
       <div class="category-tabs">
         ${categories
           .map(
-            (cat) => `<button class="cat-tab ${cat === this.buildCategory ? 'active' : ''}" data-cat="${cat}" aria-pressed="${cat === this.buildCategory}">${cat === 'all' ? 'ALL' : BUILDING_CATEGORY_LABEL[cat]}</button>`,
+            (cat) => `<button class="cat-tab ${cat === this.buildCategory ? 'active' : ''}" data-cat="${cat}" aria-pressed="${cat === this.buildCategory}">${cat === 'all' ? '전체' : BUILDING_CATEGORY_LABEL[cat]}</button>`,
           )
           .join('')}
       </div>
-      <div class="build-tier-list">${tierSections || '<div class="empty-slot">NO STRUCTURES</div>'}</div>
+      <div class="build-tier-list">${tierSections || '<div class="empty-slot">구조물 없음</div>'}</div>
       <div class="context-actions">
-        <button class="wide-btn" data-action="toggle-work">${paused ? 'RESUME CONSTRUCTION' : 'PAUSE CONSTRUCTION'} <span>H</span></button>
+        <button class="wide-btn" data-action="toggle-work">${paused ? '건설 재개' : '건설 일시정지'} <span>H</span></button>
       </div>
       <div class="context-foot">
-        <span><kbd>LMB</kbd> PLACE</span><span><kbd>SHIFT</kbd> QUEUE</span><span><kbd>SHIFT+RMB DRAG</kbd> FILL</span><span><kbd>ALT+KEY</kbd> BUILD</span><span><kbd>H</kbd> ${paused ? 'RESUME' : 'PAUSE'}</span><span><kbd>ESC</kbd> CANCEL</span>
+        <span><kbd>좌클릭</kbd> 배치</span><span><kbd>SHIFT</kbd> 예약</span><span><kbd>SHIFT+우클릭 드래그</kbd> 채우기</span><span><kbd>ALT+키</kbd> 건설</span><span><kbd>H</kbd> ${paused ? '재개' : '일시정지'}</span><span><kbd>ESC</kbd> 취소</span>
       </div>
     `;
     this.trackLiveWork(builders);
@@ -1464,7 +1464,7 @@ export class HUD {
     const b = game.getBuilding(facility);
     const def = b?.def;
     if (!b || !def?.production || !b.queue.length) return '';
-    if (b.paused) return 'PAUSED';
+    if (b.paused) return '일시정지';
     const power = def.production.buildPower + b.assistPower;
     let seconds = 0;
     for (let i = 0; i < b.queue.length; i++) {
@@ -1497,7 +1497,7 @@ export class HUD {
     const drawEnergy = work.reduce((n, s) => n + s.energyPerSecond, 0);
     this.refs['ctx-title']!.textContent = def.name;
     this.refs['ctx-sub']!.textContent = `T${def.tier} · ${group.length} ${
-      paused ? 'PAUSED' : idle ? 'IDLE' : 'ONLINE'
+      paused ? '일시정지' : idle ? '대기' : '가동'
     }`;
 
     const unitIds = def.production.units;
@@ -1507,7 +1507,7 @@ export class HUD {
           .map((id) => UNIT_DEFS[id])
           .filter((u): u is UnitDef => !!u && u.tier === tier);
         if (!units.length) return '';
-        return `<div class="tier-block"><div class="tier-label">TIER ${tier}</div>
+        return `<div class="tier-block"><div class="tier-label">티어 ${tier}</div>
           <div class="prod-grid">${units
             .map((u) => {
               const seconds = u.buildTime / Math.max(0.01, def.production!.buildPower);
@@ -1545,52 +1545,52 @@ export class HUD {
         return `<div class="queue-group">
           <div class="queue-group-head">
             <span>${iconSVG(def.icon, 14)} FACILITY ${index + 1}</span>
-            <span>${fb.queue.length} QUEUED</span>
+            <span>대기열 ${fb.queue.length}</span>
             <span class="q-eta" data-queue-eta="${facility}">${this.queueEta(game, facility)}</span>
           </div>
-          ${rows || '<div class="empty-slot queue-empty">QUEUE EMPTY</div>'}
+          ${rows || '<div class="empty-slot queue-empty">대기열 비어 있음</div>'}
         </div>`;
       })
       .join('');
 
-    const catalog = groups || '<div class="empty-slot">NO UNITS AVAILABLE</div>';
+    const catalog = groups || '<div class="empty-slot">생산 가능한 유닛 없음</div>';
     const queueBody =
       queueMarkup ||
-      '<div class="empty-slot production-queue-empty"><span class="empty-mark">◇</span><b>QUEUE EMPTY</b><small>Select a unit from the catalog to begin production.</small></div>';
+      '<div class="empty-slot production-queue-empty"><span class="empty-mark">◇</span><b>대기열 비어 있음</b><small>목록에서 유닛을 골라 생산을 시작하세요.</small></div>';
     const tab = this.productionTab;
     this.refs['context-content']!.innerHTML = `
       <div class="factory-head">
         <div class="factory-icon">${iconSVG(def.icon, 46)}</div>
         <div class="factory-copy"><h3>${escapeText(def.name)} <span>T${def.tier} · ${def.role.toUpperCase()}</span></h3>
         <p title="${escapeAttr(def.desc)}">${escapeText(def.desc)}</p></div>
-        <span class="status-chip ${paused ? 'warn' : idle ? 'idle' : 'online'}">${paused ? 'PAUSED' : idle ? 'IDLE' : 'ONLINE'}</span>
+        <span class="status-chip ${paused ? 'warn' : idle ? 'idle' : 'online'}">${paused ? '일시정지' : idle ? '대기' : '가동'}</span>
       </div>
       <div class="stat-strip production-stats">
-        <span>BUILD PWR <b data-live-work="buildPower">${(def.production.buildPower * group.length + totalAssist).toFixed(1)}</b></span>
-        <span>DRAW <b data-live-work="draw">${drawReadout(drawMass, drawEnergy)}</b></span>
-        <span>FACILITIES <b>${group.length}</b></span>
-        <span>UNITS <b>${unitIds.length}</b></span>
+        <span>건설력 <b data-live-work="buildPower">${(def.production.buildPower * group.length + totalAssist).toFixed(1)}</b></span>
+        <span>소모 <b data-live-work="draw">${drawReadout(drawMass, drawEnergy)}</b></span>
+        <span>시설 <b>${group.length}</b></span>
+        <span>유닛 <b>${unitIds.length}</b></span>
       </div>
       <div class="context-tabs" role="tablist" aria-label="Production views">
-        <button role="tab" id="prod-tab-catalog" aria-controls="prod-tab-body" aria-selected="${tab === 'catalog'}" tabindex="${tab === 'catalog' ? '0' : '-1'}" class="context-tab ${tab === 'catalog' ? 'active' : ''}" data-prod-tab="catalog">CATALOG <span>${unitIds.length}</span></button>
-        <button role="tab" id="prod-tab-queue" aria-controls="prod-tab-body" aria-selected="${tab === 'queue'}" tabindex="${tab === 'queue' ? '0' : '-1'}" class="context-tab ${tab === 'queue' ? 'active' : ''}" data-prod-tab="queue">QUEUES <span>${totalQueued}</span></button>
-        <span class="context-tab-meta">${repeatOn ? 'REPEAT ON' : 'REPEAT OFF'}</span>
+        <button role="tab" id="prod-tab-catalog" aria-controls="prod-tab-body" aria-selected="${tab === 'catalog'}" tabindex="${tab === 'catalog' ? '0' : '-1'}" class="context-tab ${tab === 'catalog' ? 'active' : ''}" data-prod-tab="catalog">목록 <span>${unitIds.length}</span></button>
+        <button role="tab" id="prod-tab-queue" aria-controls="prod-tab-body" aria-selected="${tab === 'queue'}" tabindex="${tab === 'queue' ? '0' : '-1'}" class="context-tab ${tab === 'queue' ? 'active' : ''}" data-prod-tab="queue">대기열 <span>${totalQueued}</span></button>
+        <span class="context-tab-meta">${repeatOn ? '반복 켜짐' : '반복 꺼짐'}</span>
       </div>
       <div class="production-tab-body ${tab === 'queue' ? 'is-queue' : 'is-catalog'}" id="prod-tab-body" role="tabpanel" tabindex="0" aria-labelledby="${tab === 'queue' ? 'prod-tab-queue' : 'prod-tab-catalog'}">
         ${tab === 'queue' ? `<div class="queue-panel">${queueBody}</div>` : catalog}
       </div>
       <div class="context-actions">
-        <button class="wide-btn" data-action="rally">RALLY <span>Y</span></button>
-        <button class="wide-btn" data-action="toggle-work">${paused ? 'RESUME' : 'PAUSE'} <span>H</span></button>
-        <button class="wide-btn ${repeatOn ? 'accent' : ''}" data-action="repeat">${repeatOn ? 'REPEAT ON' : 'REPEAT OFF'} <span>Z</span></button>
-        ${totalQueued > 0 ? '<button class="wide-btn danger" data-action="cancel-all-queues">CLEAR QUEUES</button>' : ''}
+        <button class="wide-btn" data-action="rally">집결지 <span>Y</span></button>
+        <button class="wide-btn" data-action="toggle-work">${paused ? '재개' : '일시정지'} <span>H</span></button>
+        <button class="wide-btn ${repeatOn ? 'accent' : ''}" data-action="repeat">${repeatOn ? '반복 켜짐' : '반복 꺼짐'} <span>Z</span></button>
+        ${totalQueued > 0 ? '<button class="wide-btn danger" data-action="cancel-all-queues">대기열 비우기</button>' : ''}
       </div>
-      <div class="context-foot"><span><kbd>LMB</kbd> QUEUE UNIT</span><span><kbd>SHIFT+LMB</kbd> ×5</span><span><kbd>ALT+KEY</kbd> QUEUE</span><span><kbd>H</kbd> ${paused ? 'RESUME' : 'PAUSE'}</span><span><kbd>Z</kbd> REPEAT</span></div>
+      <div class="context-foot"><span><kbd>좌클릭</kbd> 유닛 예약</span><span><kbd>SHIFT+좌클릭</kbd> ×5</span><span><kbd>ALT+키</kbd> 예약</span><span><kbd>H</kbd> ${paused ? '재개' : '일시정지'}</span><span><kbd>Z</kbd> 반복</span></div>
     `;
     if (selectedBuildings.length > group.length) {
       const extra = document.createElement('div');
       extra.className = 'multi-note';
-      extra.textContent = `${group.length} ${def.name.toUpperCase()} GROUPED · ${selectedBuildings.length - group.length} OTHER STRUCTURE${selectedBuildings.length - group.length === 1 ? '' : 'S'} IGNORED`;
+      extra.textContent = `${def.name.toUpperCase()} ${group.length}개 묶음 · 다른 구조물 ${selectedBuildings.length - group.length}개 제외`;
       this.refs['context-content']!.prepend(extra);
     }
     this.trackLiveWork(group);
@@ -1598,9 +1598,9 @@ export class HUD {
 
   private structureAbilityStats(def: BuildingDef): Array<[string, string]> {
     const stats: Array<[string, string]> = [];
-    if (def.radar) stats.push(['RADAR', `${Math.round(def.radar.range)} M`]);
+    if (def.radar) stats.push(['레이더', `${Math.round(def.radar.range)} M`]);
     if (def.shield) {
-      stats.push(['SHIELD', `${Math.round(def.shield.radius)} M · ${Math.round(def.shield.strength)}`]);
+      stats.push(['실드', `${Math.round(def.shield.radius)} M · ${Math.round(def.shield.strength)}`]);
     }
     if (def.repairAura) {
       stats.push([
@@ -1608,7 +1608,7 @@ export class HUD {
         `${Math.round(def.repairAura.radius)} M · +${def.repairAura.hpPerSecond}/S`,
       ]);
     }
-    if (def.storage) stats.push(['STORAGE', `+${fmt(def.storage)} M/E`]);
+    if (def.storage) stats.push(['저장', `+${fmt(def.storage)} M/E`]);
     return stats;
   }
 
@@ -1629,24 +1629,24 @@ export class HUD {
     const allWorkPaused =
       pauseTargets.length > 0 &&
       pauseTargets.every((e) => !!game.getBuilding(e)?.paused);
-    const pauseLabel = `${allWorkPaused ? 'RESUME' : 'PAUSE'}${
-      pauseTargets.length > 1 ? ' ALL' : ''
-    } WORK`;
+    const pauseLabel = `${allWorkPaused ? '작업 재개' : '작업 일시정지'}${
+      pauseTargets.length > 1 ? ' (전체)' : ''
+    }`;
     const idle = !!def.production && b.active && !b.paused && b.queue.length === 0;
     const count = buildings.length;
     this.refs['ctx-title']!.textContent = def.name;
     this.refs['ctx-sub']!.textContent = `${def.category.toUpperCase()} · T${def.tier}${
-      b.paused ? ' · PAUSED' : idle ? ' · IDLE' : ''
-    }${count > 1 ? ` · ${count} SELECTED` : ''}`;
+      b.paused ? ' · 일시정지' : idle ? ' · 대기' : ''
+    }${count > 1 ? ` · ${count}개 선택` : ''}`;
     const income = def.massIncome
-      ? `MASS +${def.massIncome.toFixed(1)}/S`
+      ? `질량 +${def.massIncome.toFixed(1)}/초`
       : def.energyIncome
-        ? `ENERGY +${def.energyIncome.toFixed(0)}/S`
+        ? `에너지 +${def.energyIncome.toFixed(0)}/초`
         : def.energyToMass
-          ? `MASS +${def.energyToMass.massPerSecond.toFixed(1)}/S · PWR −${def.energyToMass.energyPerSecond.toFixed(0)}/S`
+          ? `질량 +${def.energyToMass.massPerSecond.toFixed(1)}/초 · 전력 −${def.energyToMass.energyPerSecond.toFixed(0)}/초`
           : def.energyUse
-            ? `ENERGY −${def.energyUse.toFixed(0)}/S`
-            : 'NO FLOW';
+            ? `에너지 −${def.energyUse.toFixed(0)}/초`
+            : '흐름 없음';
     this.refs['context-content']!.innerHTML = `
       <div class="dossier-head">
         <div class="dossier-icon">${iconSVG(def.icon, 54)}</div>
@@ -1657,26 +1657,26 @@ export class HUD {
         <div class="tier-tag">${count > 1 ? `×${count}` : `T${def.tier}`}</div>
       </div>
       <p class="dossier-desc">${escapeText(def.desc)}</p>
-      <div class="hp-row"><span>INTEGRITY</span><b data-live-hp-text="${first}">${fmt(h?.hp ?? 0)} / ${fmt(h?.maxHp ?? 0)}</b></div>
+      <div class="hp-row"><span>내구도</span><b data-live-hp-text="${first}">${fmt(h?.hp ?? 0)} / ${fmt(h?.maxHp ?? 0)}</b></div>
       <div class="big-hp"><i data-live-hp="${first}" style="transform:scaleX(${Math.max(0, Math.min(1, (h?.hp ?? 0) / Math.max(1, h?.maxHp ?? 1)))})"></i></div>
       <div class="stat-grid compact">
-        <div class="stat"><span>${def.terrain === 'water' ? 'WATER' : 'FOOTPRINT'}</span><b>${FOOTPRINTS[def.footprint].length} HEX</b></div>
-        <div class="stat"><span>VISION</span><b>${Math.round(def.vision)} M</b></div>
-        <div class="stat"><span>FLOW</span><b>${income}</b></div>
-        <div class="stat"><span>STATUS</span><b>${b.paused ? 'PAUSED' : b.active ? idle ? 'IDLE' : 'ONLINE' : 'CONSTRUCTION'}</b></div>
-        <div class="stat"><span>BUILD PWR</span><b data-live-work="buildPower">${work.buildPower.toFixed(1)}</b></div>
-        <div class="stat"><span>DRAW</span><b data-live-work="draw">${drawReadout(work.massPerSecond, work.energyPerSecond)}</b></div>
+        <div class="stat"><span>${def.terrain === 'water' ? '수상' : '점유'}</span><b>${FOOTPRINTS[def.footprint].length} 헥스</b></div>
+        <div class="stat"><span>시야</span><b>${Math.round(def.vision)} m</b></div>
+        <div class="stat"><span>흐름</span><b>${income}</b></div>
+        <div class="stat"><span>상태</span><b>${b.paused ? '일시정지' : b.active ? idle ? '대기' : '가동' : '건설 중'}</b></div>
+        <div class="stat"><span>건설력</span><b data-live-work="buildPower">${work.buildPower.toFixed(1)}</b></div>
+        <div class="stat"><span>소모</span><b data-live-work="draw">${drawReadout(work.massPerSecond, work.energyPerSecond)}</b></div>
         ${this.structureAbilityStats(def)
           .map(([label, value]) => `<div class="stat"><span>${label}</span><b>${value}</b></div>`)
           .join('')}
       </div>
-      ${!b.active ? `<div class="construct-row"><span>CONSTRUCTION</span><div class="q-bar"><i data-live-construct-bar="${first}" style="transform:scaleX(${Math.max(0, Math.min(1, b.progress))})"></i></div><b data-live-construct-pct="${first}">${Math.floor(b.progress * 100)}%</b></div>` : ''}
+      ${!b.active ? `<div class="construct-row"><span>건설</span><div class="q-bar"><i data-live-construct-bar="${first}" style="transform:scaleX(${Math.max(0, Math.min(1, b.progress))})"></i></div><b data-live-construct-pct="${first}">${Math.floor(b.progress * 100)}%</b></div>` : ''}
       ${
         def.production
-          ? `<div class="intel-block"><div class="eyebrow">PRODUCTION</div>
-              <div class="intel-row"><span>UNITS</span><b>${def.production.units.length}</b></div>
-              <div class="intel-row"><span>BUILD POWER</span><b>${def.production.buildPower.toFixed(1)}</b></div>
-              <div class="intel-row"><span>TIER</span><b>T${def.tier}</b></div></div>`
+          ? `<div class="intel-block"><div class="eyebrow">생산</div>
+              <div class="intel-row"><span>유닛</span><b>${def.production.units.length}</b></div>
+              <div class="intel-row"><span>건설력</span><b>${def.production.buildPower.toFixed(1)}</b></div>
+              <div class="intel-row"><span>티어</span><b>T${def.tier}</b></div></div>`
           : ''
       }
       ${
@@ -1684,16 +1684,16 @@ export class HUD {
           ? `<button class="wide-btn" data-action="toggle-work">${pauseLabel} <span>H</span></button>`
           : ''
       }
-      <button class="wide-btn danger" data-action="self-destruct">SELF-DESTRUCT${count > 1 ? ` ${count} STRUCTURES` : ''} <span>DEL</span></button>
-      <div class="context-foot"><span><kbd>RMB</kbd> ASSIGN ENGINEERS</span>${def.production ? '<span><kbd>Y</kbd> RALLY</span>' : ''}${canPauseWork ? `<span><kbd>H</kbd> ${allWorkPaused ? 'RESUME' : 'PAUSE'} WORK</span>` : ''}<span><kbd>DEL</kbd> SCUTTLE ${count > 1 ? `ALL ${count}` : 'STRUCTURE'}</span></div>
+      <button class="wide-btn danger" data-action="self-destruct">자폭${count > 1 ? ` (구조물 ${count}개)` : ''} <span>DEL</span></button>
+      <div class="context-foot"><span><kbd>우클릭</kbd> 공병 배정</span>${def.production ? '<span><kbd>Y</kbd> 집결지</span>' : ''}${canPauseWork ? `<span><kbd>H</kbd> 작업 ${allWorkPaused ? '재개' : '일시정지'}</span>` : ''}<span><kbd>DEL</kbd> 자폭 ${count > 1 ? `전체 ${count}개` : '구조물'}</span></div>
     `;
     this.trackLiveWork([first]);
   }
 
   private renderSelectionDossier(game: Game, sel: Entity[]): void {
     const groups = this.currentGroups();
-    this.refs['ctx-title']!.textContent = 'SELECTION';
-    this.refs['ctx-sub']!.textContent = `${sel.length} ${sel.length === 1 ? 'ENTITY' : 'ENTITIES'}`;
+    this.refs['ctx-title']!.textContent = '선택';
+    this.refs['ctx-sub']!.textContent = `${sel.length}개 개체`;
     let builderCount = 0;
     let buildPower = 0;
     let drawMass = 0;
@@ -1732,7 +1732,7 @@ export class HUD {
       ? def.weapons
           .map(
             (w) =>
-              `<div class="weapon-row"><span>${escapeText(w.name)}</span><b>${Math.round(w.damage)} DMG</b><small>${Math.round(w.range)}M · ${w.projectile === 'beam' ? 'HITSCAN' : `${Math.round(w.speed)} M/S`} · ${w.targets.map(domainLabel).join('/')}</small></div>`,
+              `<div class="weapon-row"><span>${escapeText(w.name)}</span><b>피해 ${Math.round(w.damage)}</b><small>${Math.round(w.range)}m · ${w.projectile === 'beam' ? '즉시 명중' : `${Math.round(w.speed)} m/초`} · ${w.targets.map(domainLabel).join('/')}</small></div>`,
           )
           .join('')
       : '';
@@ -1741,42 +1741,42 @@ export class HUD {
         <div class="dossier-icon">${iconSVG(first.icon, 54)}</div>
         <div class="dossier-title">
           <h2 title="${escapeAttr(first.name)}">${escapeText(first.name)}</h2>
-          <div class="owner-line"><span class="team-dot" style="--team:#${(owner?.color ?? 0xffffff).toString(16).padStart(6, '0')}"></span>${escapeText(owner?.name ?? '')} · ${groups.length > 1 ? 'MIXED GROUP' : def ? escapeText(def.role).toUpperCase() : 'STRUCTURE'}</div>
+          <div class="owner-line"><span class="team-dot" style="--team:#${(owner?.color ?? 0xffffff).toString(16).padStart(6, '0')}"></span>${escapeText(owner?.name ?? '')} · ${groups.length > 1 ? '혼성 부대' : def ? escapeText(def.role).toUpperCase() : '구조물'}</div>
         </div>
         <div class="tier-tag selection-count">×${sel.length}</div>
       </div>
       ${def ? `<p class="dossier-desc">${escapeText(def.desc)}</p>` : ''}
       ${
         mixed
-          ? `<div class="hp-row"><span>FORMATION INTEGRITY</span><b data-live-formation-hp>${fmt(totalHp)} / ${fmt(totalMaxHp)}</b></div>
+          ? `<div class="hp-row"><span>부대 내구도</span><b data-live-formation-hp>${fmt(totalHp)} / ${fmt(totalMaxHp)}</b></div>
              <div class="big-hp"><i data-live-formation-bar style="transform:scaleX(${Math.max(0, Math.min(1, totalHp / Math.max(1, totalMaxHp)))})"></i></div>`
-          : `<div class="hp-row"><span>INTEGRITY</span><b data-live-hp-text="${primary}">${fmt(hp?.hp ?? 0)} / ${fmt(hp?.maxHp ?? 0)}</b></div>
+          : `<div class="hp-row"><span>내구도</span><b data-live-hp-text="${primary}">${fmt(hp?.hp ?? 0)} / ${fmt(hp?.maxHp ?? 0)}</b></div>
              <div class="big-hp"><i data-live-hp="${primary}" style="transform:scaleX(${Math.max(0, Math.min(1, (hp?.hp ?? 0) / Math.max(1, hp?.maxHp ?? 1)))})"></i></div>`
       }
       ${
         def
           ? `<div class="stat-grid compact">
-              <div class="stat"><span>DOMAIN</span><b>${domainLabel(def.domain)}</b></div>
-              <div class="stat"><span>HEXES</span><b>${def.hexFootprint ?? 1}</b></div>
-              <div class="stat"><span>WEAPONS</span><b>${def.weapons.length}</b></div>
-              <div class="stat"><span>SPEED</span><b>${def.speed.toFixed(1)} M/S</b></div>
-              <div class="stat"><span>VISION</span><b>${def.vision} M</b></div>
+              <div class="stat"><span>영역</span><b>${domainLabel(def.domain)}</b></div>
+              <div class="stat"><span>헥스</span><b>${def.hexFootprint ?? 1}</b></div>
+              <div class="stat"><span>무장</span><b>${def.weapons.length}</b></div>
+              <div class="stat"><span>속도</span><b>${def.speed.toFixed(1)} m/초</b></div>
+              <div class="stat"><span>시야</span><b>${def.vision} m</b></div>
             </div>`
           : ''
       }
-      ${def?.transportCapacity ? `<div class="intel-block"><div class="eyebrow">AIRLIFT</div><div class="intel-row"><span>CARGO SLOTS</span><b>${u?.cargo.length ?? 0} / ${def.transportCapacity}</b></div><div class="intel-row"><span>LOAD / UNLOAD</span><b>L / U</b></div></div>` : ''}
-      ${weaponRows ? `<div class="intel-block"><div class="eyebrow">ARMAMENT</div>${weaponRows}</div>` : ''}
+      ${def?.transportCapacity ? `<div class="intel-block"><div class="eyebrow">공수</div><div class="intel-row"><span>적재 칸</span><b>${u?.cargo.length ?? 0} / ${def.transportCapacity}</b></div><div class="intel-row"><span>탑승 / 하차</span><b>L / U</b></div></div>` : ''}
+      ${weaponRows ? `<div class="intel-block"><div class="eyebrow">무장</div>${weaponRows}</div>` : ''}
       ${
         workableCount
-          ? `<div class="intel-block"><div class="eyebrow">WORK${
-              allWorkPaused ? ' · PAUSED' : anyWorkPaused ? ' · PARTIAL' : ''
+          ? `<div class="intel-block"><div class="eyebrow">작업${
+              allWorkPaused ? ' · 일시정지' : anyWorkPaused ? ' · 일부 정지' : ''
             }</div>
-              <div class="intel-row"><span>BUILD POWER</span><b data-live-work="buildPower">${buildPower.toFixed(1)}</b></div>
-              <div class="intel-row"><span>DRAW</span><b data-live-work="draw">${drawReadout(drawMass, drawEnergy)}</b></div>
+              <div class="intel-row"><span>건설력</span><b data-live-work="buildPower">${buildPower.toFixed(1)}</b></div>
+              <div class="intel-row"><span>소모</span><b data-live-work="draw">${drawReadout(drawMass, drawEnergy)}</b></div>
             </div>`
           : ''
       }
-      ${builderCount ? `<div class="builder-banner compact"><span class="pulse-dot"></span><div><b>${builderCount} CONSTRUCTOR${builderCount === 1 ? '' : 'S'}</b><small>Open construction to place structures.</small></div></div>` : ''}
+      ${builderCount ? `<div class="builder-banner compact"><span class="pulse-dot"></span><div><b>건설 유닛 ${builderCount}기</b><small>건설 메뉴를 열어 구조물을 배치하세요.</small></div></div>` : ''}
       ${
         groups.length > 1
           ? `<div class="group-list">${groups
@@ -1790,10 +1790,10 @@ export class HUD {
       }
       ${
         workableCount
-          ? `<button class="wide-btn" data-action="toggle-work">${allWorkPaused ? 'RESUME WORK' : 'PAUSE WORK'} <span>H</span></button>`
+          ? `<button class="wide-btn" data-action="toggle-work">${allWorkPaused ? '작업 재개' : '작업 일시정지'} <span>H</span></button>`
           : ''
       }
-      <div class="context-foot"><span><kbd>RMB</kbd> CONTEXT ORDER</span><span><kbd>T</kbd> ATTACK-MOVE</span>${workableCount ? `<span><kbd>H</kbd> ${allWorkPaused ? 'RESUME' : 'PAUSE'} WORK</span>` : ''}</div>
+      <div class="context-foot"><span><kbd>우클릭</kbd> 상황 명령</span><span><kbd>T</kbd> 공격 이동</span>${workableCount ? `<span><kbd>H</kbd> 작업 ${allWorkPaused ? '재개' : '일시정지'}</span>` : ''}</div>
     `;
     this.trackLiveWork(this.contextBuilders.concat(this.contextBuildings));
   }
@@ -1851,10 +1851,10 @@ export class HUD {
     const totalHp = groups.reduce((sum, g) => sum + g.hp, 0);
     const totalMaxHp = groups.reduce((sum, g) => sum + g.maxHp, 0);
     const integrity = Math.max(0, Math.min(1, totalHp / Math.max(1, totalMaxHp)));
-    this.setText('sel-title', groups.length ? `${aliveSelected} SELECTED` : 'NO SELECTION');
+    this.setText('sel-title', groups.length ? `${aliveSelected}개 선택` : '선택 없음');
     this.setText(
       'sel-meta',
-      groups.length ? `${groups.length} TYPE${groups.length === 1 ? '' : 'S'}` : '',
+      groups.length ? `${groups.length}종` : '',
     );
     this.setText(
       'hud-live',
@@ -1867,7 +1867,7 @@ export class HUD {
     );
     if (!groups.length) {
       this.refs['cards']!.innerHTML =
-        '<div class="empty-slot"><span class="empty-mark">◎</span><b>NO FORMATION SELECTED</b><small>LMB select · drag box · CTRL+1-9 groups</small></div>';
+        '<div class="empty-slot"><span class="empty-mark">◎</span><b>선택된 부대 없음</b><small>좌클릭 선택 · 드래그 상자 · CTRL+1-9 부대 지정</small></div>';
       this.refs['selection-summary']!.innerHTML = '';
       this.refs['selection-summary']!.classList.add('hidden');
       this.cardBars = [];
@@ -1891,10 +1891,10 @@ export class HUD {
         .join('') +
       (groups.length > 20 ? `<div class="more-chip">+${groups.length - 20}</div>` : '');
     this.refs['selection-summary']!.innerHTML = `
-        <div class="summary-row"><span>ASSETS</span><b>${aliveSelected}</b></div>
-        <div class="summary-row"><span>TYPES</span><b>${groups.length}</b></div>
-        <div class="summary-integrity"><span>INTEGRITY</span><div class="summary-bar"><i data-selection-integrity style="transform:scaleX(${integrity})"></i></div><b data-selection-integrity-pct>${Math.round(integrity * 100)}%</b></div>
-        <div class="summary-hints"><kbd>SHIFT</kbd> ADD <kbd>CTRL</kbd> GROUP</div>`;
+        <div class="summary-row"><span>자산</span><b>${aliveSelected}</b></div>
+        <div class="summary-row"><span>종류</span><b>${groups.length}</b></div>
+        <div class="summary-integrity"><span>내구도</span><div class="summary-bar"><i data-selection-integrity style="transform:scaleX(${integrity})"></i></div><b data-selection-integrity-pct>${Math.round(integrity * 100)}%</b></div>
+        <div class="summary-hints"><kbd>SHIFT</kbd> 추가 <kbd>CTRL</kbd> 부대 지정</div>`;
     this.refs['selection-summary']!.classList.remove('hidden');
     this.cardBars = Array.from(
       this.refs['cards']!.querySelectorAll<HTMLElement>('[data-card-hp]'),
@@ -1981,75 +1981,75 @@ export class HUD {
     if (units.length) {
       buttons.push({
         action: 'attackMove',
-        label: 'ATK-MOVE',
+        label: '공격 이동',
         hotkey: 'T',
         icon: 'attack',
         active: this.host.mode === 'attackMove',
-        desc: 'Move formation and engage targets of opportunity.',
+        desc: '부대를 이동시키고 마주친 목표와 교전합니다.',
       });
       buttons.push({
         action: 'patrol',
-        label: 'PATROL',
+        label: '순찰',
         hotkey: 'P',
         icon: 'patrol',
         active: this.host.mode === 'patrol',
-        desc: 'Patrol between two points, engaging contacts.',
+        desc: '두 지점 사이를 순찰하며 적과 교전합니다.',
       });
       buttons.push({
         action: 'stop',
-        label: 'STOP',
+        label: '정지',
         hotkey: 'X',
         icon: 'stop',
         active: false,
-        desc: 'Cancel all queued orders and hold position.',
+        desc: '예약된 명령을 모두 취소하고 제자리를 지킵니다.',
       });
     }
     if (transports.length) {
       buttons.push({
         action: 'load',
-        label: 'LOAD',
+        label: '탑승',
         hotkey: 'L',
         icon: 'load',
         active: this.host.mode === 'load',
-        desc: 'Load friendly ground units into the selected air transport.',
+        desc: '아군 지상 유닛을 선택한 공중 수송기에 태웁니다.',
       });
     }
     if (loadedTransports.length) {
       buttons.push({
         action: 'unload',
-        label: 'UNLOAD',
+        label: '하차',
         hotkey: 'U',
         icon: 'unload',
         active: this.host.mode === 'unload',
-        desc: 'Choose a landing hex and drop all carried units.',
+        desc: '착륙 헥스를 골라 실린 유닛을 모두 내립니다.',
       });
     }
     if (builders.length) {
       buttons.push({
         action: 'repair',
-        label: 'REPAIR',
+        label: '수리',
         hotkey: 'R',
         icon: 'repair',
         active: this.host.mode === 'repair',
-        desc: 'Select a damaged friendly unit or structure to repair.',
+        desc: '손상된 아군 유닛이나 구조물을 골라 수리합니다.',
       });
       buttons.push({
         action: 'assist',
-        label: 'ASSIST',
+        label: '지원',
         hotkey: 'G',
         icon: 'assist',
         active: this.host.mode === 'assist',
-        desc: 'Assist construction or factory production.',
+        desc: '건설이나 공장 생산을 지원합니다.',
       });
     }
     if (factories.length) {
       buttons.push({
         action: 'rally',
-        label: 'RALLY',
+        label: '집결지',
         hotkey: 'Y',
         icon: 'rally',
         active: this.host.mode === 'rally',
-        desc: 'Set the spawn rally point for selected factories.',
+        desc: '선택한 공장의 출고 집결지를 설정합니다.',
       });
     }
     if (factories.length) {
@@ -2063,31 +2063,31 @@ export class HUD {
       const repeatOn = repeatTargets.every((e) => !!game.getBuilding(e)?.repeat);
       buttons.push({
         action: 'repeat',
-        label: repeatOn ? 'REPEAT ON' : 'REPEAT OFF',
+        label: repeatOn ? '반복 켜짐' : '반복 꺼짐',
         hotkey: 'Z',
         icon: 'repeat',
         active: repeatOn,
-        desc: 'Toggle infinite repeat production on selected factories.',
+        desc: '선택한 공장의 무한 반복 생산을 켜고 끕니다.',
       });
     }
     if (structures.length) {
       buttons.push({
         action: 'self-destruct',
-        label: 'SCUTTLE',
+        label: '자폭',
         hotkey: 'DEL',
         icon: 'selfDestruct',
         active: false,
-        desc: 'Destroy the selected friendly structures immediately.',
+        desc: '선택한 아군 구조물을 즉시 파괴합니다.',
       });
     }
     if (this.host.mode !== 'none') {
       buttons.push({
         action: 'cancel',
-        label: 'CANCEL',
+        label: '취소',
         hotkey: 'ESC',
         icon: 'stop',
         active: false,
-        desc: 'Cancel the current targeting or placement mode.',
+        desc: '현재 지정 또는 배치 모드를 취소합니다.',
       });
     }
     const orders = this.refs['orders'];
@@ -2114,7 +2114,7 @@ export class HUD {
           </button>`;
         })
         .join('') ||
-        '<div class="empty-slot"><span class="empty-mark">⌖</span><b>NO COMMAND AUTHORITY</b><small>Select a formation or structure to issue orders</small></div>';
+        '<div class="empty-slot"><span class="empty-mark">⌖</span><b>지휘 권한 없음</b><small>부대나 구조물을 선택해 명령을 내리세요</small></div>';
     this.orderTooltips = new Map(buttons.map((b) => [b.action, b.desc]));
   }
 
@@ -2136,8 +2136,8 @@ export class HUD {
     if (banner.dataset['mode'] !== signature) {
       banner.dataset['mode'] = signature;
       banner.innerHTML = `<span class="mode-banner-icon">${iconSVG(info.icon, 18)}</span>
-        <div class="mode-banner-copy"><span>COMMAND MODE</span><b>${info.label}</b><small>${info.detail}</small></div>
-        <button class="mode-banner-cancel" data-action="cancel">CANCEL <kbd>ESC</kbd></button>`;
+        <div class="mode-banner-copy"><span>명령 모드</span><b>${info.label}</b><small>${info.detail}</small></div>
+        <button class="mode-banner-cancel" data-action="cancel">취소 <kbd>ESC</kbd></button>`;
     }
     banner.classList.remove('hidden');
   }
@@ -2160,7 +2160,7 @@ export class HUD {
       slot.classList.toggle('assigned', count > 0);
       const label =
         count > 0
-          ? `Control group ${index + 1}, ${count} asset${count === 1 ? '' : 's'}. Click to recall.`
+          ? `부대 ${index + 1}, 자산 ${count}개. 클릭하면 호출합니다.`
           : `Control group ${index + 1}, empty`;
       slot.setAttribute('aria-label', label);
       slot.title = label;
@@ -2271,7 +2271,7 @@ export class HUD {
             ? `<div class="tt-hp"><span data-tt-hp-bar style="transform:scaleX(${Math.max(0, Math.min(1, h.hp / Math.max(1, h.maxHp)))})"></span></div><div class="tt-stats"><span data-tt-hp-text>HP ${fmt(h.hp)}/${fmt(h.maxHp)}</span><span data-tt-shield class="${h.shield > 0 ? '' : 'hidden'}">SH ${Math.round(h.shield)}</span></div>`
             : ''
         }
-        ${b ? `<div class="tt-stats ${b.active ? 'hidden' : ''}" data-tt-build><span>BUILD ${Math.floor(b.progress * 100)}%</span></div>` : ''}
+        ${b ? `<div class="tt-stats ${b.active ? 'hidden' : ''}" data-tt-build><span>건설 ${Math.floor(b.progress * 100)}%</span></div>` : ''}
       `;
       this.entityTooltipHpBar = tooltip!.querySelector<HTMLElement>('[data-tt-hp-bar]');
       this.entityTooltipHpText = tooltip!.querySelector<HTMLElement>('[data-tt-hp-text]');
@@ -2306,7 +2306,7 @@ export class HUD {
       this.entityTooltipBuild.classList.toggle('hidden', b.active);
       if (wasHidden !== b.active) this.entityTooltipNeedsMeasure = true;
       if (!b.active) {
-        const text = `BUILD ${Math.floor(b.progress * 100)}%`;
+        const text = `건설 ${Math.floor(b.progress * 100)}%`;
         const span = this.entityTooltipBuild.firstElementChild;
         if (span && span.textContent !== text) span.textContent = text;
       }
@@ -2371,9 +2371,9 @@ export class HUD {
     if (signature !== this.placementSignature) {
       this.placementSignature = signature;
       el.innerHTML = `<div class="place-sigil">${iconSVG(def.icon, 26)}</div>
-        <div><div class="eyebrow">DEPLOY ${def.category.toUpperCase()}</div><b>${escapeText(def.name)}</b>
+        <div><div class="eyebrow">배치: ${def.category.toUpperCase()}</div><b>${escapeText(def.name)}</b>
         <div class="place-cost">${costHtml(def.cost)} <span>· ${def.buildTime}S</span></div></div>
-        <div class="place-status ${valid ? 'ok' : 'bad'}">${valid ? 'PLACE' : escapeText(reason || 'INVALID')}</div>`;
+        <div class="place-status ${valid ? 'ok' : 'bad'}">${valid ? '배치' : escapeText(reason || '불가')}</div>`;
     }
     el.classList.remove('hidden');
   }
@@ -2409,23 +2409,23 @@ export class HUD {
   setPausedView(paused: boolean): void {
     this.refreshPauseButton();
     this.refreshModeHint();
-    this.setText('feed-status', paused ? 'HOLD' : 'LIVE');
+    this.setText('feed-status', paused ? '정지' : '실시간');
     if (paused) {
       const game = this.game;
       const session = game
-        ? `<div class="modal-session"><span>LOCAL SIMULATION</span><span>T+${clock(game.timeSeconds)}</span><span>${game.map.width} × ${game.map.height}</span><span>${this.host.backendLabel}</span></div>`
+        ? `<div class="modal-session"><span>로컬 시뮬레이션</span><span>T+${clock(game.timeSeconds)}</span><span>${game.map.width} × ${game.map.height}</span><span>${this.host.backendLabel}</span></div>`
         : '';
       this.showModal(`
-        <div class="modal-kicker">SIMULATION HELD</div>
-        <h1 class="modal-title">PAUSED</h1>
-        <p class="modal-copy">The theater is frozen. Resume command to issue orders or move the view.</p>
+        <div class="modal-kicker">시뮬레이션 정지</div>
+        <h1 class="modal-title">일시정지</h1>
+        <p class="modal-copy">전장이 멈췄습니다. 명령을 내리거나 시점을 옮기려면 재개하세요.</p>
         ${session}
         <div class="modal-actions">
-          <button class="wide-btn accent" data-modal-action="resume">RESUME COMMAND <span>ESC</span></button>
-          <button class="wide-btn" data-modal-action="settings">INTERFACE SETTINGS <span>UI</span></button>
-          <button class="wide-btn" data-modal-action="manual">FIELD MANUAL <span>F1</span></button>
-          <button class="wide-btn" data-modal-action="restart">RESTART THEATER</button>
-          <button class="wide-btn danger" data-modal-action="quit">ABORT TO MENU</button>
+          <button class="wide-btn accent" data-modal-action="resume">지휘 재개 <span>ESC</span></button>
+          <button class="wide-btn" data-modal-action="settings">인터페이스 설정 <span>UI</span></button>
+          <button class="wide-btn" data-modal-action="manual">야전 교범 <span>F1</span></button>
+          <button class="wide-btn" data-modal-action="restart">전장 다시 시작</button>
+          <button class="wide-btn danger" data-modal-action="quit">메뉴로 중단</button>
         </div>
       `, '', false);
     } else {
@@ -2435,14 +2435,14 @@ export class HUD {
 
   showOnlineSession(): void {
     this.showModal(`
-      <div class="modal-kicker">ONLINE THEATER · LOCKSTEP</div>
-      <h1 class="modal-title">SESSION</h1>
-      <p class="modal-copy">Lockstep matches cannot pause for a single client. The simulation stays live for every operator. You can review the manual or leave the theater.</p>
+      <div class="modal-kicker">온라인 전장 · 락스텝</div>
+      <h1 class="modal-title">세션</h1>
+      <p class="modal-copy">락스텝 대전은 한 클라이언트만 일시정지할 수 없습니다. 모든 지휘관에게 시뮬레이션이 계속 진행됩니다. 교범을 보거나 전장을 떠날 수 있습니다.</p>
       <div class="modal-actions">
-        <button class="wide-btn accent" data-modal-action="session-close">RETURN TO COMMAND <span>ESC</span></button>
-        <button class="wide-btn" data-modal-action="settings">INTERFACE SETTINGS <span>UI</span></button>
-        <button class="wide-btn" data-modal-action="manual">FIELD MANUAL <span>F1</span></button>
-        <button class="wide-btn danger" data-modal-action="leave-theater">LEAVE THEATER</button>
+        <button class="wide-btn accent" data-modal-action="session-close">지휘로 복귀 <span>ESC</span></button>
+        <button class="wide-btn" data-modal-action="settings">인터페이스 설정 <span>UI</span></button>
+        <button class="wide-btn" data-modal-action="manual">야전 교범 <span>F1</span></button>
+        <button class="wide-btn danger" data-modal-action="leave-theater">전장 떠나기</button>
       </div>
     `, '', true);
   }
@@ -2462,7 +2462,7 @@ export class HUD {
         const buildings = team.reduce((sum, member) => sum + member.buildingCount, 0);
         const kills = team.reduce((sum, member) => sum + member.stats.kills, 0);
         const living = team.filter((member) => !member.defeated).length;
-        rows += `<tr class="team"><td colspan="7"><div class="result-team"><span>TEAM ${p.team + 1}</span><em>${living}/${team.length} ACTIVE · ${units}U · ${buildings}S · ${kills} KILLS</em></div></td></tr>`;
+        rows += `<tr class="team"><td colspan="7"><div class="result-team"><span>팀 ${p.team + 1}</span><em>생존 ${living}/${team.length} · 유닛 ${units} · 구조물 ${buildings} · 처치 ${kills}</em></div></td></tr>`;
       }
       const color = `#${p.color.toString(16).padStart(6, '0')}`;
       rows += `<tr class="${p.id === local?.id ? 'self' : ''} ${p.defeated ? 'defeated' : ''}">
@@ -2472,22 +2472,22 @@ export class HUD {
         <td>+${p.incomeMass.toFixed(1)} M · +${p.incomeEnergy.toFixed(0)} E</td>
         <td>${p.stats.kills}</td>
         <td>${fmt(p.stats.massGathered)}</td>
-        <td><span class="score-status ${p.defeated ? 'out' : 'active'}">${p.defeated ? 'OUT' : 'ACTIVE'}</span></td>
+        <td><span class="score-status ${p.defeated ? 'out' : 'active'}">${p.defeated ? '탈락' : '진행'}</span></td>
       </tr>`;
     }
     return `<div class="scoreboard-summary">
-        <div><span>THEATER CLOCK</span><b>T+${clock(game.timeSeconds)}</b></div>
-        <div><span>ACTIVE COMMANDERS</span><b>${active} / ${players.length}</b></div>
-        <div><span>LIVE ASSETS</span><b>${fmt(totalAssets)}</b></div>
-        <div><span>SECTOR</span><b>${game.map.width} × ${game.map.height}</b></div>
+        <div><span>전장 시계</span><b>T+${clock(game.timeSeconds)}</b></div>
+        <div><span>생존 지휘관</span><b>${active} / ${players.length}</b></div>
+        <div><span>가동 자산</span><b>${fmt(totalAssets)}</b></div>
+        <div><span>구역</span><b>${game.map.width} × ${game.map.height}</b></div>
       </div>
       <div class="result-table-wrap">
         <table class="result-table">
-          <thead><tr><th>OPERATOR</th><th>TEAM</th><th>FORCE</th><th>INCOME</th><th>KILLS</th><th>MASS</th><th>STATUS</th></tr></thead>
+          <thead><tr><th>지휘관</th><th>팀</th><th>전력</th><th>수입</th><th>처치</th><th>질량</th><th>상태</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
-      <div class="scoreboard-note"><span>LIVE FORCE TELEMETRY</span><span>REFRESHES EVERY SECOND</span></div>`;
+      <div class="scoreboard-note"><span>실시간 전력 텔레메트리</span><span>1초마다 갱신</span></div>`;
   }
 
   /** Hold a single-player simulation while an opaque reference modal is open. */
@@ -2500,11 +2500,11 @@ export class HUD {
     if (!this.game) return;
     this.pauseForReferenceModal();
     this.showModal(`
-      <div class="modal-kicker">THEATER TELEMETRY</div>
-      <h1 class="modal-title">FORCE OVERVIEW</h1>
-      <p class="modal-copy">Live accounting for every commander in the theater. Eliminated operators remain listed until the match closes.</p>
+      <div class="modal-kicker">전장 텔레메트리</div>
+      <h1 class="modal-title">전력 현황</h1>
+      <p class="modal-copy">전장의 모든 지휘관에 대한 실시간 집계입니다. 탈락한 지휘관도 경기가 끝날 때까지 목록에 남습니다.</p>
       <div data-scoreboard>${this.scoreboardMarkup(this.game)}</div>
-      <div class="modal-actions"><button class="wide-btn accent" data-modal-action="close">CLOSE OVERVIEW</button></div>
+      <div class="modal-actions"><button class="wide-btn accent" data-modal-action="close">현황 닫기</button></div>
     `, 'wide', true);
     this.scoreboardActive = true;
     this.scoreboardTimer = 0;
@@ -2514,19 +2514,19 @@ export class HUD {
     const quit = kind === 'quit';
     const restart = kind === 'restart';
     const action = quit ? 'confirm-quit' : restart ? 'confirm-restart' : 'confirm-leave';
-    const title = quit ? 'ABORT THEATER?' : restart ? 'RESTART THEATER?' : 'DISCONNECT?';
+    const title = quit ? '전장을 중단할까요?' : restart ? '전장을 다시 시작할까요?' : '연결을 끊을까요?';
     const copy = quit
-      ? 'The current operation will be lost and the theater will return to protocol select. This cannot be undone.'
+      ? '현재 작전이 사라지고 전장이 프로토콜 선택 화면으로 돌아갑니다. 되돌릴 수 없습니다.'
       : restart
-        ? 'Restart the local theater with the same format, opposition and seed. All current progress will be lost.'
-        : 'Leave the live lockstep operation? The local simulation will end and rejoining will require a new room or invite.';
-    const label = quit ? 'ABORT TO MENU' : restart ? 'RESTART THEATER' : 'LEAVE THEATER';
+        ? '같은 방식, 상대, 시드로 로컬 전장을 다시 시작합니다. 현재 진행 상황이 모두 사라집니다.'
+        : '진행 중인 락스텝 작전을 떠날까요? 로컬 시뮬레이션이 끝나며, 다시 참가하려면 새 방이나 초대가 필요합니다.';
+    const label = quit ? '메뉴로 중단' : restart ? '전장 다시 시작' : '전장 떠나기';
     this.showModal(`
-      <div class="modal-kicker bad">CONFIRM COMMAND</div>
+      <div class="modal-kicker bad">명령 확인</div>
       <h1 class="modal-title">${title}</h1>
       <p class="modal-copy">${copy}</p>
       <div class="modal-actions">
-        <button class="wide-btn accent" data-modal-action="confirm-cancel">KEEP COMMAND <span>ESC</span></button>
+        <button class="wide-btn accent" data-modal-action="confirm-cancel">취소 <span>ESC</span></button>
         <button class="wide-btn danger" data-modal-action="${action}">${label}</button>
       </div>
     `, '', true);
@@ -2542,11 +2542,11 @@ export class HUD {
     // behind an opaque modal while no simulation input is accepted.
     this.pauseForReferenceModal();
     this.showModal(`
-      <div class="modal-kicker">SYSTEM // INTERFACE</div>
-      <h1 class="modal-title">SETTINGS</h1>
-      <p class="modal-copy">Interface preferences apply immediately and are stored locally in this browser.</p>
+      <div class="modal-kicker">시스템 // 인터페이스</div>
+      <h1 class="modal-title">설정</h1>
+      <p class="modal-copy">인터페이스 설정은 즉시 적용되며 이 브라우저에 저장됩니다.</p>
       ${settingsMarkup()}
-      <div class="modal-actions settings-actions"><button class="wide-btn accent" data-modal-action="close">CLOSE SETTINGS</button></div>
+      <div class="modal-actions settings-actions"><button class="wide-btn accent" data-modal-action="close">설정 닫기</button></div>
     `, 'settings', true);
     syncPreferenceControls(this.modalRoot);
   }
@@ -2563,10 +2563,10 @@ export class HUD {
   showManual(): void {
     this.pauseForReferenceModal();
     this.showModal(`
-      <div class="modal-kicker">FIELD MANUAL · REV 04.2</div>
-      <h1 class="modal-title">COMMAND DOCTRINE</h1>
-      <div class="manual-panel-body modal-manual">${manualShell('<section><h3>LOADING MANUAL…</h3></section>')}</div>
-      <div class="modal-actions"><button class="wide-btn accent" data-modal-action="close">CLOSE MANUAL</button></div>
+      <div class="modal-kicker">야전 교범 · REV 04.2</div>
+      <h1 class="modal-title">지휘 교리</h1>
+      <div class="manual-panel-body modal-manual">${manualShell('<section><h3>교범 불러오는 중…</h3></section>')}</div>
+      <div class="modal-actions"><button class="wide-btn accent" data-modal-action="close">교범 닫기</button></div>
     `, 'wide');
     const load = ++this.manualLoad;
     void import('./manual').then(({ MANUAL_HTML }) => {
@@ -2578,7 +2578,7 @@ export class HUD {
     }).catch((error) => {
       if (load !== this.manualLoad || !this.modalRoot.classList.contains('open')) return;
       const body = this.modalRoot.querySelector<HTMLElement>('[data-manual-content]');
-      if (body) body.textContent = 'FIELD MANUAL UNAVAILABLE — RELOAD TO RETRY.';
+      if (body) body.textContent = '야전 교범을 불러올 수 없습니다. 새로고침 후 다시 시도하세요.';
       console.error('manual load failed', error);
     });
   }
@@ -2588,17 +2588,17 @@ export class HUD {
     if (this.resultsShown || this.terminalModal) return;
     const game = this.game;
     this.showModal(`
-      <div class="modal-kicker bad">SYNC FAULT</div>
-      <h1 class="modal-title bad">MATCH STOPPED</h1>
-      <p class="modal-copy">Command synchronization stopped${reason ? ` (${escapeText(reason)})` : ''}. The theater can no longer advance deterministically.</p>
+      <div class="modal-kicker bad">동기화 오류</div>
+      <h1 class="modal-title bad">경기 중단</h1>
+      <p class="modal-copy">명령 동기화가 중단되었습니다${reason ? ` (${escapeText(reason)})` : ''}. 전장이 더 이상 결정론적으로 진행될 수 없습니다.</p>
       <div class="modal-session">
         <span>LOCKSTEP</span>
-        <span>STOPPED</span>
+        <span>중단됨</span>
         ${game ? `<span>T+${clock(game.timeSeconds)}</span>` : ''}
-        <span>LOCAL CLOCK</span>
+        <span>로컬 시계</span>
       </div>
       <div class="modal-actions">
-        <button class="wide-btn danger" data-modal-action="confirm-quit">RETURN TO MENU</button>
+        <button class="wide-btn danger" data-modal-action="confirm-quit">메뉴로 돌아가기</button>
       </div>
     `, '', false, true);
   }
@@ -2608,17 +2608,17 @@ export class HUD {
     if (this.resultsShown || this.terminalModal) return;
     const game = this.game;
     this.showModal(`
-      <div class="modal-kicker bad">RELAY FAULT</div>
-      <h1 class="modal-title bad">CONNECTION LOST</h1>
-      <p class="modal-copy">The relay link ended${reason ? ` (${escapeText(reason)})` : ''}. Command synchronization with the other operators has stopped, so this theater cannot continue.</p>
+      <div class="modal-kicker bad">릴레이 오류</div>
+      <h1 class="modal-title bad">연결 끊김</h1>
+      <p class="modal-copy">릴레이 연결이 끝났습니다${reason ? ` (${escapeText(reason)})` : ''}. 다른 지휘관과의 명령 동기화가 멈춰 이 전장을 계속할 수 없습니다.</p>
       <div class="modal-session">
         <span>LOCKSTEP</span>
-        <span>RELAY OFFLINE</span>
+        <span>릴레이 오프라인</span>
         ${game ? `<span>T+${clock(game.timeSeconds)}</span>` : ''}
         <span>WEB TRANSPORT / WS</span>
       </div>
       <div class="modal-actions">
-        <button class="wide-btn danger" data-modal-action="confirm-quit">RETURN TO MENU</button>
+        <button class="wide-btn danger" data-modal-action="confirm-quit">메뉴로 돌아가기</button>
       </div>
     `, '', false, true);
   }
@@ -2628,16 +2628,16 @@ export class HUD {
     if (this.resultsShown || this.terminalModal) return;
     const game = this.game;
     this.showModal(`
-      <div class="modal-kicker bad">SIMULATION FAULT</div>
-      <h1 class="modal-title bad">DESYNC</h1>
-      <p class="modal-copy">Peers diverged at tick <b>${tick}</b>. The lockstep session has been stopped to prevent further state drift.</p>
+      <div class="modal-kicker bad">시뮬레이션 오류</div>
+      <h1 class="modal-title bad">동기 불일치</h1>
+      <p class="modal-copy">틱 <b>${tick}</b>에서 피어 간 상태가 어긋났습니다. 더 이상의 상태 이탈을 막기 위해 락스텝 세션을 중단했습니다.</p>
       <div class="modal-session">
-        <span>LOCAL T+${game ? clock(game.timeSeconds) : '00:00'}</span>
-        <span>CHECKSUM ${game?.lastChecksum ? game.lastChecksum.toString(16).toUpperCase() : 'N/A'}</span>
-        <span>SESSION STOPPED</span>
+        <span>로컬 T+${game ? clock(game.timeSeconds) : '00:00'}</span>
+        <span>체크섬 ${game?.lastChecksum ? game.lastChecksum.toString(16).toUpperCase() : '없음'}</span>
+        <span>세션 중단</span>
       </div>
       <div class="modal-actions">
-        <button class="wide-btn danger" data-modal-action="confirm-quit">RETURN TO MENU</button>
+        <button class="wide-btn danger" data-modal-action="confirm-quit">메뉴로 돌아가기</button>
       </div>
     `, '', false, true);
   }
@@ -2649,8 +2649,8 @@ export class HUD {
     const local = game.getLocalPlayer();
     const won = local ? local.team === winnerTeam : winnerTeam >= 0;
     const outcome = winnerTeam < 0 ? '' : won ? 'good' : 'bad';
-    const title = winnerTeam < 0 ? 'DRAW' : won ? 'THEATER SECURED' : 'COMMAND LOST';
-    const kicker = winnerTeam < 0 ? 'MUTUAL ANNIHILATION' : won ? 'OPERATION COMPLETE' : 'OPERATION FAILED';
+    const title = winnerTeam < 0 ? '무승부' : won ? '전장 확보' : '지휘 상실';
+    const kicker = winnerTeam < 0 ? '상호 섬멸' : won ? '작전 완료' : '작전 실패';
     const rows = game.players
       .map((p) => {
         const color = `#${p.color.toString(16).padStart(6, '0')}`;
@@ -2661,7 +2661,7 @@ export class HUD {
           <td>${p.stats.unitsBuilt}</td>
           <td>${p.stats.buildingsBuilt}</td>
           <td>${fmt(p.stats.massGathered)}</td>
-          <td><span class="score-status ${p.defeated ? 'out' : 'active'}">${p.defeated ? 'ELIMINATED' : 'ACTIVE'}</span></td>
+          <td><span class="score-status ${p.defeated ? 'out' : 'active'}">${p.defeated ? '탈락' : '진행'}</span></td>
         </tr>`;
       })
       .join('');
@@ -2669,25 +2669,25 @@ export class HUD {
     this.showModal(`
       <div class="modal-kicker ${outcome}">${kicker}</div>
       <h1 class="modal-title ${outcome}">${title}</h1>
-      <p class="modal-copy">${winnerTeam < 0 ? 'All command authority has collapsed.' : `TEAM ${winnerTeam + 1} controls the theater.`}</p>
+      <p class="modal-copy">${winnerTeam < 0 ? '모든 지휘 체계가 무너졌습니다.' : `팀 ${winnerTeam + 1}이(가) 전장을 장악했습니다.`}</p>
       <div class="result-summary">
-        <div><span>DURATION</span><b>${clock(game.timeSeconds)}</b></div>
-        <div><span>YOUR KILLS</span><b>${myStats?.kills ?? 0}</b></div>
-        <div><span>UNITS BUILT</span><b>${myStats?.unitsBuilt ?? 0}</b></div>
-        <div><span>STRUCTURES</span><b>${myStats?.buildingsBuilt ?? 0}</b></div>
-        <div><span>MASS GATHERED</span><b>${fmt(myStats?.massGathered ?? 0)}</b></div>
-        <div><span>SECTOR</span><b>${game.map.width} × ${game.map.height}</b></div>
+        <div><span>경과 시간</span><b>${clock(game.timeSeconds)}</b></div>
+        <div><span>내 처치</span><b>${myStats?.kills ?? 0}</b></div>
+        <div><span>생산한 유닛</span><b>${myStats?.unitsBuilt ?? 0}</b></div>
+        <div><span>구조물</span><b>${myStats?.buildingsBuilt ?? 0}</b></div>
+        <div><span>수집한 질량</span><b>${fmt(myStats?.massGathered ?? 0)}</b></div>
+        <div><span>구역</span><b>${game.map.width} × ${game.map.height}</b></div>
       </div>
       <div class="result-table-wrap">
-        <table class="result-table"><thead><tr><th>OPERATOR</th><th>TEAM</th><th>KILLS</th><th>UNITS</th><th>STRUCTURES</th><th>MASS</th><th>STATUS</th></tr></thead><tbody>${rows}</tbody></table>
+        <table class="result-table"><thead><tr><th>지휘관</th><th>팀</th><th>처치</th><th>유닛</th><th>구조물</th><th>질량</th><th>상태</th></tr></thead><tbody>${rows}</tbody></table>
       </div>
       <div class="result-meta">
-        <span>SEED <b>${game.map.seed}</b></span>
-        <span>${game.players.length} COMMANDER${game.players.length === 1 ? '' : 'S'} · ${game.map.width} × ${game.map.height}</span>
+        <span>시드 <b>${game.map.seed}</b></span>
+        <span>지휘관 ${game.players.length}명 · ${game.map.width} × ${game.map.height}</span>
       </div>
       <div class="modal-actions">
-        ${this.host.canRematch() ? '<button class="wide-btn accent" data-modal-action="rematch">RESTART THEATER</button>' : ''}
-        <button class="wide-btn" data-modal-action="confirm-quit">RETURN TO MENU</button>
+        ${this.host.canRematch() ? '<button class="wide-btn accent" data-modal-action="rematch">전장 다시 시작</button>' : ''}
+        <button class="wide-btn" data-modal-action="confirm-quit">메뉴로 돌아가기</button>
       </div>
     `, 'result', false, true);
   }
@@ -2931,7 +2931,7 @@ export class HUD {
       const text = chatInput?.value.trim() ?? '';
       if (!text) return;
       if (!this.host.sendChat(text)) {
-        this.showToast('RELAY CHAT UNAVAILABLE', 'var(--flag)');
+        this.showToast('릴레이 채팅을 사용할 수 없습니다', 'var(--flag)');
         return;
       }
       if (chatInput) chatInput.value = '';
@@ -3203,15 +3203,15 @@ export class HUD {
       let html = '';
       if (resource) {
         const isMass = resource === 'mass';
-        html = `<div class="tt-head"><span class="tt-icon">${iconSVG(resource, 20)}</span><div class="tt-title"><b>${isMass ? 'MASS' : 'ENERGY'}</b><small data-tt-res-note></small></div></div>
+        html = `<div class="tt-head"><span class="tt-icon">${iconSVG(resource, 20)}</span><div class="tt-title"><b>${isMass ? '질량' : '에너지'}</b><small data-tt-res-note></small></div></div>
           <div class="tt-resource-total"><b data-tt-res-value></b><span data-tt-res-cap></span><em data-tt-res-pct></em></div>
           <div class="tt-hp ${resource}"><span data-tt-res-bar></span></div>
           <div class="tt-resource-flow">
-            <span>INCOME</span><b data-tt-res-income class="good"></b>
-            <span>DRAIN</span><b data-tt-res-drain></b>
+            <span>수입</span><b data-tt-res-income class="good"></b>
+            <span>소모</span><b data-tt-res-drain></b>
             <span>NET</span><b data-tt-res-net></b>
           </div>
-          <p class="tt-desc">${isMass ? 'Mass extractors and fabricators feed the bank. Construction, production and repair share the same mass pool.' : 'Generators feed the grid. Construction, production and repair draw continuously; reserve protection prevents total drain.'}</p>`;
+          <p class="tt-desc">${isMass ? '질량 추출기와 제조기가 비축량을 채웁니다. 건설, 생산, 수리는 같은 질량 풀을 공유합니다.' : '발전기가 전력망을 채웁니다. 건설, 생산, 수리가 계속 전력을 쓰며, 비축 보호 장치가 전체 고갈을 막습니다.'}</p>`;
       } else if (target.dataset['tipDef']) {
         const def = BUILDING_DEFS[target.dataset['tipDef']];
         if (!def) {
@@ -3223,7 +3223,7 @@ export class HUD {
           .join('');
         html = `<div class="tt-head"><span class="tt-icon">${iconSVG(def.icon, 20)}</span><div class="tt-title"><b>${escapeText(def.name)}</b><small>${def.category.toUpperCase()} · T${def.tier}</small></div></div>
           <div class="tt-role">${escapeText(def.role)}</div><p class="tt-desc">${escapeText(def.desc)}</p>
-          <div class="tt-stats tt-cost"><span>${costHtml(def.cost)}</span><span>${def.buildTime}S</span><span>${FOOTPRINTS[def.footprint].length} HEX</span><span>HP ${def.hp}</span>${abilities}</div>`;
+          <div class="tt-stats tt-cost"><span>${costHtml(def.cost)}</span><span>${def.buildTime}초</span><span>${FOOTPRINTS[def.footprint].length} 헥스</span><span>HP ${def.hp}</span>${abilities}</div>`;
       } else if (target.dataset['tipUnitDef']) {
         const def = UNIT_DEFS[target.dataset['tipUnitDef']];
         if (!def) {
@@ -3235,9 +3235,9 @@ export class HUD {
           target.dataset['tipUnitTime'] && Number.isFinite(tipSeconds)
             ? `~${Math.max(1, Math.ceil(tipSeconds))}S`
             : `${def.buildTime}S`;
-        html = `<div class="tt-head"><span class="tt-icon">${iconSVG(def.icon, 20)}</span><div class="tt-title"><b>${escapeText(def.name)}</b><small>TIER ${def.tier} · ${domainLabel(def.domain)}</small></div></div>
+        html = `<div class="tt-head"><span class="tt-icon">${iconSVG(def.icon, 20)}</span><div class="tt-title"><b>${escapeText(def.name)}</b><small>티어 ${def.tier} · ${domainLabel(def.domain)}</small></div></div>
           <div class="tt-role">${escapeText(def.role)}</div><p class="tt-desc">${escapeText(def.desc)}</p>
-          <div class="tt-stats tt-cost"><span>${costHtml(def.cost)}</span><span>${timeLabel}</span><span>${def.hexFootprint ?? 1} HEX</span><span>HP ${def.hp}</span><span>${def.weapons.length} WPN</span>${def.transportCapacity ? `<span>${def.transportCapacity} CARGO</span>` : ''}</div>`;
+          <div class="tt-stats tt-cost"><span>${costHtml(def.cost)}</span><span>${timeLabel}</span><span>${def.hexFootprint ?? 1} 헥스</span><span>HP ${def.hp}</span><span>무장 ${def.weapons.length}</span>${def.transportCapacity ? `<span>적재 ${def.transportCapacity}</span>` : ''}</div>`;
       } else if (target.dataset['tipOrder']) {
         const icon = target.querySelector('.order-ico')?.innerHTML ?? '';
         html = `<div class="tt-head">${icon ? `<span class="tt-icon">${icon}</span>` : ''}<div class="tt-title"><b>${escapeText(target.querySelector('.order-label')?.textContent ?? '')}</b><small>${target.querySelector('.kbd')?.textContent ?? ''}</small></div></div><p class="tt-desc">${escapeText(this.orderTooltips.get(target.dataset['tipOrder']) ?? '')}</p>`;
@@ -3274,7 +3274,7 @@ export class HUD {
       const netText = Math.abs(net) < 0.05 ? '0.0' : rate(net, net > 0);
       const els = this.resourceEls;
       if (els) {
-        if (els.note) els.note.textContent = `CONTINUOUS FLOW · ${pct}% STORED`;
+        if (els.note) els.note.textContent = `연속 흐름 · ${pct}% 저장`;
         if (els.value) els.value.textContent = fmt(value);
         if (els.cap) els.cap.textContent = `/ ${fmt(cap)}`;
         if (els.pct) els.pct.textContent = `${pct}%`;

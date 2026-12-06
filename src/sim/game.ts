@@ -524,7 +524,7 @@ export class Game {
     this.commandBuckets[index] = [];
     return {
       id: index,
-      name: setup.name || `PLAYER ${index + 1}`,
+      name: setup.name || `플레이어 ${index + 1}`,
       team: setup.team,
       color: TEAM_COLORS[colorIndex]!,
       isBot: setup.isBot,
