@@ -1,10 +1,10 @@
 const LOADING_TIPS = [
-  'Constructors can assist a factory to clear its queue faster.',
-  'Control groups 1–9 can be recalled from the new ribbon above the command dock.',
-  'Shift-right-drag in build mode queues a filled block of structures.',
-  'Factory rally points are drawn as a dashed deployment spine.',
-  'Storage raises both the mass and energy ceilings.',
-  'Field Engineers unlock T2 structures; Fleet Engineers handle the naval line.',
+  '건설 유닛이 공장을 지원하면 대기열이 더 빨리 비워집니다.',
+  '부대 1–9는 명령 도크 위의 새 리본에서 호출할 수 있습니다.',
+  '건설 모드에서 Shift+우클릭 드래그로 구조물을 한 블록 가득 예약합니다.',
+  '공장 집결지는 점선 배치 선으로 표시됩니다.',
+  '저장 금고는 질량과 에너지 상한을 모두 올립니다.',
+  '야전 공병은 T2 구조물을, 함대 공병은 해상 계열을 엽니다.',
 ];
 
 /** Owns the match loading overlay and its startup-error action. */
@@ -39,22 +39,22 @@ export class LoadingView {
       const el = document.createElement('div');
       el.className = 'loading-screen';
       el.innerHTML = `<div class="loading-topline">
-          <span class="loading-signal"><span class="signal-dot"></span> SURVEY LINK ACTIVE</span>
-          <span>SHEET 00 // THEATER SYNCHRONIZATION</span>
-          <span>LOCAL SIMULATION</span>
+          <span class="loading-signal"><span class="signal-dot"></span>현장 측량 연결 활성</span>
+          <span>시트 00 // 전장 동기화</span>
+          <span>로컬 시뮬레이션</span>
         </div>
         <div class="loading-core">
-          <div class="loading-plate-top"><span>PLATE 00 — THEATER SYNCHRONIZATION</span><span>SCALE 1:240</span></div>
+          <div class="loading-plate-top"><span>지도 00 — 전장 동기화</span><span>축척 1:240</span></div>
           <div class="loading-hex"><i></i><i></i><i></i></div>
-          <div class="loading-title">VECTOR <span>HEX</span></div>
-          <div class="loading-sub">SURVEY OF A NEAR-FUTURE BATTLEFIELD</div>
+          <div class="loading-title">벡터 <span>헥스</span></div>
+          <div class="loading-sub">가까운 미래 전장 측량</div>
           <div class="loading-status" role="status" aria-live="polite"></div>
           <div class="loading-bar"><i></i></div>
-          <div class="loading-tip"><b>TIP</b><span data-loading-tip>${LOADING_TIPS[0]}</span></div>
+          <div class="loading-tip"><b>팁</b><span data-loading-tip>${LOADING_TIPS[0]}</span></div>
         </div>
         <div class="loading-footline">
-          <span>30 HZ DETERMINISTIC CORE</span>
-          <span>PROCEDURAL TERRAIN · LOCKSTEP · WEBGPU</span>
+          <span>30 Hz 결정론적 코어</span>
+          <span>절차 지형 · 락스텝 · WebGPU</span>
         </div>`;
       const statusEl = el.querySelector<HTMLElement>('.loading-status');
       if (statusEl) statusEl.textContent = status;
@@ -80,11 +80,11 @@ export class LoadingView {
         this.recoveryTimer = 0;
         if (!this.element || this.errored) return;
         const status = this.element.querySelector<HTMLElement>('.loading-status');
-        if (status) status.textContent = 'STARTUP IS TAKING LONGER THAN EXPECTED';
+        if (status) status.textContent = '시작이 예상보다 오래 걸리고 있습니다';
         const back = document.createElement('button');
         back.className = 'wide-btn loading-recovery-action';
         back.style.width = '240px';
-        back.textContent = 'RETURN TO MENU';
+        back.textContent = '메뉴로 돌아가기';
         back.addEventListener('click', () => this.returnToMenu());
         (this.element.querySelector<HTMLElement>('.loading-core') ?? this.element).appendChild(
           back,
@@ -121,7 +121,7 @@ export class LoadingView {
     this.clearRecovery();
     const status = el.querySelector<HTMLElement>('.loading-status');
     if (status) {
-      status.textContent = `STARTUP FAILED: ${message}`;
+      status.textContent = `시작 실패: ${message}`;
       status.style.color = 'var(--flag)';
       status.setAttribute('role', 'alert');
       status.setAttribute('aria-live', 'assertive');
@@ -135,7 +135,7 @@ export class LoadingView {
     const back = document.createElement('button');
     back.className = 'wide-btn danger loading-error-action';
     back.style.width = '240px';
-    back.textContent = 'RETURN TO MENU';
+    back.textContent = '메뉴로 돌아가기';
     back.addEventListener('click', () => this.returnToMenu());
     (el.querySelector<HTMLElement>('.loading-core') ?? el).appendChild(back);
     back.focus({ preventScroll: true });

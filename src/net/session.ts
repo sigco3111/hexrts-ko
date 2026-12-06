@@ -12,7 +12,7 @@ interface NetworkLifecycle {
 /** Owns the relay client and the status label shown by the HUD/menu. */
 export class NetworkSession {
   private net: NetClient | null = null;
-  private label = 'LOCAL SIM';
+  private label = '로컬 시뮬';
   private terminal = false;
   private generation = 0;
 
@@ -75,27 +75,27 @@ export class NetworkSession {
     const client = new Client(callsign);
     client.onStart = (start) => lifecycle.onStart(start);
     client.onPeerLeft = (player, name) => {
-      this.setStatus('ONLINE · PLAYER LEFT', true);
+      this.setStatus('온라인 · 플레이어 이탈', true);
       lifecycle.onPeerLeft(player, name);
     };
     client.onDesync = (tick) => {
-      this.setStatus('ONLINE · DESYNC', true);
+      this.setStatus('온라인 · 동기 불일치', true);
       lifecycle.onDesync(tick);
     };
     client.onChat = (name, text) => lifecycle.onChat(name, text);
     client.onClose = (reason) => {
-      this.setStatus('RELAY LOST', true);
+      this.setStatus('릴레이 끊김', true);
       lifecycle.onClose(reason);
     };
     this.net = client;
-    this.setStatus('RELAY CONNECTING');
+    this.setStatus('릴레이 연결 중');
     try {
       await client.connect(url);
     } catch (error) {
       // A newer connection may have replaced this attempt while its handshake
       // was in flight; its failure must not poison the active session.
       if (generation !== this.generation || this.net !== client) return;
-      this.setStatus('RELAY OFFLINE', true);
+      this.setStatus('릴레이 오프라인', true);
       throw error;
     }
     if (generation !== this.generation) {
@@ -103,10 +103,10 @@ export class NetworkSession {
       return;
     }
     if (this.terminal || client.snapshot().status === 'offline') {
-      this.setStatus('RELAY LOST', true);
+      this.setStatus('릴레이 끊김', true);
       return;
     }
-    this.setStatus('RELAY READY');
+    this.setStatus('릴레이 준비');
   }
 
   disconnect(): void {
@@ -121,7 +121,7 @@ export class NetworkSession {
       net.disconnect();
       this.net = null;
     }
-    this.setStatus('LOCAL SIM');
+    this.setStatus('로컬 시뮬');
   }
 
   createRoom(name: string, mode: MatchMode, difficulty: Difficulty, seed?: number): void {
@@ -135,22 +135,22 @@ export class NetworkSession {
   leaveRoom(): void {
     this.net?.leaveRoom();
     if (!this.net) {
-      this.setStatus('LOCAL SIM');
+      this.setStatus('로컬 시뮬');
       return;
     }
-    if (this.net.snapshot().status === 'online') this.setStatus('RELAY READY');
-    else this.setStatus('RELAY OFFLINE', true);
+    if (this.net.snapshot().status === 'online') this.setStatus('릴레이 준비');
+    else this.setStatus('릴레이 오프라인', true);
   }
 
   leaveMatch(): void {
     this.net?.detachLockstep();
     this.net?.leaveRoom();
     if (!this.net) {
-      this.setStatus('LOCAL SIM');
+      this.setStatus('로컬 시뮬');
       return;
     }
-    if (this.net.snapshot().status === 'online') this.setStatus('RELAY READY');
-    else this.setStatus('RELAY OFFLINE', true);
+    if (this.net.snapshot().status === 'online') this.setStatus('릴레이 준비');
+    else this.setStatus('릴레이 오프라인', true);
   }
 
   setReady(ready: boolean): void {

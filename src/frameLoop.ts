@@ -115,10 +115,10 @@ export class FrameLoop {
       alpha = lockstep.alpha;
       if (!this.host.networkTerminal()) {
         const label = lockstep.isStopped
-          ? 'ONLINE · STOPPED'
+          ? '온라인 · 중단'
           : lockstep.isWaiting
-            ? 'ONLINE · WAITING'
-            : 'ONLINE · SYNC';
+            ? '온라인 · 대기'
+            : '온라인 · 동기화';
         this.host.setNetworkStatus(label);
       }
       this.pruneAfterDelay(dt);

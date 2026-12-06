@@ -776,7 +776,7 @@ export class InputController {
       anchors.push(cell);
     }
     if (!anchors.length) {
-      app.hud?.showToast('NO VALID SITES IN AREA', 'var(--flag)');
+      app.hud?.showToast('영역 안에 유효한 부지 없음', 'var(--flag)');
       return;
     }
     for (const cell of anchors) {
@@ -791,7 +791,7 @@ export class InputController {
     }
     const last = anchors[anchors.length - 1];
     renderer.ping(game.map.centerX(last!), game.map.centerZ(last!), 0x6fb6cf);
-    app.hud?.showToast(`${anchors.length} SITE${anchors.length === 1 ? '' : 'S'} QUEUED`);
+    app.hud?.showToast(`부지 ${anchors.length}곳 예약`);
   }
 
   private onDoubleClick(e: MouseEvent): void {
@@ -940,7 +940,7 @@ export class InputController {
     }
     if (mode === 'unload') {
       if (cell < 0 || !game.map.isGroundPassable(cell)) {
-        app.hud?.showToast('LANDING REQUIRES LAND', 'var(--flag)');
+        app.hud?.showToast('착륙에는 땅이 필요합니다', 'var(--flag)');
         return;
       }
       const transports = [...app.selection].filter(

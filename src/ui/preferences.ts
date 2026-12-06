@@ -148,9 +148,9 @@ export function settingsMarkup(): string {
         <div><span>UI 방식</span><b>DOM + CANVAS2D</b></div>
         <div><span>입력</span><b>마우스 · 키보드</b></div>
         <div><span>텔레메트리</span><b>꺼짐</b></div>
-        <div><span>RENDER</span><b>WEBGPU / WEBGL2</b></div>
+        <div><span>렌더</span><b>WEBGPU / WEBGL2</b></div>
       </div>
-      <button class="link-btn settings-reset" data-pref-reset>RESTORE DEFAULTS</button>
+      <button class="link-btn settings-reset" data-pref-reset>기본값 복원</button>
     </section>
   </div>`;
 }

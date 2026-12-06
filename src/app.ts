@@ -298,7 +298,7 @@ export class App implements HUDHost {
     if (!this.overlay) this.overlay = new overlayModule.Overlay2D(this.viewport);
     this.overlay.canvas.style.display = 'block';
     this.renderer.setGame(game);
-    this.showLoading('COMPILING RENDER PIPELINE');
+    this.showLoading('렌더 파이프라인 컴파일 중');
     await this.renderer.prepareShaders();
     if (this.startToken !== token) {
       if (this.game === game) this.game = null;
@@ -371,7 +371,7 @@ export class App implements HUDHost {
   async startSkirmish(options: SkirmishOptions): Promise<void> {
     if (this.starting) return;
     this.disconnectNetForOffline();
-    if (!this.beginMatchStart('INITIALIZING THEATER')) return;
+    if (!this.beginMatchStart('전장 초기화 중')) return;
     const token = this.startToken;
 
     try {
@@ -398,7 +398,7 @@ export class App implements HUDHost {
       if (this.startToken !== token) return;
       this.finishMatchStart();
       this.hud?.showToast(
-        `THEATER ONLINE · ${MATCH_MODES[options.teamMode].label} · SEED ${seed}`,
+        `전장 온라인 · ${MATCH_MODES[options.teamMode].label} · 시드 ${seed}`,
         'var(--ice)',
       );
     } catch (error) {
@@ -422,7 +422,7 @@ export class App implements HUDHost {
         this.lockstep?.stop('peer left');
         if (this.active) {
           this.hud?.showToast(
-            `OPERATOR ${name || `#${player}`} LEFT THE THEATER`,
+            `지휘관 ${name || `#${player}`} 전장 이탈`,
             'var(--flag)',
           );
           if (!this.game?.gameOver) this.hud?.showMatchStopped('peer left');
@@ -482,12 +482,12 @@ export class App implements HUDHost {
   async startOnlineMatch(start: NetworkStart): Promise<void> {
     if (this.starting) return;
     if (!this.network.client) {
-      this.hud?.showToast('RELAY LINK LOST', 'var(--flag)');
+      this.hud?.showToast('릴레이 연결 끊김', 'var(--flag)');
       return;
     }
-    if (!this.beginMatchStart('SYNCHRONIZING THEATER')) return;
+    if (!this.beginMatchStart('전장 동기화 중')) return;
     const token = this.startToken;
-    this.network.setStatus('ONLINE · SYNC');
+    this.network.setStatus('온라인 · 동기화');
 
     try {
       const config: MatchConfig = {
@@ -526,12 +526,12 @@ export class App implements HUDHost {
         {
           onWaitingChange: (waiting) => {
             if (this.network.statusTerminal) return;
-            this.network.setStatus(waiting ? 'ONLINE · WAITING' : 'ONLINE · SYNC');
+            this.network.setStatus(waiting ? '온라인 · 대기' : '온라인 · 동기화');
           },
           onStopped: (reason) => {
             if (this.network.statusTerminal) return;
             this.network.setStatus(
-              reason === 'desync' ? 'ONLINE · DESYNC' : 'ONLINE · STOPPED',
+              reason === 'desync' ? '온라인 · 동기 불일치' : '온라인 · 중단',
               true,
             );
             if (this.active && (reason === 'input timeout' || reason === 'left room')) {
@@ -549,7 +549,7 @@ export class App implements HUDHost {
       this.lastSkirmish = null;
       this.finishMatchStart();
       this.hud?.showToast(
-        `THEATER SYNC · ${start.players.length} COMMANDERS · ${start.humanPlayers.length} HUMAN${start.humanPlayers.length === 1 ? '' : 'S'} · ${start.roomName}`,
+        `전장 동기화 · 지휘관 ${start.players.length}명 · 사람 ${start.humanPlayers.length}명 · ${start.roomName}`,
         'var(--ice)',
       );
     } catch (error) {
@@ -601,7 +601,7 @@ export class App implements HUDHost {
     }
     if (!this.rendererInit) {
       this.rendererInit = (async () => {
-        this.showLoading('COMPILING RENDER PIPELINE');
+        this.showLoading('렌더 파이프라인 컴파일 중');
         const { SceneRenderer } = await import('./render/renderer');
         const renderer = new SceneRenderer(this.viewport);
         renderer.onFatalError = (message) => {

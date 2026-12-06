@@ -47,28 +47,28 @@ export const MATCH_MODES: Record<MatchMode, ModeSpec> = {
     totalPlayers: 2,
     maxHumans: 2,
     coop: false,
-    description: 'Duel on a compact 192×192 theater. One bot fills an empty slot.',
+    description: '작은 192×192 전장에서의 일대일 대결. 봇 한 명이 빈 슬롯을 채웁니다.',
   },
   '2v2': {
     label: '2V2 CO-OP',
     totalPlayers: 4,
     maxHumans: 2,
     coop: true,
-    description: 'Two operators share the southern line against a bot team. Up to two humans.',
+    description: '지휘관 두 명이 남쪽 전선을 함께 지키며 봇 팀과 맞섭니다. 사람은 최대 두 명.',
   },
   '4v4': {
     label: '4V4',
     totalPlayers: 8,
     maxHumans: 8,
     coop: false,
-    description: 'Eight commanders, alternating teams; bots fill every empty slot.',
+    description: '지휘관 여덟 명, 팀이 번갈아 구성되며 봇이 모든 빈 슬롯을 채웁니다.',
   },
   '12v12': {
     label: '12V12',
     totalPlayers: 24,
     maxHumans: 24,
     coop: false,
-    description: 'Full 24-player theater across a 352×352 procedural battlefield.',
+    description: '352×352 절차 생성 전장에서 펼쳐지는 24인 대규모 전장.',
   },
 };
 

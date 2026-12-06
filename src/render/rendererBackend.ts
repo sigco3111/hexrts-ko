@@ -428,7 +428,7 @@ export class RendererBackend {
       if (this.disposed) return;
       event.preventDefault();
       this.contextLost = true;
-      this.onFatalError('GRAPHICS CONTEXT LOST — WAITING FOR RESTORE');
+      this.onFatalError('그래픽 컨텍스트 손실 — 복구 대기 중');
     };
     const restored = (): void => {
       if (this.disposed) return;
@@ -440,19 +440,19 @@ export class RendererBackend {
         try {
           this.switchToWebGL();
           this.contextLost = false;
-          this.onFatalError('GRAPHICS CONTEXT RESTORED — WEBGL2 FALLBACK ACTIVE');
+          this.onFatalError('그래픽 컨텍스트 복구 — WebGL2 대체 사용 중');
           void this.prepareShaders(6_000, false).catch((error) => {
             console.error('WebGL2 restore shader warmup failed', error);
           });
           return;
         } catch (error) {
           console.error('WebGL2 restore failed', error);
-          this.onFatalError('GRAPHICS DEVICE UNAVAILABLE — RELOAD THE PAGE');
+          this.onFatalError('그래픽 장치를 사용할 수 없음 — 페이지를 새로고침하세요');
           return;
         }
       }
       this.contextLost = false;
-      this.onFatalError('GRAPHICS CONTEXT RESTORED');
+      this.onFatalError('그래픽 컨텍스트 복구');
     };
     canvas.addEventListener('webglcontextlost', lost, false);
     canvas.addEventListener('webglcontextrestored', restored, false);
@@ -472,13 +472,13 @@ export class RendererBackend {
         try {
           this.switchToWebGL();
           this.contextLost = false;
-          this.onFatalError('WEBGPU DEVICE LOST — WEBGL2 FALLBACK ACTIVE');
+          this.onFatalError('WebGPU 장치 손실 — WebGL2 대체 사용 중');
           void this.prepareShaders(6_000, false).catch((error) => {
             console.error('WebGL2 fallback shader warmup failed', error);
           });
         } catch (error) {
           console.error('WebGL2 fallback after device loss failed', error);
-          this.onFatalError('GRAPHICS DEVICE UNAVAILABLE — RELOAD THE PAGE');
+          this.onFatalError('그래픽 장치를 사용할 수 없음 — 페이지를 새로고침하세요');
         }
       };
       renderer.onError = (error) => {
