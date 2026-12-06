@@ -1330,7 +1330,7 @@ export class Menu {
       const ready = !!me?.ready;
       refs.readyBtn.classList.toggle('accent', ready);
       refs.readyBtn.setAttribute('aria-pressed', String(ready));
-      refs.readyBtn.innerHTML = `${ready ? 'READY ✓' : 'SET READY'} <span>${ready ? 'READY TO DEPLOY' : 'MARK COMMAND'}</span>`;
+      refs.readyBtn.innerHTML = `${ready ? '준비 ✓' : '준비 완료'} <span>${ready ? '배치 준비됨' : '지휘 표시'}</span>`;
     }
     if (refs.startBtn) {
       const wasFocused = document.activeElement === refs.startBtn;

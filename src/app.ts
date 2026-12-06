@@ -807,12 +807,12 @@ export class App implements HUDHost {
 
   assignControlGroup(index: number): void {
     const count = this.selectionModel.assignGroup(index);
-    if (count) this.hud?.showToast(`GROUP ${index + 1} ASSIGNED · ${count}`, 'var(--ice)');
+    if (count) this.hud?.showToast(`부대 ${index + 1} 지정 · ${count}`, 'var(--ice)');
   }
 
   appendControlGroup(index: number): void {
     const count = this.selectionModel.appendGroup(index);
-    if (count) this.hud?.showToast(`GROUP ${index + 1} · ${count}`, 'var(--ice)');
+    if (count) this.hud?.showToast(`부대 ${index + 1} · ${count}`, 'var(--ice)');
   }
 
   recallControlGroup(index: number, additive: boolean): void {
@@ -843,7 +843,7 @@ export class App implements HUDHost {
           'engineer',
         );
       } else {
-        this.hud?.showToast('NO IDLE CONSTRUCTORS', 'var(--flag)');
+        this.hud?.showToast('대기 중인 건설 유닛 없음', 'var(--flag)');
       }
       return ids.length;
     }
@@ -852,14 +852,14 @@ export class App implements HUDHost {
       if (b?.active && b.def?.production && !b.paused && b.queue.length === 0) ids.push(e);
     }
     if (!ids.length) {
-      this.hud?.showToast('NO IDLE FACTORIES', 'var(--flag)');
+      this.hud?.showToast('대기 중인 공장 없음', 'var(--flag)');
       return 0;
     }
     const current = this.selectionModel.selection;
     const next = ids.find((e) => !current.has(e)) ?? ids[0]!;
     this.selectGroup([next], false);
     this.focusEntity(next);
-    this.hud?.showToast('IDLE FACTORY SELECTED', 'var(--ice)', 'factory');
+    this.hud?.showToast('대기 중인 공장 선택됨', 'var(--ice)', 'factory');
     return 1;
   }
 
@@ -932,11 +932,11 @@ export class App implements HUDHost {
       this.hud?.showToast(
         def.requiredBuilderDomain === 'water'
           ? requiredTier > 1
-            ? 'REQUIRES A TIER 2 NAVAL CONSTRUCTOR'
-            : 'REQUIRES A NAVAL CONSTRUCTOR'
+            ? 'T2 해상 건설 유닛 필요'
+            : '해상 건설 유닛 필요'
           : requiredTier > 1
-            ? 'REQUIRES A TIER 2 FIELD ENGINEER'
-            : 'NO CONSTRUCTOR AVAILABLE',
+            ? 'T2 야전 공병 필요'
+            : '사용 가능한 건설 유닛 없음',
         'var(--flag)',
       );
       return;
