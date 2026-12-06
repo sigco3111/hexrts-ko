@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.2.0",
   "type": "module",
-  "description": "VECTOR HEX — a deterministic 3D hex-grid near-future RTS for the web",
+  "description": "벡터 헥스 한글판 (비공식 번역): 결정론적 3D 헥스 근미래 RTS",
   "scripts": {
     "dev": "vite",
     "build": "npm run typecheck && vite build && tsx scripts/precompress.ts && tsx scripts/build-server.ts",

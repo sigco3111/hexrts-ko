@@ -1,55 +1,28 @@
-# VECTOR HEX
+# 벡터 헥스 (VECTOR HEX) 한글판
 
-A 3D real-time strategy game for desktop browsers. Build a base, manage a continuous flow of mass and energy, and command land, air, and naval forces across procedurally generated hex maps.
+> **비공식 한글 번역판입니다.** 원작: [levkoldas/hexrts](https://github.com/levkoldas/hexrts). 원작자의 허락을 받지 않은 비공식 번역이며, 원작 저장소에는 라이선스가 명시되어 있지 않습니다. 게임의 모든 권리는 원작자에게 있습니다. 원작자가 삭제를 요청하면 즉시 내리겠습니다.
+>
+> 원작 README는 [`README.orig.md`](README.orig.md)에 그대로 보관했습니다.
 
-**[Play Vector Hex on GitHub Pages](https://levkoldas.github.io/hexrts/)** — solo skirmish against bots.
+데스크톱 브라우저용 3D 실시간 전략 게임입니다. 기지를 짓고 질량과 에너지의 연속 흐름을 관리하며, 절차 생성된 헥스 지도에서 지상, 공중, 해상 전력을 지휘하세요.
 
-**About the experiment:** Vector Hex was created as an experiment in using only DeepSeek V4.1 Flash 1017, with reasoning set to Max, to design and implement the entire game.
+**[GitHub Pages에서 플레이](https://sigco3111.github.io/hexrts-ko/)**: 봇을 상대로 한 솔로 교전만 가능합니다. 온라인 멀티플레이는 별도 릴레이 서버가 필요해 Pages에서는 쓸 수 없습니다.
 
-- **Solo skirmish:** Play against bots entirely in the browser. No backend, account, or database required.
-- **Online multiplayer:** Play 1v1, 2v2 co-op, 4v4, or 12v12 through a self-hosted relay. Bots fill empty slots, up to 24 commanders total.
-- **Hex tactics:** Units and structures occupy one or more hexes. Bridges shape ground routes, while fog of war, radar, and sonar determine what you can see.
-- **Procedural visuals:** Terrain, models, and textures are generated rather than downloaded from an asset service. The three.js renderer uses WebGPU where available and falls back to WebGL2.
+- **솔로 교전:** 백엔드, 계정, 데이터베이스 없이 브라우저에서 봇과 대결합니다.
+- **온라인 멀티플레이:** 직접 운영하는 릴레이로 1대1, 2대2 협동, 4대4, 12대12를 즐길 수 있습니다(원작 기능).
+- **헥스 전술:** 다리가 지상 경로를 좌우하고, 전장의 안개와 레이더, 소나가 시야를 정합니다.
 
-## Play locally
+## 번역 범위
 
-Use Node.js 24 LTS and a current desktop browser with hardware acceleration enabled.
+게임 화면(메뉴, HUD, 유닛과 건물 이름, 야전 교범, 알림)을 한글로 옮겼습니다. 네트워크 내부의 개발자용 오류 메시지는 영어 그대로입니다. 원작 소스 코드의 주석도 영어입니다.
+
+## 로컬 실행
+
+Node.js 24 LTS와 하드웨어 가속이 켜진 최신 데스크톱 브라우저가 필요합니다.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite and choose **Skirmish**. Use `WASD` or the arrow keys to pan, the mouse wheel to zoom, left-click or drag to select, and right-click to issue orders. Press `F1` or `?` for the in-game field manual.
-
-## Build and host
-
-```sh
-npm run build
-```
-
-**Skirmish only:** Serve the contents of `dist/` from a static web host. Node.js is needed to build, not to serve or play the game.
-
-**Multiplayer:** Run `npm start` after building. The relay serves both the game and the `/ws` endpoint at `http://127.0.0.1:8787` by default. Open **Multiplayer** and connect to the current origin. For local development, run `npm run server` alongside `npm run dev`; Vite proxies `/ws` to the local relay.
-
-To deploy the relay, copy `dist/`, `dist-server/`, `package.json`, and `package-lock.json` to the host, then run `npm ci --omit=dev` and `npm start`. For a public deployment, terminate HTTPS at a reverse proxy, forward `/ws` with WebSocket upgrades, preserve the public `Host` header, and set `HEXRTS_ALLOWED_HOSTS` to the public hostname. The relay binds to loopback unless `HOST` is set explicitly.
-
-## Development
-
-```sh
-npm run check         # TypeScript and ESLint
-npm test              # Vitest suite
-npm run test:coverage # Vitest with V8 coverage
-```
-
-The relay integration tests expect a POSIX system with file symlink support.
-
-| Path | Purpose |
-| --- | --- |
-| [`src/sim/`](src/sim/) | Deterministic 30 Hz simulation, maps, pathfinding, and bots |
-| [`src/render/`](src/render/) | Procedural assets and 3D rendering |
-| [`src/ui/`](src/ui/) | Menus, HUD, minimap, and field manual |
-| [`src/net/`](src/net/) and [`server/`](server/) | Lockstep client, protocol, and WebSocket relay |
-| [`tests/`](tests/) | Simulation, UI, and relay tests |
-
-The relay forwards commands; each client simulates the match. Checksums diagnose divergence, not cheating. Online matches do not support reconnecting or resuming after a disconnect.
+Vite가 알려 주는 주소를 열고 **소규모 교전**을 고르세요. `WASD` 또는 방향키로 이동, 마우스 휠로 확대/축소, 좌클릭 또는 드래그로 선택, 우클릭으로 명령을 내립니다. `F1` 또는 `?`로 게임 안 야전 교범을 엽니다.

@@ -5,7 +5,7 @@ const relayProxy = {
 };
 
 export default defineConfig({
-  base: '/hexrts/',
+  base: '/hexrts-ko/',
   server: { port: 5173, strictPort: true, proxy: relayProxy },
   preview: { port: 4173, strictPort: true, proxy: relayProxy },
   build: {
