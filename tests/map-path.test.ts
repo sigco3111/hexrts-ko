@@ -65,10 +65,10 @@ describe('procedural hex map', () => {
     const cells: number[] = [];
     expect(map.footprintCellsInto(-1, 'single', cells)).toBe(false);
     expect(cells).toHaveLength(0);
-    expect(map.canPlaceInto(-1, 'single', 'land', false, false, cells)).toBe('OUT OF BOUNDS');
+    expect(map.canPlaceInto(-1, 'single', 'land', false, false, cells)).toBe('범위 밖');
     expect(map.footprintCellsInto(Number.NaN, 'single', cells)).toBe(false);
     expect(map.canPlaceInto(map.cellCount, 'single', 'land', false, false, cells)).toBe(
-      'OUT OF BOUNDS',
+      '범위 밖',
     );
   });
 

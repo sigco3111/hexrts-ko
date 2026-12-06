@@ -76,10 +76,10 @@ describe('local preferences', () => {
     document.body.innerHTML = settingsMarkup();
     expect(
       document.querySelector('[data-pref-value="compact"] span')?.textContent,
-    ).toBe('Dense · 1.08×');
+    ).toBe('조밀 · 1.08×');
     expect(
       document.querySelector('[data-pref-value="large"] span')?.textContent,
-    ).toBe('Readable · 1.3×');
+    ).toBe('읽기 쉬움 · 1.3×');
     const listener = (event: Event): void => {
       onPreferenceClick(event);
     };

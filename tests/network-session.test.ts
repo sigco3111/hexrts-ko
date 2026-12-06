@@ -61,7 +61,7 @@ describe('network session facade', () => {
     session.disconnect();
     await connecting;
     expect(session.client).toBeNull();
-    expect(session.status).toBe('LOCAL SIM');
+    expect(session.status).toBe('로컬 시뮬');
   });
 
   it('disconnects a handshake that finishes after a newer connection replaced it', async () => {
@@ -92,7 +92,7 @@ describe('network session facade', () => {
     await first;
     expect(firstClient.disconnect).toHaveBeenCalledTimes(2);
     expect(session.client).not.toBe(firstClient);
-    expect(session.status).toBe('RELAY READY');
+    expect(session.status).toBe('릴레이 준비');
   });
 
   it('marks a failed handshake offline and rethrows the original error', async () => {
@@ -111,7 +111,7 @@ describe('network session facade', () => {
         onClose: vi.fn(),
       }),
     ).rejects.toBe(failure);
-    expect(session.status).toBe('RELAY OFFLINE');
+    expect(session.status).toBe('릴레이 오프라인');
     expect(session.statusTerminal).toBe(true);
   });
 
@@ -137,11 +137,11 @@ describe('network session facade', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     const staleClient = mocks.last!;
     await session.connect('ws://relay.invalid/two', 'TWO', lifecycle);
-    expect(session.status).toBe('RELAY READY');
+    expect(session.status).toBe('릴레이 준비');
     rejectFirst(new Error('stale handshake'));
     await first;
     expect(session.client).not.toBe(staleClient);
-    expect(session.status).toBe('RELAY READY');
+    expect(session.status).toBe('릴레이 준비');
     expect(session.statusTerminal).toBe(false);
   });
 
@@ -154,16 +154,16 @@ describe('network session facade', () => {
       onChat: vi.fn(),
       onClose: vi.fn(),
     });
-    expect(session.status).toBe('RELAY READY');
+    expect(session.status).toBe('릴레이 준비');
     const client = mocks.last!;
     session.leaveRoom();
     expect(client.leaveRoom).toHaveBeenCalledTimes(1);
-    expect(session.status).toBe('RELAY READY');
+    expect(session.status).toBe('릴레이 준비');
     expect(session.statusTerminal).toBe(false);
     session.leaveMatch();
     expect(client.detachLockstep).toHaveBeenCalledTimes(1);
     expect(client.leaveRoom).toHaveBeenCalledTimes(2);
-    expect(session.status).toBe('RELAY READY');
+    expect(session.status).toBe('릴레이 준비');
     expect(session.statusTerminal).toBe(false);
   });
 
@@ -181,32 +181,32 @@ describe('network session facade', () => {
       onChat: chat,
       onClose: closed,
     });
-    expect(session.status).toBe('RELAY READY');
+    expect(session.status).toBe('릴레이 준비');
     expect(onChange).toHaveBeenCalled();
 
     mocks.last!.onPeerLeft!(2, 'PEER');
-    expect(session.status).toBe('ONLINE · PLAYER LEFT');
+    expect(session.status).toBe('온라인 · 플레이어 이탈');
     expect(session.statusTerminal).toBe(true);
     expect(peerLeft).toHaveBeenCalledWith(2, 'PEER');
 
     mocks.last!.onDesync!(42);
-    expect(session.status).toBe('ONLINE · DESYNC');
+    expect(session.status).toBe('온라인 · 동기 불일치');
     expect(desync).toHaveBeenCalledWith(42);
 
     mocks.last!.onChat!('PEER', 'hello');
     expect(chat).toHaveBeenCalledWith('PEER', 'hello');
 
     mocks.last!.onClose!('socket closed');
-    expect(session.status).toBe('RELAY LOST');
+    expect(session.status).toBe('릴레이 끊김');
     expect(closed).toHaveBeenCalledWith('socket closed');
 
     mocks.last!.online = false;
     session.leaveMatch();
-    expect(session.status).toBe('RELAY OFFLINE');
+    expect(session.status).toBe('릴레이 오프라인');
     expect(session.statusTerminal).toBe(true);
 
     session.disconnect();
-    expect(session.status).toBe('LOCAL SIM');
+    expect(session.status).toBe('로컬 시뮬');
     expect(session.client).toBeNull();
   });
 });

@@ -52,7 +52,7 @@ describe('menu interaction state', () => {
     skirmish.click();
     await vi.runAllTimersAsync();
     expect(document.getElementById('menu-root')!.dataset['view']).toBe('skirmish');
-    expect(document.activeElement?.textContent?.trim()).toBe('SKIRMISH');
+    expect(document.activeElement?.textContent?.trim()).toBe('소규모 교전');
 
     const panel = document.getElementById('menu-panel')!;
     panel.dispatchEvent(new Event('compositionstart', { bubbles: true }));
@@ -67,7 +67,7 @@ describe('menu interaction state', () => {
     await vi.runAllTimersAsync();
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(document.getElementById('menu-root')!.dataset['view']).toBe('main');
-    expect(document.activeElement?.textContent?.trim()).toBe('CONTENTS');
+    expect(document.activeElement?.textContent?.trim()).toBe('목차');
   });
 
   it('returns from settings to the skirmish deployment that opened it', async () => {
@@ -146,7 +146,7 @@ describe('menu interaction state', () => {
 
     expect(connectRelay).toHaveBeenCalledWith(
       'wss://relay.example/custom',
-      'OPERATOR',
+      '지휘관',
     );
     expect(localStorage.getItem('hexrts.relayUrl')).toBe('wss://relay.example/custom');
 
@@ -275,10 +275,10 @@ describe('menu interaction state', () => {
     document.querySelector<HTMLElement>('[data-menu="multiplayer"]')!.click();
     document.querySelector<HTMLElement>('[data-menu="mp-connect"]')!.click();
 
-    expect(document.activeElement?.textContent).toContain('MULTIPLAYER');
+    expect(document.activeElement?.textContent).toContain('멀티플레이');
     const status = document.querySelector('.panel-status[role="status"]');
     expect(status?.getAttribute('aria-live')).toBe('polite');
-    expect(status?.textContent).toContain('NEGOTIATING');
+    expect(status?.textContent).toContain('협상 중');
     menu.hide();
   });
 
@@ -353,7 +353,7 @@ describe('menu interaction state', () => {
     expect(document.getElementById('menu-root')!.dataset['view']).toBe('settings');
     expect(
       document.querySelector<HTMLElement>('[data-menu="settings-close"]')?.textContent,
-    ).toContain('RETURN TO THEATER');
+    ).toContain('전장으로 돌아가기');
 
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(document.getElementById('menu-root')!.dataset['view']).toBe('multiplayer');

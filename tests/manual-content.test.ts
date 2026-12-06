@@ -6,20 +6,20 @@ import { MANUAL_HTML } from '../src/ui/manual';
 describe('field manual content', () => {
   it('keeps the documented control sections and current limits', () => {
     for (const heading of [
-      'CAMERA & SELECTION',
-      'ORDERS',
-      'ECONOMY',
-      'WARFARE',
-      'NETWORK',
-      'UI PERFORMANCE',
+      '카메라 및 선택',
+      '명령',
+      '경제',
+      '전투',
+      '네트워크',
+      'UI 성능',
     ]) {
       expect(MANUAL_HTML).toContain(`<h3>${heading}</h3>`);
     }
     for (const key of ['WASD', 'Q', 'E', 'F1', 'T', 'P', 'L', 'U', 'H', 'DEL', 'ALT+KEY']) {
       expect(MANUAL_HTML).toContain(`<kbd>${key}</kbd>`);
     }
-    expect(MANUAL_HTML).toContain('Factory queues hold up to 256 orders');
-    expect(MANUAL_HTML).toContain('Port Tenders build T1 water structures');
+    expect(MANUAL_HTML).toContain('공장 대기열은 최대 256개');
+    expect(MANUAL_HTML).toContain('항만 보급정은 T1 수상 구조물');
   });
 
   it('matches live economy, combat and support values', () => {
@@ -35,22 +35,22 @@ describe('field manual content', () => {
     const converter = BUILDING_DEFS['converter']!;
     const converter2 = BUILDING_DEFS['converter2']!;
     expect(MANUAL_HTML).toContain(
-      `${commander.massIncome} mass/s and ${commander.energyIncome} energy/s`,
+      `초당 질량 ${commander.massIncome}, 에너지 ${commander.energyIncome}`,
     );
     expect(MANUAL_HTML).toContain(
-      `${BUILDING_DEFS['mex']!.massIncome} mass/s and T2 extractors ${BUILDING_DEFS['mex2']!.massIncome} mass/s`,
+      `초당 질량 ${BUILDING_DEFS['mex']!.massIncome}, T2 추출기는 ${BUILDING_DEFS['mex2']!.massIncome}`,
     );
     expect(MANUAL_HTML).toContain(
-      `${BUILDING_DEFS['power']!.energyIncome} energy/s at T1 and ${BUILDING_DEFS['power2']!.energyIncome} energy/s at T2`,
+      `T1에서 초당 에너지 ${BUILDING_DEFS['power']!.energyIncome}, T2에서 ${BUILDING_DEFS['power2']!.energyIncome}`,
     );
     expect(MANUAL_HTML).toContain(
-      `${converter.energyToMass!.massPerSecond} mass per ${converter.energyToMass!.energyPerSecond} energy/s`,
+      `초당 에너지 ${converter.energyToMass!.energyPerSecond}당 질량 ${converter.energyToMass!.massPerSecond}`,
     );
     expect(MANUAL_HTML).toContain(
-      `${converter2.energyToMass!.massPerSecond} mass per ${converter2.energyToMass!.energyPerSecond} energy/s`,
+      `초당 에너지 ${converter2.energyToMass!.energyPerSecond}당 질량 ${converter2.energyToMass!.massPerSecond}`,
     );
     expect(MANUAL_HTML).toContain(
-      `rifle squads are the cheap ${infantry.cost.mass} M massed line and fight at ${infantry.weapons[0]!.range} m, tanks at ${tank.weapons[0]!.range} m, mobile artillery at ${artillery.weapons[0]!.range} m, and heavy static artillery at ${heavyArtillery.weapons[0]!.range} m`,
+      `소총 분대는 값싼 ${infantry.cost.mass} M의 밀집 전열로 ${infantry.weapons[0]!.range} m에서, 전차는 ${tank.weapons[0]!.range} m, 기동 포병은 ${artillery.weapons[0]!.range} m, 중형 고정 포병은 ${heavyArtillery.weapons[0]!.range} m`,
     );
     expect(MANUAL_HTML).toContain(
       `${radar.radar!.range}/${radar2.radar!.range} m`,
@@ -58,8 +58,8 @@ describe('field manual content', () => {
     expect(MANUAL_HTML).toContain(
       `${sonar.radar!.range}/${sonar2.radar!.range} m`,
     );
-    expect(MANUAL_HTML).toContain(`${BUILD_RANGE} hexes of support range`);
-    expect(MANUAL_HTML).toContain(`${commander.hp.toLocaleString('en-US')} HP`);
+    expect(MANUAL_HTML).toContain(`${BUILD_RANGE}헥스의 지원 범위`);
+    expect(MANUAL_HTML).toContain(`체력이 ${commander.hp.toLocaleString('en-US')}`);
     expect(MANUAL_HTML).toContain(
       BUILDING_DEFS['factory']!.cost.energy.toLocaleString('en-US'),
     );

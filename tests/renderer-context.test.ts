@@ -86,12 +86,12 @@ describe('renderer context lifecycle', () => {
     expect(lost.defaultPrevented).toBe(true);
     expect(backend.isRenderable).toBe(false);
     expect(fatal).toHaveBeenCalledWith(
-      'GRAPHICS CONTEXT LOST — WAITING FOR RESTORE',
+      '그래픽 컨텍스트 손실 — 복구 대기 중',
     );
 
     canvas.dispatchEvent(new Event('webglcontextrestored'));
     expect(backend.isRenderable).toBe(true);
-    expect(fatal).toHaveBeenCalledWith('GRAPHICS CONTEXT RESTORED');
+    expect(fatal).toHaveBeenCalledWith('그래픽 컨텍스트 복구');
 
     backend.dispose();
     expect(renderer.forceContextLoss).toHaveBeenCalledTimes(1);
@@ -118,7 +118,7 @@ describe('renderer context lifecycle', () => {
     expect(renderer.onDeviceLost).toBeTypeOf('function');
     renderer.onDeviceLost!();
     expect(backend.backendLabel).toBe('WEBGL2');
-    expect(fatal).toHaveBeenCalledWith('WEBGPU DEVICE LOST — WEBGL2 FALLBACK ACTIVE');
+    expect(fatal).toHaveBeenCalledWith('WebGPU 장치 손실 — WebGL2 대체 사용 중');
     expect(camera.updateProjectionMatrix).toHaveBeenCalled();
     backend.dispose();
   });

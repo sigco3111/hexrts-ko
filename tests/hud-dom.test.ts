@@ -62,7 +62,7 @@ function host(canRematch = false): HUDHost {
     mode: 'none',
     placementDefId: null,
     backendLabel: 'WEBGL2',
-    netLabel: 'LOCAL SIM',
+    netLabel: '로컬 시뮬',
     isPaused: false,
     canPauseSimulation: () => true,
     selectGroup: vi.fn(),
@@ -194,8 +194,8 @@ describe('HUD DOM surface', () => {
 
     const contextRepeat = document.querySelector<HTMLElement>('[data-action="repeat"]')!;
     const orderRepeat = document.querySelector<HTMLElement>('[data-order="repeat"]')!;
-    expect(contextRepeat.textContent).toContain('REPEAT ON');
-    expect(orderRepeat.textContent).toContain('REPEAT ON');
+    expect(contextRepeat.textContent).toContain('반복 켜짐');
+    expect(orderRepeat.textContent).toContain('반복 켜짐');
     orderRepeat.click();
     expect(hudHost.issue).toHaveBeenCalledWith({
       t: 'setRepeat',
@@ -249,13 +249,13 @@ describe('HUD DOM surface', () => {
       cameraRig: { centerX: 0, centerZ: 0, yawAngle: 0, zoom: 100 },
     } as unknown as SceneRenderer);
     const content = (): string => document.getElementById('context-content')?.textContent ?? '';
-    expect(content()).toContain('RADAR');
+    expect(content()).toContain('레이더');
     expect(content()).toContain(String(Math.round(BUILDING_DEFS['radar']!.radar!.range)));
 
     for (const [defId, label] of [
-      ['shield', 'SHIELD'],
-      ['repairBuoy', 'REPAIR'],
-      ['storage', 'STORAGE'],
+      ['shield', '실드'],
+      ['repairBuoy', '수리'],
+      ['storage', '저장'],
     ] as const) {
       hudHost.selection.clear();
       hudHost.selection.add(built[defId]);
@@ -285,7 +285,7 @@ describe('HUD DOM surface', () => {
     queue.length = 0;
     hud.update(0.3);
     expect(document.querySelectorAll('.queue-row')).toHaveLength(0);
-    expect(document.getElementById('context-content')?.textContent).toContain('QUEUE EMPTY');
+    expect(document.getElementById('context-content')?.textContent).toContain('대기열 비어 있음');
     hud.hide();
   });
 
@@ -447,11 +447,11 @@ describe('HUD DOM surface', () => {
       cameraRig: { centerX: 0, centerZ: 0, yawAngle: 0, zoom: 100 },
     } as unknown as SceneRenderer);
     const button = document.getElementById('pause-btn')!;
-    expect(button.getAttribute('aria-label')).toBe('Pause simulation');
+    expect(button.getAttribute('aria-label')).toBe('시뮬레이션 일시정지');
     expect(button.getAttribute('aria-pressed')).toBe('false');
     hudHost.isPaused = true;
     hud.setPausedView(true);
-    expect(button.getAttribute('aria-label')).toBe('Resume simulation');
+    expect(button.getAttribute('aria-label')).toBe('시뮬레이션 재개');
     expect(button.getAttribute('aria-pressed')).toBe('true');
     hud.hide();
   });

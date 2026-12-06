@@ -37,7 +37,7 @@ describe('loading overlay', () => {
     );
     expect(root.querySelector('.loading-status')?.getAttribute('role')).toBe('alert');
     const button = root.querySelector<HTMLButtonElement>('.wide-btn')!;
-    expect(button.textContent).toBe('RETURN TO MENU');
+    expect(button.textContent).toBe('메뉴로 돌아가기');
     expect(document.activeElement).toBe(button);
     button.click();
     expect(back).toHaveBeenCalledTimes(1);
@@ -51,7 +51,7 @@ describe('loading overlay', () => {
     view.show('INITIALIZING THEATER');
     await vi.advanceTimersByTimeAsync(15_000);
     const button = root.querySelector<HTMLButtonElement>('.loading-recovery-action');
-    expect(button?.textContent).toBe('RETURN TO MENU');
+    expect(button?.textContent).toBe('메뉴로 돌아가기');
     button!.click();
     expect(back).toHaveBeenCalledTimes(1);
     expect(root.querySelector('.loading-screen')).toBeNull();
