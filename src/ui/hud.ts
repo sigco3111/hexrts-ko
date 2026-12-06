@@ -1604,7 +1604,7 @@ export class HUD {
     }
     if (def.repairAura) {
       stats.push([
-        'REPAIR',
+        '수리',
         `${Math.round(def.repairAura.radius)} M · +${def.repairAura.hpPerSecond}/S`,
       ]);
     }
