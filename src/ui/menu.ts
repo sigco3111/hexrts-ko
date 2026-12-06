@@ -66,15 +66,15 @@ const EMBLEM = `<svg viewBox="0 0 600 600" fill="none" aria-hidden="true">
 </svg>`;
 
 const MODE_LABELS: Record<Difficulty, string> = {
-  easy: 'CADET',
-  normal: 'VETERAN',
-  hard: 'ELITE',
+  easy: '사관생도',
+  normal: '베테랑',
+  hard: '정예',
 };
 
 const DIFFICULTY_NOTES: Record<Difficulty, string> = {
-  easy: 'Relaxed economy and forgiving bot pressure. Recommended for a first deployment.',
-  normal: 'Standard pacing: bots expand, scout and contest the map without delay.',
-  hard: 'Aggressive production and earlier attacks. Expect sustained multi-front pressure.',
+  easy: '여유로운 경제와 너그러운 봇 압박. 첫 전투에 추천합니다.',
+  normal: '표준 속도: 봇이 지체 없이 확장하고 정찰하며 지도를 다툽니다.',
+  hard: '공격적인 생산과 이른 공세. 여러 전선에서 지속적인 압박이 이어집니다.',
 };
 
 export function parseSeedInput(text: string): number | undefined {
@@ -91,35 +91,33 @@ const SHELL = `
 <div class="menu-hex-field"></div>
 <div class="menu-frame">
   <div class="menu-topline">
-    <div class="signal"><span class="signal-dot"></span> FIELD SURVEY LINK ACTIVE</div>
-    <div>SHEET 01 // COMMAND COVER // REV 04.2</div>
+    <div class="signal"><span class="signal-dot"></span> 현장 측량 연결 활성</div>
+    <div>시트 01 // 지휘 표지 // REV 04.2</div>
     <div class="menu-topline-tail">
-      <span id="menu-renderer">RENDERER PROBE</span>
-      <button class="menu-settings-btn" data-menu="settings" aria-label="Interface settings" title="Interface settings">${iconSVG('settings', 16)}</button>
+      <span id="menu-renderer">렌더러 점검</span>
+      <button class="menu-settings-btn" data-menu="settings" aria-label="인터페이스 설정" title="인터페이스 설정">${iconSVG('settings', 16)}</button>
     </div>
   </div>
-  <div class="menu-mobile-brand"><b>VECTOR <em>HEX</em></b><span>FIELD COMMAND SYSTEM</span></div>
+  <div class="menu-mobile-brand"><b>VECTOR <em>헥스</em></b><span>야전 지휘 시스템</span></div>
   <div class="menu-body">
     <div class="menu-left">
       <div class="menu-emblem">${EMBLEM}</div>
-      <h1 class="game-title">VECTOR<span class="outline">HEX</span></h1>
+      <h1 class="game-title">벡터<span class="outline">헥스</span></h1>
       <p class="menu-tagline">
-        Command a continuous-flow war economy across a hex grid measured in
-        2.8-metre cells. Survey the theater, establish extractors and generators,
-        and push land, air and sea forces across the bridges.
+        2.8미터 칸으로 이루어진 헥스 격자 위에서 연속 흐름 전쟁 경제를 지휘하세요. 전장을 정찰하고, 추출기와 발전기를 세우고, 다리를 건너 지상, 공중, 해상 전력을 밀어붙이세요.
       </p>
       <div class="menu-specs">
-        <div class="menu-spec"><span>GRID</span><b>HEXAGONAL · <em>2.8 M</em></b></div>
-        <div class="menu-spec"><span>SIM</span><b>DETERMINISTIC · <em>30 HZ</em></b></div>
-        <div class="menu-spec"><span>GRAPHICS</span><b id="menu-api">WEBGPU</b></div>
-        <div class="menu-spec"><span>ECONOMY</span><b>MASS · <em>ENERGY</em></b></div>
+        <div class="menu-spec"><span>격자</span><b>육각 · <em>2.8 m</em></b></div>
+        <div class="menu-spec"><span>시뮬</span><b>결정론적 · <em>30 Hz</em></b></div>
+        <div class="menu-spec"><span>그래픽</span><b id="menu-api">WEBGPU</b></div>
+        <div class="menu-spec"><span>경제</span><b>질량 · <em>에너지</em></b></div>
       </div>
     </div>
     <div class="menu-panel" id="menu-panel"></div>
   </div>
   <div class="menu-footer">
-    <span>© 2187 VECTOR FRONTIER AUTHORITY // SURVEY CONTROL</span>
-    <span class="accent">FIELD PLATE 01 // SINGLE-PLAYER + LOCKSTEP</span>
+    <span>© 2187 벡터 프런티어 당국 // 측량 관제</span>
+    <span class="accent">구역 지도 01 // 싱글플레이 + 락스텝</span>
   </div>
 </div>
 `;
@@ -208,7 +206,7 @@ export class Menu {
     const api = document.getElementById('menu-api');
     if (api) api.textContent = typeof navigator !== 'undefined' && 'gpu' in navigator ? 'WEBGPU' : 'WEBGL2';
     const probe = document.getElementById('menu-renderer');
-    if (probe) probe.textContent = 'RENDERER PROBE // SYSTEM READY';
+    if (probe) probe.textContent = '렌더러 점검 // 시스템 준비 완료';
     try {
       const saved = localStorage.getItem('hexrts.callsign');
       if (saved) this.callsign = saved;
@@ -309,37 +307,37 @@ export class Menu {
     this.stopNetPoll();
     this.root.classList.remove('hidden');
     this.panel.innerHTML = `
-      <div class="menu-panel-head"><h2>CONTENTS</h2><span>SHEET INDEX</span></div>
+      <div class="menu-panel-head"><h2>목차</h2><span>시트 목차</span></div>
       <div class="mode-list">
         <button class="mode-btn" data-menu="skirmish">
           <span class="mode-index">01</span>
           <span class="mode-icon">${iconSVG('commander', 30)}</span>
-          <span class="mode-copy"><b>SKIRMISH</b><small>Local deterministic simulation against modular AI. 1v1, 2v2 co-op, 4v4 or 12v12.</small></span>
-          <span class="mode-state">LOCAL</span>
+          <span class="mode-copy"><b>소규모 교전</b><small>모듈형 AI를 상대로 한 로컬 결정론적 시뮬레이션. 1대1, 2대2 협동, 4대4, 12대12.</small></span>
+          <span class="mode-state">로컬</span>
           <span class="mode-arrow">→</span>
         </button>
         <button class="mode-btn" data-menu="multiplayer">
           <span class="mode-index">02</span>
           <span class="mode-icon">${iconSVG('network', 30)}</span>
-          <span class="mode-copy"><b>MULTIPLAYER</b><small>Lockstep command relay for up to 24 commanders. Co-op, teams, bots and a deterministic WebSocket relay.</small></span>
-          <span class="mode-state">RELAY</span>
+          <span class="mode-copy"><b>멀티플레이</b><small>최대 24명 지휘관을 위한 락스텝 명령 릴레이. 협동, 팀전, 봇, 결정론적 WebSocket 릴레이.</small></span>
+          <span class="mode-state">릴레이</span>
           <span class="mode-arrow">→</span>
         </button>
         <button class="mode-btn" data-menu="manual">
           <span class="mode-index">03</span>
           <span class="mode-icon">${iconSVG('manual', 30)}</span>
-          <span class="mode-copy"><b>FIELD MANUAL</b><small>Controls, economy doctrine, domains and network notes.</small></span>
-          <span class="mode-state">ARCHIVE</span>
+          <span class="mode-copy"><b>야전 교범</b><small>조작, 경제 교리, 영역, 네트워크 안내.</small></span>
+          <span class="mode-state">기록</span>
           <span class="mode-arrow">→</span>
         </button>
       </div>
       <div class="mode-footnote">
-        <span><i class="signal-dot"></i> SURVEY READY</span>
-        <span>FIELD PLATE // NO TELEMETRY</span>
+        <span><i class="signal-dot"></i> 측량 준비 완료</span>
+        <span>구역 지도 // 텔레메트리 없음</span>
       </div>
       <div class="menu-version">
-        <span>COMMAND BUILD / 0.2.0</span>
-        <span>LOCAL SIM · 30 HZ · 24 SLOTS</span>
+        <span>지휘 빌드 / 0.2.0</span>
+        <span>로컬 시뮬 · 30 Hz · 24 슬롯</span>
       </div>
     `;
     this.animatePanel();
@@ -576,63 +574,63 @@ export class Menu {
     this.browserSignature = '';
     this.panel.innerHTML = `
       <div class="menu-panel-head deploy-head">
-        <div><h2>SKIRMISH</h2></div>
-        <span class="panel-status"><i class="signal-dot"></i> SIMULATION READY</span>
+        <div><h2>소규모 교전</h2></div>
+        <span class="panel-status"><i class="signal-dot"></i> 시뮬레이션 준비 완료</span>
       </div>
       <div class="deploy-layout">
         <div class="deploy-form">
           <div class="form-row">
-            <label class="form-label" for="callsign-input">CALLSIGN <em>MAX 18 CHARS</em></label>
+            <label class="form-label" for="callsign-input">호출명 <em>최대 18자</em></label>
             <input class="text-input" id="callsign-input" maxlength="18" value="${escapeAttr(this.callsign)}" autocomplete="off" spellcheck="false">
           </div>
           <div class="form-row">
-            <span class="form-label">THEATER FORMAT <em data-sk-format-count>${spec.totalPlayers} COMMANDERS</em></span>
+            <span class="form-label">전장 방식 <em data-sk-format-count>${spec.totalPlayers} 지휘관</em></span>
             <div class="segmented" data-sk-team>${this.modeButtons(this.teamMode, 'team')}</div>
             <div class="form-hint" data-sk-format-hint>${spec.description}</div>
           </div>
           <div class="form-row">
-            <span class="form-label">OPPOSITION <em data-sk-difficulty-label>${MODE_LABELS[this.difficulty]}</em></span>
+            <span class="form-label">상대 <em data-sk-difficulty-label>${MODE_LABELS[this.difficulty]}</em></span>
             <div class="segmented" data-sk-difficulty>
-              <button data-menu="difficulty" data-value="easy" aria-pressed="${this.difficulty === 'easy'}" class="${this.difficulty === 'easy' ? 'active' : ''}">CADET</button>
-              <button data-menu="difficulty" data-value="normal" aria-pressed="${this.difficulty === 'normal'}" class="${this.difficulty === 'normal' ? 'active' : ''}">VETERAN</button>
-              <button data-menu="difficulty" data-value="hard" aria-pressed="${this.difficulty === 'hard'}" class="${this.difficulty === 'hard' ? 'active' : ''}">ELITE</button>
+              <button data-menu="difficulty" data-value="easy" aria-pressed="${this.difficulty === 'easy'}" class="${this.difficulty === 'easy' ? 'active' : ''}">사관생도</button>
+              <button data-menu="difficulty" data-value="normal" aria-pressed="${this.difficulty === 'normal'}" class="${this.difficulty === 'normal' ? 'active' : ''}">베테랑</button>
+              <button data-menu="difficulty" data-value="hard" aria-pressed="${this.difficulty === 'hard'}" class="${this.difficulty === 'hard' ? 'active' : ''}">정예</button>
             </div>
             <div class="form-hint" data-sk-difficulty-hint>${DIFFICULTY_NOTES[this.difficulty]}</div>
           </div>
           <div class="form-row">
-            <label class="form-label" for="seed-input">PROCEDURAL SEED <em>32-BIT / LIVE PREVIEW</em></label>
+            <label class="form-label" for="seed-input">절차 생성 시드 <em>32비트 / 실시간 미리보기</em></label>
             <div class="seed-row">
-              <input class="seed-input" id="seed-input" inputmode="numeric" pattern="[0-9]*" placeholder="AUTO-GENERATE" value="${escapeAttr(this.seedText)}" autocomplete="off">
-              <button class="wide-btn" data-menu="sk-seed">REROLL</button>
+              <input class="seed-input" id="seed-input" inputmode="numeric" pattern="[0-9]*" placeholder="자동 생성" value="${escapeAttr(this.seedText)}" autocomplete="off">
+              <button class="wide-btn" data-menu="sk-seed">다시 뽑기</button>
             </div>
-            <div class="form-hint">The preview is generated from this seed with the live map generator. Blank entries use the scan shown at right.</div>
-            <div class="field-error hidden" id="seed-error">SEED MUST BE AN UNSIGNED 32-BIT INTEGER</div>
+            <div class="form-hint">미리보기는 이 시드로 실제 지도 생성기가 만듭니다. 비워 두면 오른쪽에 표시된 스캔을 사용합니다.</div>
+            <div class="field-error hidden" id="seed-error">시드는 부호 없는 32비트 정수여야 합니다</div>
           </div>
           <div class="deploy-note-panel">
-            <span class="eyebrow">DEPLOYMENT NOTE</span>
-            <p data-sk-note>Local command authority. ${spec.totalPlayers - 1} bot commander${spec.totalPlayers === 2 ? '' : 's'} fill the empty slots. The simulation holds when the window loses focus.</p>
+            <span class="eyebrow">배치 안내</span>
+            <p data-sk-note>로컬 지휘 권한. 봇 지휘관 ${spec.totalPlayers - 1}명이 빈 슬롯을 채웁니다. 창이 포커스를 잃으면 시뮬레이션이 멈춥니다.</p>
           </div>
         </div>
         <aside class="deploy-brief">
           <div class="map-preview-card">
-            <div class="preview-head"><span>SECTOR SCAN</span><span id="preview-seed">SEED ${seed}</span></div>
+            <div class="preview-head"><span>구역 스캔</span><span id="preview-seed">시드 ${seed}</span></div>
             <div class="map-preview" id="skirmish-map-preview" data-state="loading">
-              <canvas id="skirmish-map-canvas" role="img" aria-label="Generated battlefield preview"></canvas>
+              <canvas id="skirmish-map-canvas" role="img" aria-label="생성된 전장 미리보기"></canvas>
               <div class="map-preview-grid"></div>
-              <div class="map-preview-loading"><span class="preview-spinner"></span><span data-preview-status>GENERATING SECTOR</span></div>
-              <div class="preview-coordinates" data-sk-coords>NORTH // SECTOR GRID ${dims.width}×${dims.height}</div>
-              <div class="preview-legend"><span><i class="legend-spawn"></i>SPAWN</span><span><i class="legend-mass"></i>MASS</span></div>
+              <div class="map-preview-loading"><span class="preview-spinner"></span><span data-preview-status>구역 생성 중</span></div>
+              <div class="preview-coordinates" data-sk-coords>북쪽 // 구역 격자 ${dims.width}×${dims.height}</div>
+              <div class="preview-legend"><span><i class="legend-spawn"></i>시작 위치</span><span><i class="legend-mass"></i>질량</span></div>
             </div>
-            <div class="preview-foot"><span id="preview-meta">${dims.width} × ${dims.height} · SCANNING</span><span>MIRRORED</span></div>
+            <div class="preview-foot"><span id="preview-meta">${dims.width} × ${dims.height} · 스캔 중</span><span>대칭</span></div>
           </div>
           <div class="deploy-summary">
-            <div><span>THEATER</span><b data-sk-dims>${dims.width} × ${dims.height}</b></div>
-            <div><span>FORMAT</span><b data-sk-format>${spec.label}</b></div>
-            <div><span>OPPOSITION</span><b data-sk-opposition>${MODE_LABELS[this.difficulty]}</b></div>
-            <div><span>COMMANDERS</span><b data-sk-commanders>1 HUMAN · ${spec.totalPlayers - 1} BOT</b></div>
+            <div><span>전장</span><b data-sk-dims>${dims.width} × ${dims.height}</b></div>
+            <div><span>방식</span><b data-sk-format>${spec.label}</b></div>
+            <div><span>상대</span><b data-sk-opposition>${MODE_LABELS[this.difficulty]}</b></div>
+            <div><span>지휘관</span><b data-sk-commanders>사람 1 · 봇 ${spec.totalPlayers - 1}</b></div>
           </div>
-          <button class="deploy-btn" id="skirmish-deploy" data-menu="deploy">DEPLOY <span>ENTER THEATER →</span></button>
-          <button class="back-link" data-menu="back">← RETURN TO PROTOCOL SELECT</button>
+          <button class="deploy-btn" id="skirmish-deploy" data-menu="deploy">배치 <span>전장 입장 →</span></button>
+          <button class="back-link" data-menu="back">← 프로토콜 선택으로 돌아가기</button>
         </aside>
       </div>
     `;
@@ -682,7 +680,7 @@ export class Menu {
     const refs = this.skirmishRefs;
     if (!refs) return;
     this.skirmishTeamMode = this.teamMode;
-    if (refs.formatCount) refs.formatCount.textContent = `${spec.totalPlayers} COMMANDERS`;
+    if (refs.formatCount) refs.formatCount.textContent = `지휘관 ${spec.totalPlayers}명`;
     if (refs.formatHint) refs.formatHint.textContent = spec.description;
     if (refs.difficultyLabel) refs.difficultyLabel.textContent = MODE_LABELS[this.difficulty];
     if (refs.difficultyHint) refs.difficultyHint.textContent = DIFFICULTY_NOTES[this.difficulty];
@@ -703,12 +701,12 @@ export class Menu {
     if (refs.dims) refs.dims.textContent = `${dims.width} × ${dims.height}`;
     if (refs.format) refs.format.textContent = spec.label;
     if (refs.opposition) refs.opposition.textContent = MODE_LABELS[this.difficulty];
-    if (refs.commanders) refs.commanders.textContent = `1 HUMAN · ${spec.totalPlayers - 1} BOT`;
-    if (refs.coords) refs.coords.textContent = `NORTH // SECTOR GRID ${dims.width}×${dims.height}`;
+    if (refs.commanders) refs.commanders.textContent = `사람 1 · 봇 ${spec.totalPlayers - 1}`;
+    if (refs.coords) refs.coords.textContent = `북쪽 // 구역 격자 ${dims.width}×${dims.height}`;
     if (refs.note) {
-      refs.note.textContent = `Local command authority. ${spec.totalPlayers - 1} bot commander${spec.totalPlayers === 2 ? '' : 's'} fill the empty slots. The simulation holds when the window loses focus.`;
+      refs.note.textContent = `로컬 지휘 권한. 봇 지휘관 ${spec.totalPlayers - 1}명이 빈 슬롯을 채웁니다. 창이 포커스를 잃으면 시뮬레이션이 멈춥니다.`;
     }
-    if (refs.previewSeed) refs.previewSeed.textContent = `SEED ${seed}`;
+    if (refs.previewSeed) refs.previewSeed.textContent = `시드 ${seed}`;
   }
 
   private refreshPreviewValidity(): void {
@@ -750,11 +748,11 @@ export class Menu {
     frame.dataset['state'] = 'loading';
     frame.setAttribute('aria-busy', 'true');
     const loading = frame.querySelector<HTMLElement>('[data-preview-status]');
-    if (loading) loading.textContent = 'GENERATING SECTOR';
+    if (loading) loading.textContent = '구역 생성 중';
     const seedEl = document.getElementById('preview-seed');
-    if (seedEl) seedEl.textContent = `SEED ${seed}`;
+    if (seedEl) seedEl.textContent = `시드 ${seed}`;
     const meta = document.getElementById('preview-meta');
-    if (meta) meta.textContent = `${spec.totalPlayers} COMMANDERS · SCANNING`;
+    if (meta) meta.textContent = `지휘관 ${spec.totalPlayers}명 · 스캔 중`;
 
     void import('./mapPreview')
       .then(({ drawMapPreview }) => {
@@ -774,11 +772,11 @@ export class Menu {
         frame.removeAttribute('aria-busy');
         canvas.setAttribute(
           'aria-label',
-          `Battlefield preview, seed ${result.seed}, ${result.width} by ${result.height}, ${result.landPercent} percent land, ${result.deposits} mass deposits`,
+          `전장 미리보기, 시드 ${result.seed}, ${result.width} × ${result.height}, 육지 ${result.landPercent}퍼센트, 질량 광맥 ${result.deposits}개`,
         );
-        if (seedEl) seedEl.textContent = `SEED ${result.seed}`;
+        if (seedEl) seedEl.textContent = `시드 ${result.seed}`;
         if (meta) {
-          meta.textContent = `${result.width}×${result.height} · ${result.landPercent}% LAND · ${result.deposits} DEP`;
+          meta.textContent = `${result.width}×${result.height} · ${result.landPercent}% 육지 · 광맥 ${result.deposits}`;
         }
       })
       .catch((error) => {
@@ -788,8 +786,8 @@ export class Menu {
         this.previewSignature = '';
         frame.dataset['state'] = 'error';
         frame.removeAttribute('aria-busy');
-        if (loading) loading.textContent = 'SECTOR SCAN UNAVAILABLE';
-        if (meta) meta.textContent = 'PREVIEW FAILED · DEPLOYMENT STILL AVAILABLE';
+        if (loading) loading.textContent = '구역 스캔 불가';
+        if (meta) meta.textContent = '미리보기 실패 · 배치는 계속 가능';
         console.error('sector preview failed', error);
       });
   }
@@ -850,12 +848,12 @@ export class Menu {
     this.root.classList.remove('hidden');
     this.panel.innerHTML = `
       <div class="menu-panel-head deploy-head">
-        <div><h2>SETTINGS</h2></div>
-        <span class="panel-status"><i class="signal-dot"></i>LOCAL PREFERENCES</span>
+        <div><h2>설정</h2></div>
+        <span class="panel-status"><i class="signal-dot"></i>로컬 설정</span>
       </div>
       ${settingsMarkup()}
       <div class="modal-actions settings-actions">
-        <button class="wide-btn accent" data-menu="settings-close">${inRoom ? 'RETURN TO THEATER' : 'RETURN TO COMMAND'}</button>
+        <button class="wide-btn accent" data-menu="settings-close">${inRoom ? '전장으로 돌아가기' : '지휘로 돌아가기'}</button>
       </div>
     `;
     syncPreferenceControls(this.panel);
@@ -880,11 +878,11 @@ export class Menu {
     this.root.classList.remove('hidden');
     this.panel.innerHTML = `
       <div class="menu-panel-head deploy-head">
-        <div><h2>COMMAND DOCTRINE</h2></div>
-        <span class="panel-status"><i class="signal-dot"></i>FIELD MANUAL · REV 04.2</span>
+        <div><h2>지휘 교리</h2></div>
+        <span class="panel-status"><i class="signal-dot"></i>야전 교범 · REV 04.2</span>
       </div>
-      <div class="manual-panel-body">${manualShell('<section><h3>LOADING MANUAL…</h3></section>')}</div>
-      <div class="modal-actions"><button class="wide-btn accent" data-menu="manual-close">CLOSE MANUAL</button></div>
+      <div class="manual-panel-body">${manualShell('<section><h3>교범 불러오는 중…</h3></section>')}</div>
+      <div class="modal-actions"><button class="wide-btn accent" data-menu="manual-close">교범 닫기</button></div>
     `;
     this.animatePanel();
     this.focusPanelHeading(previousView);
@@ -898,7 +896,7 @@ export class Menu {
     }).catch((error) => {
       if (load !== this.manualLoad || this.view !== 'manual') return;
       const body = this.panel.querySelector<HTMLElement>('[data-manual-content]');
-      if (body) body.textContent = 'FIELD MANUAL UNAVAILABLE — RELOAD TO RETRY.';
+      if (body) body.textContent = '야전 교범을 불러올 수 없습니다. 새로고침 후 다시 시도하세요.';
       console.error('manual load failed', error);
     });
   }
@@ -977,7 +975,7 @@ export class Menu {
     if (!snapshot || snapshot.status === 'offline') {
       this.renderConnectPanel(snapshot);
     } else if (snapshot.status === 'connecting') {
-      this.renderRelayHold('CONNECTING TO RELAY', 'Negotiating command channel…');
+      this.renderRelayHold('릴레이에 연결 중', '지휘 채널 협상 중…');
     } else if (snapshot.room) {
       this.renderLobby(snapshot, snapshot.room);
       this.renderLobbyChat(this.app.netChatLines());
@@ -1018,44 +1016,44 @@ export class Menu {
 
   private renderConnectPanel(snapshot: NetSnapshot | null): void {
     const error = snapshot?.error
-      ? `<div class="lobby-status error" role="alert"><b>RELAY ERROR</b><span>${escapeText(snapshot.error)}</span></div>`
+      ? `<div class="lobby-status error" role="alert"><b>릴레이 오류</b><span>${escapeText(snapshot.error)}</span></div>`
       : '';
-    const status = snapshot?.error ? 'LINK ERROR' : 'AWAITING LINK';
+    const status = snapshot?.error ? '연결 오류' : '연결 대기';
     this.panel.innerHTML = `
       <div class="menu-panel-head deploy-head">
-        <div><h2>MULTIPLAYER</h2></div>
+        <div><h2>멀티플레이</h2></div>
         <span class="panel-status ${snapshot?.error ? 'bad' : ''}"><i class="signal-dot"></i>${status}</span>
       </div>
       <div class="net-layout">
         <div class="net-form">
           <div class="form-row">
-            <label class="form-label" for="server-input">RELAY ENDPOINT <em>WS:// · WSS:// · HTTP(S):// · HOST:PORT</em></label>
+            <label class="form-label" for="server-input">릴레이 주소 <em>WS:// · WSS:// · HTTP(S):// · HOST:PORT</em></label>
             <input class="text-input" id="server-input" value="${escapeAttr(this.serverUrl)}" autocomplete="off" spellcheck="false" aria-describedby="relay-endpoint-hint relay-endpoint-error">
-            <div class="form-hint" id="relay-endpoint-hint">Enter the relay's WebSocket URL, its served HTTP(S) origin, or a bare <code>host:port</code>; bare origins use <code>/ws</code>. <button class="link-btn" data-menu="mp-reset-url">USE THIS ORIGIN</button></div>
-            <div class="field-error hidden" id="relay-endpoint-error" role="alert">ENTER A VALID WS:// OR WSS:// RELAY ENDPOINT</div>
+            <div class="form-hint" id="relay-endpoint-hint">릴레이의 WebSocket URL, 제공 중인 HTTP(S) 주소, 또는 <code>host:port</code>만 입력하세요. 주소만 입력하면 <code>/ws</code>를 사용합니다. <button class="link-btn" data-menu="mp-reset-url">이 주소 사용</button></div>
+            <div class="field-error hidden" id="relay-endpoint-error" role="alert">올바른 WS:// 또는 WSS:// 릴레이 주소를 입력하세요</div>
           </div>
           <div class="form-row">
-            <label class="form-label" for="mp-callsign">CALLSIGN <em>MAX 18 CHARS</em></label>
+            <label class="form-label" for="mp-callsign">호출명 <em>최대 18자</em></label>
             <input class="text-input" id="mp-callsign" maxlength="18" value="${escapeAttr(this.callsign)}" autocomplete="off" spellcheck="false">
           </div>
-          ${error || `<div class="lobby-status relay-ready"><b>LOCAL RELAY</b><span>Start the bundled relay with <kbd>npm run server</kbd>. It serves the production build and relays lockstep input on the same port.</span></div>`}
-          <button class="deploy-btn" data-menu="mp-connect">CONNECT RELAY <span>OPEN CHANNEL →</span></button>
-          <button class="back-link" data-menu="back">← RETURN TO PROTOCOL SELECT</button>
+          ${error || `<div class="lobby-status relay-ready"><b>로컬 릴레이</b><span>내장 릴레이는 <kbd>npm run server</kbd>로 시작합니다. 프로덕션 빌드를 제공하고 같은 포트에서 락스텝 입력을 중계합니다.</span></div>`}
+          <button class="deploy-btn" data-menu="mp-connect">릴레이 연결 <span>채널 열기 →</span></button>
+          <button class="back-link" data-menu="back">← 프로토콜 선택으로 돌아가기</button>
         </div>
         <aside class="net-brief">
           <div class="net-card">
-            <div class="net-card-head"><span>RELAY PROTOCOL</span><span>v${PROTOCOL_VERSION}</span></div>
-            <div class="net-spec"><span>TRANSPORT</span><b>WEBSOCKET</b></div>
-            <div class="net-spec"><span>COMMAND MODEL</span><b>DETERMINISTIC LOCKSTEP</b></div>
-            <div class="net-spec"><span>INPUT DELAY</span><b>${DEFAULT_INPUT_DELAY}–${DEFAULT_INPUT_DELAY + 3} TICKS</b></div>
-            <div class="net-spec"><span>THEATER LIMIT</span><b>24 COMMANDERS</b></div>
+            <div class="net-card-head"><span>릴레이 프로토콜</span><span>v${PROTOCOL_VERSION}</span></div>
+            <div class="net-spec"><span>전송</span><b>WebSocket</b></div>
+            <div class="net-spec"><span>지휘 모델</span><b>결정론적 락스텝</b></div>
+            <div class="net-spec"><span>입력 지연</span><b>${DEFAULT_INPUT_DELAY}–${DEFAULT_INPUT_DELAY + 3} 틱</b></div>
+            <div class="net-spec"><span>전장 한도</span><b>지휘관 24명</b></div>
           </div>
           <div class="net-card net-note">
-            <div class="net-card-head"><span>OPERATIONS NOTE</span><span>LOCAL FIRST</span></div>
-            <p>No account is required. The relay only carries room state and command frames; every peer simulates the same theater. Bots fill empty slots deterministically.</p>
+            <div class="net-card-head"><span>작전 안내</span><span>로컬 우선</span></div>
+            <p>계정은 필요 없습니다. 릴레이는 방 상태와 명령 프레임만 전달하며, 모든 피어가 같은 전장을 시뮬레이션합니다. 봇이 빈 슬롯을 결정론적으로 채웁니다.</p>
           </div>
           <div class="net-signal">
-            <span class="signal-dot"></span><span>RELAY DAEMON</span><b>${snapshot ? 'OFFLINE' : 'STANDBY'}</b>
+            <span class="signal-dot"></span><span>릴레이 데몬</span><b>${snapshot ? '오프라인' : '대기'}</b>
           </div>
         </aside>
       </div>
@@ -1065,19 +1063,19 @@ export class Menu {
   private renderRelayHold(title: string, copy: string): void {
     this.panel.innerHTML = `
       <div class="menu-panel-head deploy-head">
-        <div><h2>MULTIPLAYER</h2></div>
-        <span class="panel-status" role="status" aria-live="polite"><i class="signal-dot"></i>NEGOTIATING</span>
+        <div><h2>멀티플레이</h2></div>
+        <span class="panel-status" role="status" aria-live="polite"><i class="signal-dot"></i>협상 중</span>
       </div>
       <div class="relay-hold">
         <div class="relay-radar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
-        <div class="eyebrow">COMMAND CHANNEL</div>
+        <div class="eyebrow">지휘 채널</div>
         <h3>${escapeText(title)}</h3>
         <p>${escapeText(copy)}</p>
         <div class="relay-steps">
-          <span class="active">01 HANDSHAKE</span><span class="active">02 AUTHORITY</span><span>03 LOBBY</span>
+          <span class="active">01 핸드셰이크</span><span class="active">02 권한</span><span>03 로비</span>
         </div>
         <div class="relay-progress"><i></i></div>
-        <button class="back-link" data-menu="mp-back">← ABORT LINK</button>
+        <button class="back-link" data-menu="mp-back">← 연결 중단</button>
       </div>
     `;
     const heading = this.panel.querySelector<HTMLElement>('.menu-panel-head h2');
@@ -1101,66 +1099,66 @@ export class Menu {
     if (this.lobbyRefs) this.lobbyRefs = null;
     if (this.lobbyStructure) this.lobbyStructure = '';
     const error = snapshot.error
-      ? `<div class="lobby-status error" role="alert"><b>RELAY ERROR</b><span>${escapeText(snapshot.error)}</span></div>`
+      ? `<div class="lobby-status error" role="alert"><b>릴레이 오류</b><span>${escapeText(snapshot.error)}</span></div>`
       : '';
     const live = snapshot.rooms.filter((room) => room.status === 'lobby').length;
     const rooms = snapshot.rooms.length
       ? snapshot.rooms.map((room) => this.roomRow(room)).join('')
-      : `<div class="room-empty"><span class="empty-mark">◇</span><b>NO THEATERS LISTED</b><span>Open a theater here, or ask a host to leave one open.</span></div>`;
+      : `<div class="room-empty"><span class="empty-mark">◇</span><b>등록된 전장 없음</b><span>여기서 전장을 열거나, 방장에게 하나 열어 달라고 요청하세요.</span></div>`;
     this.panel.innerHTML = `
       <div class="menu-panel-head deploy-head">
-        <div><h2>THEATER INDEX</h2></div>
-        <span class="panel-status"><i class="signal-dot"></i>CHANNEL ONLINE</span>
+        <div><h2>전장 목록</h2></div>
+        <span class="panel-status"><i class="signal-dot"></i>채널 온라인</span>
       </div>
       <div class="net-layout" data-browser>
         <div class="net-form">
           <div class="section-head">
-            <span>OPEN THEATERS <em>${live} READY</em></span>
-            <button class="link-btn net-refresh" data-menu="mp-refresh" aria-label="Refresh open theaters" title="Refresh open theaters">↻</button>
+            <span>열린 전장 <em>${live} 준비</em></span>
+            <button class="link-btn net-refresh" data-menu="mp-refresh" aria-label="열린 전장 새로고침" title="열린 전장 새로고침">↻</button>
           </div>
           <div class="room-list">${rooms}</div>
           ${error}
           <div class="relay-session">
             <span class="signal-dot"></span>
-            <div><span>RELAY SESSION</span><b>${escapeText(snapshot.name)}</b></div>
-            <small>${snapshot.rooms.length} THEATER${snapshot.rooms.length === 1 ? '' : 'S'}</small>
+            <div><span>릴레이 세션</span><b>${escapeText(snapshot.name)}</b></div>
+            <small>전장 ${snapshot.rooms.length}개</small>
           </div>
-          <button class="wide-btn danger" data-menu="mp-disconnect">DISCONNECT RELAY</button>
-          <button class="back-link" data-menu="mp-back">← RETURN TO PROTOCOL SELECT</button>
+          <button class="wide-btn danger" data-menu="mp-disconnect">릴레이 연결 해제</button>
+          <button class="back-link" data-menu="mp-back">← 프로토콜 선택으로 돌아가기</button>
         </div>
         <aside class="net-brief">
           <div class="net-card create-card">
-            <div class="net-card-head"><span>CREATE THEATER</span><span>HOST</span></div>
+            <div class="net-card-head"><span>전장 생성</span><span>방장</span></div>
             <div class="form-row">
-              <label class="form-label" for="room-name">THEATER NAME</label>
-              <input class="text-input" id="room-name" maxlength="24" placeholder="THEATER NAME" value="${escapeAttr(this.roomName)}">
+              <label class="form-label" for="room-name">전장 이름</label>
+              <input class="text-input" id="room-name" maxlength="24" placeholder="전장 이름" value="${escapeAttr(this.roomName)}">
             </div>
             <div class="form-row">
-              <span class="form-label">FORMAT <em>${MATCH_MODES[this.mpMode].label}</em></span>
+              <span class="form-label">방식 <em>${MATCH_MODES[this.mpMode].label}</em></span>
               <div class="segmented">${this.modeButtons(this.mpMode, 'mp-mode')}</div>
               <div class="form-hint">${MATCH_MODES[this.mpMode].description}</div>
             </div>
             <div class="form-row">
-              <span class="form-label">OPPOSITION <em>${MODE_LABELS[this.mpDifficulty]}</em></span>
+              <span class="form-label">상대 <em>${MODE_LABELS[this.mpDifficulty]}</em></span>
               <div class="segmented">
-                <button data-menu="mp-difficulty" data-value="easy" aria-pressed="${this.mpDifficulty === 'easy'}" class="${this.mpDifficulty === 'easy' ? 'active' : ''}">CADET</button>
-                <button data-menu="mp-difficulty" data-value="normal" aria-pressed="${this.mpDifficulty === 'normal'}" class="${this.mpDifficulty === 'normal' ? 'active' : ''}">VETERAN</button>
-                <button data-menu="mp-difficulty" data-value="hard" aria-pressed="${this.mpDifficulty === 'hard'}" class="${this.mpDifficulty === 'hard' ? 'active' : ''}">ELITE</button>
+                <button data-menu="mp-difficulty" data-value="easy" aria-pressed="${this.mpDifficulty === 'easy'}" class="${this.mpDifficulty === 'easy' ? 'active' : ''}">사관생도</button>
+                <button data-menu="mp-difficulty" data-value="normal" aria-pressed="${this.mpDifficulty === 'normal'}" class="${this.mpDifficulty === 'normal' ? 'active' : ''}">베테랑</button>
+                <button data-menu="mp-difficulty" data-value="hard" aria-pressed="${this.mpDifficulty === 'hard'}" class="${this.mpDifficulty === 'hard' ? 'active' : ''}">정예</button>
               </div>
             </div>
             <div class="form-row">
-              <label class="form-label" for="mp-seed">PROCEDURAL SEED <em>OPTIONAL</em></label>
+              <label class="form-label" for="mp-seed">절차 생성 시드 <em>선택</em></label>
               <div class="seed-row">
-                <input class="seed-input" id="mp-seed" inputmode="numeric" pattern="[0-9]*" placeholder="AUTO" value="${escapeAttr(this.mpSeedText)}" autocomplete="off">
-                <button class="wide-btn" data-menu="mp-seed">REROLL</button>
+                <input class="seed-input" id="mp-seed" inputmode="numeric" pattern="[0-9]*" placeholder="자동" value="${escapeAttr(this.mpSeedText)}" autocomplete="off">
+                <button class="wide-btn" data-menu="mp-seed">다시 뽑기</button>
               </div>
-              <div class="field-error hidden" id="mp-seed-error">SEED MUST BE AN UNSIGNED 32-BIT INTEGER</div>
+              <div class="field-error hidden" id="mp-seed-error">시드는 부호 없는 32비트 정수여야 합니다</div>
             </div>
-            <button class="deploy-btn" id="mp-create" data-menu="mp-create" aria-label="Create theater">CREATE <span>HOST →</span></button>
+            <button class="deploy-btn" id="mp-create" data-menu="mp-create" aria-label="전장 생성">생성 <span>방장 →</span></button>
           </div>
           <div class="net-card net-note">
-            <div class="net-card-head"><span>THEATER RULES</span><span>LOCKSTEP</span></div>
-            <p>Empty slots become deterministic bots on every peer. The host controls the start; every human marks ready before deployment.</p>
+            <div class="net-card-head"><span>전장 규칙</span><span>락스텝</span></div>
+            <p>빈 슬롯은 모든 피어에서 결정론적 봇이 됩니다. 시작은 방장이 정하며, 모든 사람이 배치 전에 준비 완료를 눌러야 합니다.</p>
           </div>
         </aside>
       </div>
@@ -1182,7 +1180,7 @@ export class Menu {
           <span>${MATCH_MODES[room.mode].label}</span>
           <span>${MODE_LABELS[room.difficulty]}</span>
           <span>${room.humans}/${mode.maxHumans} HUMAN</span>
-          <span>${mode.totalPlayers} SLOTS</span>
+          <span>${mode.totalPlayers} 슬롯</span>
         </div>
       </div>
       <button class="room-join" data-menu="mp-join" data-room="${escapeAttr(room.id)}" ${disabled ? 'disabled' : ''}>${label} <span>→</span></button>
@@ -1213,7 +1211,7 @@ export class Menu {
       })
       .join('');
     const error = snapshot.error
-      ? `<div class="lobby-status error" role="alert"><b>RELAY ERROR</b><span>${escapeText(snapshot.error)}</span></div>`
+      ? `<div class="lobby-status error" role="alert"><b>릴레이 오류</b><span>${escapeText(snapshot.error)}</span></div>`
       : '';
     const mode = MATCH_MODES[room.mode];
     const bots = mode.totalPlayers - room.humans.length;
@@ -1225,28 +1223,28 @@ export class Menu {
     this.panel.innerHTML = `
       <div class="menu-panel-head deploy-head">
         <div><h2>${escapeText(room.name)}</h2></div>
-        <span class="panel-status"><i class="signal-dot"></i>LOBBY OPEN</span>
+        <span class="panel-status"><i class="signal-dot"></i>로비 열림</span>
       </div>
       <div class="lobby-layout">
         <section class="lobby-roster">
-          <div class="section-head"><span>OPERATORS <em>${room.humans.length}/${mode.maxHumans} HUMAN</em></span><span>${mode.totalPlayers} SLOTS</span></div>
+          <div class="section-head"><span>지휘관 <em>${room.humans.length}/${mode.maxHumans} 사람</em></span><span>${mode.totalPlayers} 슬롯</span></div>
           <div class="lobby-players">${rows}</div>
           <div class="bot-card">
             <div>${iconSVG('drone', 24)}</div>
-            <div><b>${bots} BOT COMMANDER${bots === 1 ? '' : 'S'}</b><span>Deterministic AI fills every empty slot at match start.</span></div>
+            <div><b>${bots} BOT COMMANDER${bots === 1 ? '' : 'S'}</b><span>경기 시작 시 결정론적 AI가 모든 빈 슬롯을 채웁니다.</span></div>
           </div>
           <div class="lobby-readiness">
-            <div class="readiness-head"><span>READINESS</span><b data-lobby-ready-count>${readyHumans} / ${room.humans.length}</b></div>
+            <div class="readiness-head"><span>준비 상태</span><b data-lobby-ready-count>${readyHumans} / ${room.humans.length}</b></div>
             <div class="readiness-bar"><i data-lobby-ready-bar style="transform:scaleX(${readyHumans / Math.max(1, room.humans.length)})"></i></div>
             <small data-lobby-ready-note role="status" aria-live="polite">${allReady ? 'ALL HUMAN COMMANDERS READY' : 'WAITING FOR HUMAN READY STATES'}</small>
           </div>
           <div class="lobby-chat">
-            <div class="lobby-chat-head"><span>RELAY CHAT</span><em>LIVE</em></div>
-            <div class="lobby-chat-log" data-lobby-chat-log role="log" aria-live="polite" aria-relevant="additions" aria-label="Lobby chat"></div>
+            <div class="lobby-chat-head"><span>릴레이 채팅</span><em>실시간</em></div>
+            <div class="lobby-chat-log" data-lobby-chat-log role="log" aria-live="polite" aria-relevant="additions" aria-label="로비 채팅"></div>
             <form class="chat-bar" data-lobby-chat>
-              <label class="sr-only" for="lobby-chat-input">Relay message</label>
-              <input id="lobby-chat-input" maxlength="180" placeholder="RELAY MESSAGE" autocomplete="off" spellcheck="false">
-              <button type="submit" aria-label="Send relay message">↑</button>
+              <label class="sr-only" for="lobby-chat-input">릴레이 메시지</label>
+              <input id="lobby-chat-input" maxlength="180" placeholder="릴레이 메시지" autocomplete="off" spellcheck="false">
+              <button type="submit" aria-label="릴레이 메시지 보내기">↑</button>
             </form>
           </div>
           ${error}
@@ -1254,30 +1252,30 @@ export class Menu {
             <button class="wide-btn ${me?.ready ? 'accent' : ''}" data-menu="mp-ready" data-lobby-ready-btn aria-pressed="${me?.ready ? 'true' : 'false'}">${me?.ready ? 'READY ✓' : 'SET READY'} <span>${me?.ready ? 'READY TO DEPLOY' : 'MARK COMMAND'}</span></button>
             <button class="deploy-btn" data-menu="mp-start" data-lobby-start-btn ${!isHost || !allReady ? 'disabled' : ''}>${isHost ? (allReady ? 'START THEATER' : 'WAITING FOR READY') : 'WAITING FOR HOST'} <span>${isHost ? 'LAUNCH →' : 'HOST CONTROL'}</span></button>
           </div>
-          <button class="wide-btn danger" data-menu="mp-leave">LEAVE THEATER</button>
-          <button class="back-link" data-menu="mp-back">← RETURN TO PROTOCOL SELECT</button>
+          <button class="wide-btn danger" data-menu="mp-leave">전장 떠나기</button>
+          <button class="back-link" data-menu="mp-back">← 프로토콜 선택으로 돌아가기</button>
         </section>
         <aside class="lobby-brief">
           <div class="map-preview-card">
-            <div class="preview-head"><span>THEATER SCAN</span><span>SEED ${room.seed}</span></div>
+            <div class="preview-head"><span>전장 스캔</span><span>SEED ${room.seed}</span></div>
             <div class="map-preview" id="lobby-map-preview" data-state="loading">
-              <canvas id="lobby-map-canvas" role="img" aria-label="Lobby battlefield preview"></canvas>
+              <canvas id="lobby-map-canvas" role="img" aria-label="로비 전장 미리보기"></canvas>
               <div class="map-preview-grid"></div>
-              <div class="map-preview-loading"><span class="preview-spinner"></span><span data-preview-status>GENERATING SECTOR</span></div>
-              <div class="preview-legend"><span><i class="legend-spawn"></i>SPAWN</span><span><i class="legend-mass"></i>MASS</span></div>
+              <div class="map-preview-loading"><span class="preview-spinner"></span><span data-preview-status>구역 생성 중</span></div>
+              <div class="preview-legend"><span><i class="legend-spawn"></i>시작 위치</span><span><i class="legend-mass"></i>질량</span></div>
             </div>
             <div class="preview-foot"><span id="lobby-preview-meta">${mapDimensions(MATCH_MODES[room.mode].totalPlayers).width} × ${mapDimensions(MATCH_MODES[room.mode].totalPlayers).height}</span><span>${MATCH_MODES[room.mode].label}</span></div>
           </div>
           <div class="deploy-summary">
-            <div><span>FORMAT</span><b>${MATCH_MODES[room.mode].label}</b></div>
-            <div><span>OPPOSITION</span><b>${MODE_LABELS[room.difficulty]}</b></div>
-            <div><span>HUMANS</span><b>${room.humans.length} / ${mode.maxHumans}</b></div>
-            <div><span>BOTS</span><b>${bots}</b></div>
+            <div><span>방식</span><b>${MATCH_MODES[room.mode].label}</b></div>
+            <div><span>상대</span><b>${MODE_LABELS[room.difficulty]}</b></div>
+            <div><span>사람</span><b>${room.humans.length} / ${mode.maxHumans}</b></div>
+            <div><span>봇</span><b>${bots}</b></div>
           </div>
           <div class="theater-id">
-            <span>THEATER ID</span>
+            <span>전장 ID</span>
             <code title="${escapeAttr(room.id)}">${escapeText(room.id.slice(0, 18))}</code>
-            <button class="link-btn" data-menu="mp-copy" data-room="${escapeAttr(room.id)}">COPY</button>
+            <button class="link-btn" data-menu="mp-copy" data-room="${escapeAttr(room.id)}">복사</button>
           </div>
         </aside>
       </div>
@@ -1388,7 +1386,7 @@ export class Menu {
                 `<div class="lobby-chat-row"><b>${escapeText(line.name)}</b><span>${escapeText(line.text)}</span></div>`,
             )
             .join('')
-        : '<span class="lobby-chat-empty">NO RELAY TRAFFIC</span>';
+        : '<span class="lobby-chat-empty">릴레이 수신 없음</span>';
     } else if (additions.length) {
       log.querySelector('.lobby-chat-empty')?.remove();
       log.insertAdjacentHTML(
@@ -1438,7 +1436,7 @@ export class Menu {
           'aria-label',
           `Lobby battlefield preview, seed ${result.seed}, ${result.width} by ${result.height}, ${result.landPercent} percent land, ${result.deposits} mass deposits`,
         );
-        if (meta) meta.textContent = `${result.width}×${result.height} · ${result.landPercent}% LAND · ${result.deposits} DEP`;
+        if (meta) meta.textContent = `${result.width}×${result.height} · ${result.landPercent}% 육지 · 광맥 ${result.deposits}`;
       })
       .catch((error) => {
         if (version !== this.lobbyPreviewVersion || this.view !== 'multiplayer') return;
