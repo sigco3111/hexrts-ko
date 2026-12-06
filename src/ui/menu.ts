@@ -387,6 +387,47 @@ export class Menu {
     this.root.classList.add('hidden');
   }
 
+  private showMultiplayerUnavailable(): void {
+    if (document.getElementById('mp-unavailable')) return;
+    const overlay = document.createElement('div');
+    overlay.id = 'mp-unavailable';
+    overlay.setAttribute('role', 'alertdialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'mp-unavailable-title');
+    overlay.style.cssText =
+      'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.65);padding:16px;';
+    overlay.innerHTML = `
+      <div style="max-width:460px;width:100%;background:#14181f;color:#e8ecf2;border:1px solid #3a4658;border-radius:10px;padding:22px;font-size:14px;line-height:1.6;box-shadow:0 10px 40px rgba(0,0,0,.6);">
+        <h2 id="mp-unavailable-title" style="margin:0 0 10px;font-size:18px;">멀티플레이는 이 페이지에서 사용할 수 없습니다</h2>
+        <p style="margin:0 0 8px;">멀티플레이는 WebSocket 릴레이 서버가 따로 실행되어 있어야 동작합니다. 이 한글판은 GitHub Pages(정적 호스팅)로 배포되어 있어서 릴레이 서버가 없고, 서버를 둘 수도 없습니다.</p>
+        <ul style="margin:0 0 10px;padding-left:20px;">
+          <li>접속할 공개 릴레이 주소가 제공되지 않습니다.</li>
+          <li>직접 릴레이 서버를 실행하는 방법은 원작 저장소(README)를 참고하세요.</li>
+          <li>지금은 <b>소규모 교전</b>(AI 상대 솔로 플레이)만 이용할 수 있습니다.</li>
+        </ul>
+        <div style="text-align:right;"><button type="button" id="mp-unavailable-ok" class="wide-btn accent">확인</button></div>
+      </div>`;
+    const close = (): void => {
+      overlay.remove();
+      document.removeEventListener('keydown', onKey, true);
+    };
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape' || e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    };
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) close();
+    });
+    document.addEventListener('keydown', onKey, true);
+    document.body.appendChild(overlay);
+    const ok = overlay.querySelector<HTMLButtonElement>('#mp-unavailable-ok');
+    ok?.addEventListener('click', close);
+    ok?.focus();
+  }
+
   private onClick(event: MouseEvent): void {
     if (onPreferenceClick(event)) return;
     const target = (event.target as HTMLElement).closest<HTMLElement>('[data-menu]');
@@ -395,7 +436,7 @@ export class Menu {
     if (action === 'settings') this.showSettings();
     else if (action === 'settings-close') this.closeSettings();
     else if (action === 'skirmish') this.showSkirmish();
-    else if (action === 'multiplayer') this.showMultiplayer();
+    else if (action === 'multiplayer') this.showMultiplayerUnavailable();
     else if (action === 'manual') {
       this.showManual();
     } else if (action === 'back') {
